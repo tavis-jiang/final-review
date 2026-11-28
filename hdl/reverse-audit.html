@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>从原题步骤返回教材的审查 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="reverse-audit" data-kind="reference"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>参考资料</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><article class="prose"><h1 id="从原题步骤返回教材的审查">从原题步骤返回教材的审查</h1>
+<p><a href="coverage.html">覆盖入口</a> · <a href="exam.html">独立原卷解析</a> · <span class="local-source" title="来源原件与制作记录保存在本地项目中">原卷101细目</span>。2026-11-27，本轮在独立解答后逐步骤检查“只读教材能否取得所需方法”。这是一项教材支持能力审查，不是学生考试成绩，也不代替指定书对照。</p>
+<h2 id="原卷的逐步骤学习入口">原卷的逐步骤学习入口</h2>
+<p>下表给实际小节、例题和验证；链接指向相应稳定知识锚点。原卷各选项与每一查错行的更细判据在独立详解，不把一整道题简单归入章名就算闭环。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>原题</th>
+<th>必须会做的步骤</th>
+<th>正文准确入口</th>
+<th>反查与迁移证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I-1/2</td>
+<td>分清器件类别、内部资源、软件工具</td>
+<td><a href="08.html#k34">08 §8.7例13、§8.8例18</a></td>
+<td>原卷各选项有理由；M-1/12用系统职责复查</td>
+</tr>
+<tr>
+<td>I-3</td>
+<td>输入数→地址数→独立表位→函数数；不混一次配置</td>
+<td><a href="08.html#k36">08 §8.3、8.8例17</a></td>
+<td>tb_resources穷举256函数×8地址；M-1改双输出</td>
+</tr>
+<tr>
+<td>I-4</td>
+<td>由反馈推倍分频、多输出；解释相位补偿对象</td>
+<td><a href="08.html#k39">08 §8.10例22–23</a></td>
+<td>题08-12计算、08-13条件；不推断具体PLL合法配置</td>
+</tr>
+<tr>
+<td>I-5</td>
+<td>识别保存配置的物理机制；易失/可重编程</td>
+<td><a href="08.html#k37">08 §8.2配置工艺</a></td>
+<td>题08-4及M-1；导论p38混图已标</td>
+</tr>
+<tr>
+<td>I-6</td>
+<td>由触发和赋值路径判组合、锁存、FF、FSM</td>
+<td><a href="03.html#k12">03 §3.3</a>、<a href="04.html#k15">04 §4.2</a>、<a href="07.html#k29">07 §7.2</a></td>
+<td>题04-6；异步计数可描述但不推荐任意新时钟</td>
+</tr>
+<tr>
+<td>I-7</td>
+<td>区分周期、II、吞吐、端到端延迟、功耗</td>
+<td><a href="09.html#k48">09 §9.6、9.12</a></td>
+<td>题09-4/16，M-9/12；10.8新增协议等价条件</td>
+</tr>
+<tr>
+<td>I-8</td>
+<td>区分USB转换、JTAG配置/调试与引脚复用</td>
+<td><a href="08.html#k43">08 §8.10例24</a></td>
+<td>官方MachXO2条件已核；题08-13</td>
+</tr>
+<tr>
+<td>I-9/10</td>
+<td>区分软核硬件描述、应用软件和专用乘加硬块</td>
+<td><a href="08.html#k41">08 §8.5、8.11</a></td>
+<td>题08-5/14/15、M-12资源调度</td>
+</tr>
+<tr>
+<td>I-11</td>
+<td>沿每条真实连线枚举路径；最长组合；写建立不等式；换单位</td>
+<td><a href="09.html#k44">09 §9.9例21</a></td>
+<td>重看p2确认非门后异或；25ns/40MHz复算；题09-9改变门延时</td>
+</tr>
+<tr>
+<td>II-1/8</td>
+<td>区分类型与可综合子集、时间模型与周期计数</td>
+<td><a href="02.html#k06">02 §2.6</a>、<a href="08.html#k34">08 §8.1、8.7</a></td>
+<td>题08-16与M-6；time常量例外未隐藏</td>
+</tr>
+<tr>
+<td>II-2</td>
+<td>辨认课程半定制口径与行业分类差异</td>
+<td><a href="08.html#k35">08 §8.2</a></td>
+<td>反查发现原正文口径不够明确，已补“分类术语的口径”</td>
+</tr>
+<tr>
+<td>II-3/5</td>
+<td>区分BRAM硬块、LUT RAM功能；型号前提</td>
+<td><a href="08.html#k38">08 §8.4、8.9例19–21</a></td>
+<td>RAM同址行为真实仿真；题08-10/11、M-12</td>
+</tr>
+<tr>
+<td>II-4</td>
+<td>共享供电→兼容约束；不同标准并不一概禁止</td>
+<td><a href="08.html#k40">08 §8.6、8.10例25</a></td>
+<td>题08-13、M-12，未假称板卡电气验收</td>
+</tr>
+<tr>
+<td>II-6</td>
+<td>按优先级解析，再做类型检查</td>
+<td><a href="02.html#k07">02 §2.8例11–12</a></td>
+<td>题02-9至11、M-3；负数mod/rem已有仿真</td>
+</tr>
+<tr>
+<td>II-7</td>
+<td>识别93的out读回限制，选择内部信号</td>
+<td><a href="02.html#k04">02 §2.2</a></td>
+<td>原卷counter_max和键盘修复均有内部信号；题10-4</td>
+</tr>
+<tr>
+<td>II-9</td>
+<td>声明组件→端口关联→绑定模型/原语→综合/仿真</td>
+<td><a href="07.html#k31">07 §7.5、7.8</a></td>
+<td>majority3_structural运行；题07-18检查未绑定</td>
+</tr>
+<tr>
+<td>II-10</td>
+<td>函数与实现结构分开；与或式不等于与或阵列</td>
+<td><a href="08.html#k36">08 §8.2、8.3例3</a></td>
+<td>LUT分解题08-9、M-1</td>
+</tr>
+<tr>
+<td>II-11</td>
+<td>敏感列表是唤醒集合；分支顺序才有优先级</td>
+<td><a href="03.html#k12">03 §3.3、3.10</a></td>
+<td>题03-2单信号变化，10.8例15区分重排和删信号</td>
+</tr>
+<tr>
+<td>III-1</td>
+<td>由报告找瓶颈；选减深度/负载/专用资源/流水；说明等价边界</td>
+<td><a href="09.html#k49">09 §9.11–9.12</a>、<a href="10.html">10 §10.8</a></td>
+<td>题09-12无符号反例、09-16重定时；新增题10-12/13</td>
+</tr>
+<tr>
+<td>III-2</td>
+<td>时钟网络、毛刺、使能、约束、跨域逐项说明原因</td>
+<td><a href="09.html#k47">09 §9.5、9.7、9.13</a></td>
+<td>题09-6/17；不把语言可描述误当时钟可靠</td>
+</tr>
+<tr>
+<td>III-3</td>
+<td>列综合输入、网表输出、后续流程、TB用途</td>
+<td><a href="08.html#k34">08 §8.7例13–15</a>、<a href="06.html#k26">06 §6.4–6.9</a></td>
+<td>文件正向和4类负向实测；M-6工具完成判据</td>
+</tr>
+<tr>
+<td>III-4</td>
+<td>认数据/选择脚→中间u→u=0条件→单条并发</td>
+<td><a href="03.html#k11">03 §3.6例11</a></td>
+<td>exam_mux_pair穷举；题03-7、原卷单条答案</td>
+</tr>
+<tr>
+<td>IV-1</td>
+<td>从外层倒推，X条件传播→B不可观测→完整if/elsif</td>
+<td><a href="03.html#k11">03 §3.6例12–13</a></td>
+<td>题03-8/16；M-10独立选择恢复B，已有mux_independent仿真</td>
+</tr>
+<tr>
+<td>IV-2 L1–14</td>
+<td>库/use、声明区、generic、端口分隔、方向、架构名、process begin</td>
+<td><a href="02.html#k04">02 §2.2新增语法段、2.3</a></td>
+<td>逐行表区分“is可选”和“缺begin”；合法裸架构end保留；题10-9</td>
+</tr>
+<tr>
+<td>IV-2 L15–25</td>
+<td>边沿/then、类型常量、信号赋值、内部算术、elsif、嵌套结束</td>
+<td><a href="05.html#k19">05 §5.7 counter_max</a>、<a href="10.html">10 §10.4</a></td>
+<td>完整文件已编译；MAX=0/1/边界；25行分别有锚点</td>
+</tr>
+<tr>
+<td>IV-3第一段</td>
+<td>看不到边沿→锁存；复位先于透明；按E0–13跟随/保持</td>
+<td><a href="04.html#k15">04 §4.6原卷表</a></td>
+<td>图已重绘并视觉核对；tb_storage_extended逐事件断言；题04-8</td>
+</tr>
+<tr>
+<td>IV-3第二段</td>
+<td>外层下降沿→同步复位/使能；只在有效沿采样</td>
+<td><a href="04.html#k16">04 §4.6及例12</a></td>
+<td>同一事件序列独立比对；题04-9/10</td>
+</tr>
+<tr>
+<td>IV-4采样/计秒</td>
+<td>同沿读旧信号；12MHz→12000000周期→终值减1</td>
+<td><a href="06.html#k23">06 §6.3</a>、<a href="05.html#k22">05 §5.9</a></td>
+<td>CLOCK_HZ=1/3真实测试；题05-12/13</td>
+</tr>
+<tr>
+<td>IV-4 case/4灯空</td>
+<td>识别低有效、升序索引、扫描前后注释冲突</td>
+<td><a href="04.html#k18">04 §4.8</a>、<a href="05.html#k22">05 §5.9</a></td>
+<td>四键模式与非法输入已测；每空锚点，原题歧义保留</td>
+</tr>
+<tr>
+<td>IV-4旋转/边界</td>
+<td>按索引确定循环方向；共同旧cnt触发；说明初值和相位</td>
+<td><a href="10.html">10 §10.9例16–17</a></td>
+<td>新增自由相位完整模块及tb_exam_extended；题10-11、M-10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="本轮反查导致的实质补写">本轮反查导致的实质补写</h2>
+<ol type="1">
+<li>第02章补声明区/语句区、process可选is、不同结束关键字，支撑原卷查错L5/14/25；不能只在答案中突然告知语法例外。</li>
+<li>第08章补课程广义“半定制”口径，避免原卷II-2仅给结论却无基础解释。</li>
+<li>第10章补计数任务不变量、N=0/15、输入被接受与完成的区别；补流水数值等价和逐周期等价的区别。</li>
+<li>第10章新增自由计秒相位完整模型。原卷没有约定按键是否重启计时，原有第05章重启版本不应被当作唯一填法。</li>
+<li>修正原卷详解中的练习定位，按当前题目实际内容回链，未沿用旧版题号语义。</li>
+<li>原创模拟卷将表决加寄存使能、三角计数加暂停、101检测按有效样本、GCD引入抢占、FIFO引入半字读和速率约束，并完整给出推导与可编译设计。</li>
+</ol>
+<h2 id="仍不能计为完成的部分">仍不能计为完成的部分</h2>
+<p>指定《FPGA原理和结构》第1章p1–32及第二单元相关正文没有取得，不能宣称已逐页对照；VHDL参考书相关版本正文也未取得。258页课件的逐页文本状态和重点原图状态分别记录，未看图页面没有改为“已视觉读”。本轮未进行Diamond综合、布局布线、目标板测试或物理CDC可靠性验证。上述边界均保留在<a href="knowledge.html">知识表</a>和<span class="local-source" title="来源原件与制作记录保存在本地项目中">核验记录</span>。</p>
+</article><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E5%8E%9F%E5%8D%B7%E7%9A%84%E9%80%90%E6%AD%A5%E9%AA%A4%E5%AD%A6%E4%B9%A0%E5%85%A5%E5%8F%A3">原卷的逐步骤学习入口</a><a href="#%E6%9C%AC%E8%BD%AE%E5%8F%8D%E6%9F%A5%E5%AF%BC%E8%87%B4%E7%9A%84%E5%AE%9E%E8%B4%A8%E8%A1%A5%E5%86%99">本轮反查导致的实质补写</a><a href="#%E4%BB%8D%E4%B8%8D%E8%83%BD%E8%AE%A1%E4%B8%BA%E5%AE%8C%E6%88%90%E7%9A%84%E9%83%A8%E5%88%86">仍不能计为完成的部分</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

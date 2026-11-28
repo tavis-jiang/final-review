@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第09章 习题解析 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="answers-09" data-kind="answer"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link current" aria-current="page" href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>习题解析</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="" href="09.html">正文与练习</a><a class="selected" href="answers-09.html">独立解析</a></div><article class="prose"><h1 id="第09章-习题解析">第09章 习题解析</h1>
+<p><a href="09.html">正文</a> · <a href="about.html">目录</a></p>
+<p><a id="a09-1"></a></p>
+<h2 id="题09-1">题09-1</h2>
+<p><a href="09.html#q09-1">题目</a>。数据最晚到达0.7+6.0=6.7 ns，采样前还要0.4 ns稳定，因此Tmin=7.1 ns，fmax=1000/7.1≈140.85 MHz。T=8 ns时允许最晚到达7.6 ns，slack=7.6−6.7=0.9 ns。</p>
+<p><a id="a09-2"></a></p>
+<h2 id="题09-2">题09-2</h2>
+<p><a href="09.html#q09-2">题目</a>。定义s=采样−启动，s负表示采样端早到。Tmin=0.7+6.0+0.4−(−0.2)+0.1=7.4 ns，fmax≈135.14 MHz。早到和不确定度都使可用时间减少，故周期要求增大。</p>
+<p><a id="a09-3"></a></p>
+<h2 id="题09-3">题09-3</h2>
+<p><a href="09.html#q09-3">题目</a>。最早新数据0.35 ns到，保持截止0.3+0.15=0.45 ns，slack=−0.10 ns。T加倍不改变同周期保持窗口；至少增加0.10 ns的d_min才刚达0裕量。实际实现还应留余量，并重查新d_max对应setup。</p>
+<p><a id="a09-4"></a></p>
+<h2 id="题09-4">题09-4</h2>
+<p><a href="09.html#q09-4">题目</a>。未流水Tmin=9+1=10 ns，100 MHz。两级由最长5 ns决定，Tmin=6 ns，约166.67 MHz。三级Tmin=4 ns，250 MHz。II=1，每秒2.5亿项，16 bit/项对应4×10^9 bit/s=4 Gbit/s，不等于4 Gbyte/s。未给外部带宽或停顿时，只能称模型上限。</p>
+<p><a id="a09-5"></a></p>
+<h2 id="题09-5">题09-5</h2>
+<p><a href="09.html#q09-5">题目</a>。E1 out_valid=0；E2 out_valid=1且y=1020；E3 out_valid=0，其y对应无效输入，协议不应使用；E4 out_valid=1且y=4。E4当前输入valid不影响E4的旧v1。假设复位已完成、E4存在，且没有stall。</p>
+<p><a id="a09-6"></a></p>
+<h2 id="题09-6">题09-6</h2>
+<p><a href="09.html#q09-6">题目</a>。若沿在0、20 ns，两个沿都看见0，会漏掉3–8 ns脉冲；增加同步级数不能恢复未采到的信息。可用源端请求保持直到接收同步并应答；源必须收到同步回来的ack后才发下一个请求。toggle若不带应答，也要限制两次事件间隔，避免接收前翻转两次。</p>
+<p><a id="a09-7"></a></p>
+<h2 id="题09-7">题09-7</h2>
+<p><a href="09.html#q09-7">题目</a>。1011右移得0101，异或为1110。反向：b3=1，b2=1 xor1=0，b1=0 xor1=1，b0=1 xor0=1，得1011。普通总线多位可能同次改变，各同步链可能晚不同拍，组合成不存在的数；需握手稳定数据或FIFO等一致性机制。Gray性质只在受约束的相邻计数更新下使用。</p>
+<p><a id="a09-8"></a></p>
+<h2 id="题09-8">题09-8</h2>
+<p><a href="09.html#q09-8">题目</a>。地址3位，扩展指针4位；0与8的低三位相同、回绕位不同，写比读超前一整圈容量，所以满。远端指针延迟会使“已有空间/已有数据”的信息晚到，使标志保守地延迟解除；并不允许满时写或空时读，也不能代替正确复位和跨域约束。</p>
+<p><a id="a09-9"></a></p>
+<h2 id="题09-9">题09-9</h2>
+<p><a href="09.html#q09-9">题目</a>。直连两条13ns；FF3经非门到FF1为15ns；FF1经异或到FF4为19ns；FF3经两门到FF4为21ns，故Tmin=21ns、约47.62MHz。最短路径tco=3≥hold=2，题设理想公共时钟下通过。</p>
+<p><a id="a09-10"></a></p>
+<h2 id="题09-10">题09-10</h2>
+<p><a href="09.html#q09-10">题目</a>。建立裕量9+0.5−1−0.2−8=0.3ns。保持裕量0.6−0.5−0.2−0.1=−0.2ns，失败；增大周期不修复同沿保持。</p>
+<p><a id="a09-11"></a></p>
+<h2 id="题09-11">题09-11</h2>
+<p><a href="09.html#q09-11">题目</a>。数据到内部D为0.4+2.1+0.8+4=7.3ns；要求7.3+0.5≤T+1，所以T≥6.8ns。</p>
+<p><a id="a09-12"></a></p>
+<h2 id="题09-12">题09-12</h2>
+<p><a href="09.html#q09-12">题目</a>。24−25在8位unsigned回绕为255，错误判0&lt;255。正确为b&lt;24且a&lt;24−b，或先扩9位求和再比较24。</p>
+<p><a id="a09-13"></a></p>
+<h2 id="题09-13">题09-13</h2>
+<p><a href="09.html#q09-13">题目</a>。漏复位后第一次0→1。先算next_cnt：旧15时1，否则旧+1，再令out等于next_cnt=1，复位out=0。</p>
+<p><a id="a09-14"></a></p>
+<h2 id="题09-14">题09-14</h2>
+<p><a href="09.html#q09-14">题目</a>。保持9；错误版随当前sel变0，输出变5，即新控制选择旧样本另一支路。</p>
+<p><a id="a09-15"></a></p>
+<h2 id="题09-15">题09-15</h2>
+<p><a href="09.html#q09-15">题目</a>。1，2+2×1=4，3+2×2+3×1=10。全255稳态5×255²=325125，19位。气泡不推进有效样本历史，输出valid延迟仍按时钟沿处理。</p>
+<p><a id="a09-16"></a></p>
+<h2 id="题09-16">题09-16</h2>
+<p><a href="09.html#q09-16">题目</a>。前两算子一组5ns，末算子一组5ns，每级Tmin=6ns。移输入寄存器会给输入到第一级寄存器增加5ns数据路径，必须重查输入预算及复位初始状态映射。</p>
+<p><a id="a09-17"></a></p>
+<h2 id="题09-17">题09-17</h2>
+<p><a href="09.html#q09-17">题目</a>。目的端可能漏过多个源计数，只观察两个相隔多步的合法Gray值。亚稳态是模拟概率过程，理想0/1事件仿真没有其器件参数、恢复分布和实际布线，不能证明MTBF。</p>
+<p><a id="a09-18"></a></p>
+<h2 id="题09-18">题09-18</h2>
+<p><a href="09.html#q09-18">题目</a>。留空一格可用15整字=30半字，指针4位。扩展位方案指针5位，可用16整字=32半字；不能混用前者满条件和后者容量。</p>
+<p><a id="a09-19"></a></p>
+<h2 id="题09-19">题09-19</h2>
+<p><a href="09.html#q09-19">题目</a>。低半读后整字槽还不能释放，写端仍满。高半接受后读字指针才推进，Gray再经写域同步和满标志更新，若干写沿后解除full；不跨域即时解除。</p>
+<p><a id="a09-20"></a></p>
+<h2 id="题09-20">题09-20</h2>
+<p><a href="09.html#q09-20">题目</a>。写平均64bit/100ns=0.64Gbit/s，读8bit/20ns=0.4Gbit/s，长期不能平衡。即使单次突发可容纳，连续运行必满；需背压/降低写平均速率或提高读速率，再计算最坏积压和复位清空协议。</p>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="08.html"><small>上一章</small>综合与FPGA结构</a><a href="10.html"><small>下一章</small>开卷查阅与综合设计</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E9%A2%9809-1">题09-1</a><a href="#%E9%A2%9809-2">题09-2</a><a href="#%E9%A2%9809-3">题09-3</a><a href="#%E9%A2%9809-4">题09-4</a><a href="#%E9%A2%9809-5">题09-5</a><a href="#%E9%A2%9809-6">题09-6</a><a href="#%E9%A2%9809-7">题09-7</a><a href="#%E9%A2%9809-8">题09-8</a><a href="#%E9%A2%9809-9">题09-9</a><a href="#%E9%A2%9809-10">题09-10</a><a href="#%E9%A2%9809-11">题09-11</a><a href="#%E9%A2%9809-12">题09-12</a><a href="#%E9%A2%9809-13">题09-13</a><a href="#%E9%A2%9809-14">题09-14</a><a href="#%E9%A2%9809-15">题09-15</a><a href="#%E9%A2%9809-16">题09-16</a><a href="#%E9%A2%9809-17">题09-17</a><a href="#%E9%A2%9809-18">题09-18</a><a href="#%E9%A2%9809-19">题09-19</a><a href="#%E9%A2%9809-20">题09-20</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

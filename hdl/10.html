@@ -1,0 +1,312 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第10章 开卷查阅与综合设计 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="10" data-kind="chapter"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link current" aria-current="page" href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>正文</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="selected" href="10.html">正文与练习</a><a class="" href="answers-10.html">独立解析</a></div><article class="prose"><h1 id="第10章-开卷查阅与综合设计">第10章 开卷查阅与综合设计</h1>
+<p><a href="about.html">目录</a> · <a href="09.html">上一章</a> · <a href="answers-10.html">独立解析</a></p>
+<h2 id="本班考试依据与查阅方法">10.1 本班考试依据与查阅方法</h2>
+<p>2026评分标准第1页写明：期终考试50分、平时作业与参与15分、实验35分；这些是课程总评分权重，不等于卷面每题分值。第10周周二第9节08:27–11:37说明开卷可带纸质资料，介绍往年多选、判断、简答和综合应用题；当时本年试题尚未定稿，不能把往年比例当承诺。12:18–14:54提到器件结构/工艺、VHDL概念、双向可置数计数器和给状态图写FSM。</p>
+<p>本书按知识点和题号查阅。考试前应能在数十秒内找到对应模板，并说清模板的适用条件，而不是考场才第一次阅读。遇到题目先圈出位宽、符号、边沿、复位、使能、优先级、边界和输出时刻；没有写出的条件不要默默替命题者假定。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>遇到的题</th>
+<th>先查章节</th>
+<th>关键页内关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LUT、配置、RAM、DSP、IO Bank</td>
+<td>08</td>
+<td>配置位、函数数、读写模式</td>
+</tr>
+<tr>
+<td>库、类型、向量、算术位宽</td>
+<td>02</td>
+<td>numeric_std、signed、先扩再加</td>
+</tr>
+<tr>
+<td>MUX、译码、组合process查错</td>
+<td>03</td>
+<td>敏感列表、默认赋值、优先</td>
+</tr>
+<tr>
+<td>锁存/触发、复位、波形</td>
+<td>04</td>
+<td>有效电平、有效沿、沿前/后</td>
+</tr>
+<tr>
+<td>计数器规格</td>
+<td>05</td>
+<td>置数是否受使能控制、回绕</td>
+</tr>
+<tr>
+<td>signal/variable、仿真比较</td>
+<td>06</td>
+<td>delta、旧值、断言时刻</td>
+</tr>
+<tr>
+<td>状态图、模块例化</td>
+<td>07</td>
+<td>现态/次态、重叠、命名关联</td>
+</tr>
+<tr>
+<td>setup/hold、优化、CDC</td>
+<td>09</td>
+<td>偏斜符号、最长/最短路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>原卷为项目已兑换的<span class="local-source" title="来源原件与制作记录保存在本地项目中">归档PDF</span>，共8个PDF页面。文件名标记“2022–2023期末 A卷”；扫描页未见能独立确认年份的卷头，因此本书只按归档名和PDF页号引用。已视觉确认语言为VHDL。单份卷不能支持“今年必考”或命题概率。</p>
+<h2 id="概念题先区分对象再计算">10.2 概念题：先区分对象，再计算</h2>
+<p><strong>例10-1：LUT两种数字（按原卷第1页多选第3题主题改编）。</strong> 三输入单输出LUT的地址有8种，所以需要8个真值表配置位；每位可选0/1，完整表有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">2^8=256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">8</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">256</span></span></span></span> 种，表示256个不同布尔函数。问“配置位”答8，问“函数数”答256，单位与对象都不同。</p>
+<p><strong>例10-2：改为四输入（原创）。</strong> 表项数16、函数数65536。若题目把输入置换视为同一种函数，计数就变成另一个分类问题，不能仍直接用65536；本书普通LUT题不合并输入置换。</p>
+<p>判断题先找绝对词：“所有”“任意”“一定”“只要”。例如“组合process的敏感列表不影响仿真功能”可用第03章b独自改变的反例推翻；“FPGA中整数不能综合”可用第05章受限整数计数器推翻。但不能把“有可综合例子”扩大为任何整数算法都能高效综合。</p>
+<h2 id="图到代码波形到行为">10.3 图到代码、波形到行为</h2>
+<p><strong>例10-3：两级MUX（原卷PDF第4页简答第4题结构改编）。</strong> 下级MUX由s选择c或d，输出u再作上级MUX选择信号，上级0选a、1选b：</p>
+<pre class="text"><code>c ─┐
+   MUX(s) ── u ── 控制上级MUX
+ d ┘                a(0) / b(1) ── f</code></pre>
+<p>先分开写 <code>u = c if s=0 else d</code>，再写 <code>f = a if u=0 else b</code>。对二值输入，u=0的条件是 <code>(s=0 and c=0) or (s=1 and d=0)</code>，所以可用一条并发赋值片段：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;=</span> a <span class="kw">when</span> ((s <span class="ot">=</span> <span class="bn">&#39;0&#39;</span> <span class="kw">and</span> c <span class="ot">=</span> <span class="bn">&#39;0&#39;</span>) <span class="kw">or</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>             (s <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">and</span> d <span class="ot">=</span> <span class="bn">&#39;0&#39;</span>)) <span class="kw">else</span> b;</span></code></pre></div>
+<p>读图时要区分数据输入与选择输入，不能因为线在下方就默认它是最低位数据。先给中间节点命名，最后才代入消掉节点，最不容易写错。</p>
+<p><strong>例10-4：改变下级有效选择（原创）。</strong> 若下级标号改为0选d、1选c，则u=0条件改成 <code>(s=0 and d=0) or (s=1 and c=0)</code>。仅改变一个MUX的0/1标记，就必须改变表达式；结构看起来相似不能直接套旧答案。输入a=1、b=0、c=0、d=1、s=0时，例10-3输出1，新结构输出0，可作区分测试。</p>
+<p><strong>例10-5：两类存储模板（按原卷第6页主题改编）。</strong> <code>if rst_n='0' then q&lt;='0'; elsif clk='1' and en_n='0' then q&lt;=d; end if;</code>描述低有效异步复位、clk高且en_n低时透明的锁存行为；它没有时钟边沿检测。<code>if falling_edge(clk) then if rst_n='0'... elsif en_n='0'... end if; end if;</code>描述下降沿触发、低有效同步复位。读波形时，前者沿高电平窗口跟随，后者只在下降沿采样。</p>
+<p><strong>例10-6：同一复位脉冲（原创）。</strong> 复位在两个下降沿之间短暂有效后释放，前一锁存模板立即清零；后一同步复位触发器可能完全没采到复位。若题目明确初始Q=1，就从1开始画，而不是自行假设上电0。先圈出复位窗口，再圈出有效沿，最后填写其余保持区。</p>
+<h2 id="逐行查错的四层检查">10.4 逐行查错的四层检查</h2>
+<p>原卷第5页提供混有拼写、类型与结构错误的计数器。下表是检查方法，不是将原表逐行复制后的官方答案。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>层次</th>
+<th>检查内容</th>
+<th>常见修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>声明结构</td>
+<td>library/use、entity、generic、port、architecture</td>
+<td><code>use ieee.std_logic_1164.all;</code>；实现必须有名称</td>
+</tr>
+<tr>
+<td>语法</td>
+<td>分号、括号、then、end if/process</td>
+<td><code>rising_edge(clk)</code>；VHDL不用<code>++</code></td>
+</tr>
+<tr>
+<td>类型与宽度</td>
+<td>std_logic、向量、整数、signed/unsigned</td>
+<td><code>'1'</code>与1不同；<code>downto</code>避免空范围</td>
+</tr>
+<tr>
+<td>硬件语义</td>
+<td>复位优先、是否读取out、边沿、模数</td>
+<td>内部状态信号；明确MAX含义</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>例10-7：语法修完仍可能错（原创）。</strong> 把 <code>dout++</code> 改成 <code>dout&lt;=dout+1</code>并不够：在本书93基线下out不应内部读取；std_logic_vector在numeric_std下也没有不加说明的算术含义。应定义内部unsigned计数信号，在时钟中相加，再转换到输出。</p>
+<p><strong>例10-8：MAX的含义（原创）。</strong> 规格“模100”状态为0到99；若写 <code>if count=100 then count&lt;=0</code>，会多一个状态100。若规格说“计到最大100再回0”，则有101个状态。变量名MAX不能代替规格，修订时写清采用哪一种含义。</p>
+<h2 id="综合例题可暂停的定长计数任务">10.5 综合例题：可暂停的定长计数任务</h2>
+<p><strong>例10-9（原创完整设计）。</strong> 模块在空闲时接受一拍start，同时锁存4位无符号length=N；开始时q清0。若N=0，立即在该接受沿后输出一拍done且保持空闲。若N&gt;0，进入运行；运行时每个en=1上升沿q加1，完成第N次后退出运行并输出一拍done。运行时start及外部length变化均忽略；rst高有效同步复位最高优先级。busy表示正在运行；q保留完成计数直至下次接受start或复位。控制输入均来自同一时钟域。done按每个时钟周期标记完成；若相邻周期有两个完成事件，可以连续两个周期为1，不要求事件间额外插入低周期。</p>
+<p>分解：状态只需idle/run；寄存器q记录已完成次数，goal保存目标；done是寄存的一拍脉冲，默认每沿清0，事件发生再置1。只有run中且en=1更新q，最后一次的旧q为goal−1。N=0单独处理，避免在目标0时做下溢比较。</p>
+<!-- file: burst_counter.vhd -->
+<div class="sourceCode" id="cb3"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>numeric_std<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">burst_counter</span> <span class="kw">is</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> rst<span class="ot">,</span> start<span class="ot">,</span> en <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>          length <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>          q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>          busy<span class="ot">,</span> done <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity burst_counter;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">burst_counter</span> <span class="kw">is</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="ot">type</span> state_t <span class="ot">is</span> (idle<span class="ot">,</span> run);</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> state <span class="ot">:</span> state_t;</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> count<span class="ot">,</span> goal <span class="ot">:</span> <span class="dt">unsigned</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                state <span class="ot">&lt;=</span> idle;</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                count <span class="ot">&lt;=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>); goal <span class="ot">&lt;=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>                done <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                done <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>                <span class="cf">case</span> state <span class="kw">is</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">when</span> <span class="dv">idle</span> <span class="ot">=&gt;</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">if</span> start <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>                            count <span class="ot">&lt;=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                            goal <span class="ot">&lt;=</span> <span class="dt">unsigned</span>(length);</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>                            <span class="cf">if</span> <span class="dt">unsigned</span>(length) <span class="ot">=</span> <span class="dv">0</span> <span class="cf">then</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>                                done <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>                            <span class="cf">else</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>                                state <span class="ot">&lt;=</span> run;</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>                            <span class="cf">end if;</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">end if;</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">when</span> <span class="dv">run</span> <span class="ot">=&gt;</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">if</span> en <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>                            count <span class="ot">&lt;=</span> count <span class="ot">+</span> <span class="dv">1</span>;</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>                            <span class="cf">if</span> count <span class="ot">=</span> goal <span class="ot">-</span> <span class="dv">1</span> <span class="cf">then</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>                                state <span class="ot">&lt;=</span> idle;</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>                                done <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>                            <span class="cf">end if;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">end if;</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end case;</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> <span class="dt">std_logic_vector</span>(count);</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    busy <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">when</span> state <span class="ot">=</span> run <span class="kw">else</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p>逐沿测试N=3：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>沿</th>
+<th>动作</th>
+<th>沿后q</th>
+<th>busy</th>
+<th>done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>空闲接受start，length=3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>en=1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>en=0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>en=1</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>en=1，第三次完成</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>无新start</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>接受start的E1不同时算一次en，这是规格的一部分。最后计数沿即使start也为1，仍按旧run状态完成当前任务，不接受下一次；需要下一空闲沿再start。</p>
+<p><strong>例10-10：条件变化检验（原创）。</strong> N=0时接受沿直接done=1，q=0，busy=0；N=15需要15个有效计数沿，最终q=15，不会执行到16回绕。运行期间把length改1不应提前终止，因为goal已锁存。如果start不是单拍而长时间保持1，回到idle后的下一沿会再次接受，这是接口使用方须满足的条件；若要求按上升事件接受，需另外加入边沿检测规格。</p>
+<h2 id="归档流水灯题的接口约定">10.6 归档流水灯题的接口约定</h2>
+<p>原卷第7–8页以12 MHz时钟、4个低有效按键和8个低有效LED作综合填空，LED向量采用 <code>1 to 8</code>，与本书常用 <code>downto</code>不同。题中LED1在顶端、LED8在底端。</p>
+<p><strong>例10-11：低有效与方向（按原卷接口改编）。</strong> 只点亮底端LED8应给 <code>"11111110"</code>；底部两盏为 <code>"11111100"</code>；三盏 <code>"11111000"</code>；四盏 <code>"11110000"</code>。若每秒向上循环移动一位，片段 <code>led &lt;= led(2 to 8) &amp; led(1);</code> 让旧LED8移到LED7，旧LED1回到LED8。全0会全亮，不是全灭。</p>
+<p><strong>例10-12：计时与采样延迟（原创展开）。</strong> 12 MHz一秒有12,000,000周期，终值为11,999,999，至少24位容量。若一个process写 <code>btn_sample&lt;=btn</code>，另一个同沿读取btn_sample，第二个看到旧采样，晚一拍。直接真实按键还涉及同步和去抖；原题的简化采样不应被宣传成完整硬件可靠性方案。此处只解析接口与核心思路，不代替本届实验提交。</p>
+<h2 id="综合自测卷">10.7 综合自测卷</h2>
+<p>以下8题总计100分，分值仅为本书自测配比，不预测本届卷面。原题来源属性均写在题目前；答案独立放在解析文件。建议先只打开正文，作答后按步骤分定位薄弱点；本书不会据答案生成学生真实成绩。</p>
+<p><a id="q10-1"></a><strong>题10-1 多选（原创，10分）</strong>　选择所有正确项并解释错误项：A. 4输入单输出LUT的表项数为16；B. 它只能实现16个函数；C. 两个8位unsigned精确和最多需要9位；D. 双触发器同步可保证任意窄脉冲不丢；E. FPGA专用RAM一定由普通用户LUT拼成；F. 同步复位只在有效时钟沿生效。<a href="answers-10.html#a10-1">解析</a></p>
+<p><a id="q10-2"></a><strong>题10-2 判断（原创，10分）</strong>　逐项判断并给理由：①变量一定不对应寄存器；②普通RTL功能仿真通过等于时序通过；③正偏斜按本书定义一定同时帮助setup和hold；④Moore输出只依赖状态，但组合译码不保证物理无毛刺；⑤generic可在每个时钟沿改变硬件实例数量。<a href="answers-10.html#a10-2">解析</a></p>
+<p><a id="q10-3"></a><strong>题10-3 简答（按原卷第3页主题改编，10分）</strong>　某设计setup违例。提出三种保持功能意义的改进方向，分别说明可能的资源/延迟代价；说明为什么降低频率不一定解决hold问题。<a href="answers-10.html#a10-3">解析</a></p>
+<p><a id="q10-4"></a><strong>题10-4 查错（原创，15分）</strong>　目标为高有效同步复位、使能、4位模16计数。判断下面片段中的语法、类型和时序错误，给完整修正版。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 有意错误；不是完整可运行文件</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">process</span>(clk<span class="ot">,</span> en)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">begin</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">if</span> clk <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">then</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">if</span> rst <span class="ot">=</span> <span class="dv">1</span> <span class="kw">then</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            q <span class="ot">=</span> <span class="st">&quot;0000&quot;</span>;</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">else</span> <span class="kw">if</span> en <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">then</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            q <span class="ot">&lt;=</span> q <span class="ot">+</span> <span class="dv">1</span>;</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="kw">process</span>;</span></code></pre></div>
+<p>q是out std_logic_vector(3 downto 0)，采用本书VHDL-93和numeric_std约定。<a href="answers-10.html#a10-4">解析</a></p>
+<p><a id="q10-5"></a><strong>题10-5 规格到代码（原创，15分）</strong>　设计4位unsigned饱和上计数器。rst_n低有效异步复位；ld置数优先于en；ld不受en限制；en=1且未到15才加1，到15保持。输入din四位，输出q四位，给完整文件及边界测试。<a href="answers-10.html#a10-5">解析</a></p>
+<p><a id="q10-6"></a><strong>题10-6 FSM（原创，15分）</strong>　请求控制器有idle、pending两状态。idle中req=1时进入pending；pending中ack=1时返回idle，否则保持。busy是Moore输出，pending为1；finished为组合Mealy输出，仅pending且ack=1为1。高有效同步复位回idle；req在pending忽略。列状态表并写完整代码，说明finished观察时刻。<a href="answers-10.html#a10-6">解析</a></p>
+<p><a id="q10-7"></a><strong>题10-7 时序（原创，15分）</strong>　一条路径t_cq,max=0.8 ns，三段组合/布线最大延时2、3、1 ns，setup=0.5 ns，s=−0.2 ns，无不确定度。求Tmin、fmax。另给t_cq,min=0.1、d_min=0.15、hold=0.1 ns，仍用相同s，判断hold。若s变+0.3，重新检查两项。<a href="answers-10.html#a10-7">解析</a></p>
+<p><a id="q10-8"></a><strong>题10-8 综合推演（原创，10分）</strong>　burst_counter在空闲接受N=2，之后三个沿的(en,start,length)依次(0,1,9)、(1,0,9)、(1,1,0)。给各沿后q、busy、done；说明最后一沿有没有接受N=0新任务。再给下一空闲沿start=1、length=0时的结果。<a href="answers-10.html#a10-8">解析</a></p>
+<h2 id="从规格到可检查的契约">10.8 从规格到可检查的契约</h2>
+<p>综合题难点通常不是不会写if，而是多个条件同时出现时不知道电路应做什么。先用一句话定义“接受输入”的时刻，再决定哪些值必须保存，最后才写代码。这个顺序把接口、状态和验证连在一起。</p>
+<p><strong>例10-13：用不变量检查burst_counter（综合）。</strong> 接受N&gt;0后，goal保持不变；运行态count从0开始且满足<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>c</mi><mi>o</mi><mi>u</mi><mi>n</mi><mi>t</mi><mo>&lt;</mo><mi>g</mi><mi>o</mi><mi>a</mi><mi>l</mi></mrow><annotation encoding="application/x-tex">0\le count&lt;goal</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6542em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">co</span><span class="mord mathnormal">u</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">o</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span>。只有en有效才令count加1。旧count=goal−1的工作沿得到新count=goal并退出，因此不会在run中看到count=goal后又加一次。归纳过程是：接受沿建立count=0&lt;goal；普通工作沿旧count&lt;goal−1，所以加1后仍小于goal；最后工作沿退出，不再要求run内不等式。暂停不改变count，故也保持性质。该证明解释为什么比较旧count=goal−1，而不是只背一行代码。</p>
+<p>这里还要检查两种不在普通不变量内的边界：N=0不进入run，避免goal−1无符号下溢；同步复位同时清state/count/goal/done，使首次任务不继承旧状态。测试仅跑N=3不够，至少增加N=0、1、15，忙时start、暂停、运行中复位，以及完成沿start。用“已接受的任务”和“已完成有效计数次数”写独立参考，比复制RTL的if顺序更容易找出规格误读。</p>
+<p><strong>例10-14：保持功能到底保持什么（实质变式）。</strong> 原电路每沿接收一组输入，沿后立即输出它的加和。增加一级流水后数值序列相同，却晚一拍出现。若下游用同拍valid取数，系统已经错误。必须一起延迟valid与选择信号，并确认允许新增延迟。若协议要求延迟绝不改变，就不能以“数值一样”为由插拍，只能在允许的等价变换内优化组合结构或重定时。复位后第一组、无效气泡前后、sel沿间变化，是比持续输入常量更有区分力的三个测试。</p>
+<p><strong>例10-15：反例要只改变一个关键条件（方法迁移）。</strong> 为反驳“敏感表顺序决定优先级”，只交换敏感表的两个信号，保持process内部语句不变；为反驳“删敏感信号无影响”，让被删信号单独变化，其他输入保持。两个实验检查的命题不同。再如判断“流水化降低延迟”，应比较每项从被接受到有效输出的总时间，而不是只比较时钟周期。答案中写清测量对象，比给一句“对/错”更能避免概念混淆。</p>
+<h2 id="原卷填空的两种计秒相位">10.9 原卷填空的两种计秒相位</h2>
+<p>第05章的keyboard_exam_model规定按键重启计时。本节给出原卷允许的另一种补全：计时器自由运行，按键只改变图案，松开后等待到下一个全局秒边界才旋转。两个规格都可合理解释未限定相位的题干，但边界行为不同。这里显式初始化仅为了得到可复现的教学仿真，目标硬件是否支持上电初值需在工程中确认；真实按键同步去抖不在原题简化模型内。</p>
+<p><strong>例10-16：完整自由计秒版本。</strong> 与原卷p8一样，1110、1101、1011、0111分别装入底部1、2、3、4灯。非法多键或未知值保持图案；原题“最多一个键”的假设内，只有1111表示无键。用内部qi代替读out，保留VHDL-93兼容性。</p>
+<!-- file: keyboard_exam_free.vhd -->
+<div class="sourceCode" id="cb5"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">keyboard_exam_free</span> <span class="kw">is</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">generic</span> (CLOCK_HZ <span class="ot">:</span> <span class="dt">positive</span> <span class="ot">:=</span> <span class="dv">12000000</span>);</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>          btn <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>          led <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">1</span> <span class="ot">to</span> <span class="dv">8</span>));</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity keyboard_exam_free;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">model</span> <span class="kw">of</span> <span class="fu">keyboard_exam_free</span> <span class="kw">is</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> sample <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">:=</span> <span class="st">&quot;1111&quot;</span>;</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> cnt <span class="ot">:</span> <span class="dt">natural</span> <span class="kw">range</span> <span class="dv">0</span> <span class="ot">to</span> CLOCK_HZ<span class="ot">-</span><span class="dv">1</span> <span class="ot">:=</span> <span class="dv">0</span>;</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> qi <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">1</span> <span class="ot">to</span> <span class="dv">8</span>) <span class="ot">:=</span> (<span class="ot">others=&gt;</span><span class="bn">&#39;1&#39;</span>);</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            sample <span class="ot">&lt;=</span> btn;</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> cnt<span class="ot">=</span>CLOCK_HZ<span class="ot">-</span><span class="dv">1</span> <span class="cf">then</span> cnt<span class="ot">&lt;=</span><span class="dv">0</span>;</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span> cnt<span class="ot">&lt;=</span>cnt<span class="ot">+</span><span class="dv">1</span>;</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">case</span> sample <span class="kw">is</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>                <span class="cf">when</span> <span class="st">&quot;1110&quot;</span> <span class="ot">=&gt;</span> qi<span class="ot">&lt;=</span><span class="st">&quot;11111110&quot;</span>;</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                <span class="cf">when</span> <span class="st">&quot;1101&quot;</span> <span class="ot">=&gt;</span> qi<span class="ot">&lt;=</span><span class="st">&quot;11111100&quot;</span>;</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>                <span class="cf">when</span> <span class="st">&quot;1011&quot;</span> <span class="ot">=&gt;</span> qi<span class="ot">&lt;=</span><span class="st">&quot;11111000&quot;</span>;</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>                <span class="cf">when</span> <span class="st">&quot;0111&quot;</span> <span class="ot">=&gt;</span> qi<span class="ot">&lt;=</span><span class="st">&quot;11110000&quot;</span>;</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>                <span class="cf">when</span> <span class="st">&quot;1111&quot;</span> <span class="ot">=&gt;</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> cnt<span class="ot">=</span>CLOCK_HZ<span class="ot">-</span><span class="dv">1</span> <span class="cf">then</span> qi<span class="ot">&lt;=</span>qi(<span class="dv">2</span> <span class="ot">to</span> <span class="dv">8</span>)<span class="ot">&amp;</span>qi(<span class="dv">1</span>); <span class="cf">end if;</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>                <span class="cf">when</span> <span class="kw">others</span> <span class="ot">=&gt;</span> <span class="kw">null</span>;</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end case;</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    led<span class="ot">&lt;=</span>qi;</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture model;</span></span></code></pre></div>
+<p>每个时钟process读的是旧cnt、旧sample。CLOCK_HZ=3时，初始cnt0，E1后cnt1，E2后cnt2，E3读旧2产生秒事件并清0。假定E1前按下1110、E2前释放1111：E1只采到按键，E2用旧sample装入一灯，E3用旧sample=1111旋转为11111101。松键到旋转不到三个周期，正是自由相位的含义。重启版本在E2处理旧按键时清cnt，需重新累积周期。不可把计数器终值与“释放后完整一秒”混为一谈。</p>
+<p><strong>例10-17：测试规模缩小不改变被测性质。</strong> 用CLOCK_HZ=3验证0、1、2、0回绕和旧值调度，可以很快检查计秒结构；另用公式确认真实12MHz终值11,999,999及24位容量。参数化仿真不能证明晶振真的12MHz、引脚正确或按键无抖动。这些属于板级与实现证据。完整程序应分别标出已经仿真的数字协议和仍需实物确认的条件。</p>
+<h2 id="跨章迁移练习">10.10 跨章迁移练习</h2>
+<p>以下6题是综合卷之外的无固定分值练习。原卷的逐项答案在<a href="exam.html">独立详解</a>，完整原创100分卷在<a href="mock.html">模拟卷</a>，不要把本章主题改编当作原题逐项覆盖。</p>
+<p><a id="q10-9"></a><strong>题10-9【基础】</strong>　查错题中<code>process(clk) is</code>后有局部变量声明并随后写begin，合法吗？架构结尾的裸<code>end;</code>是否一律错误？说明语法检查为什么必须看上下文。<a href="answers-10.html#a10-9">解析</a></p>
+<p><a id="q10-10"></a><strong>题10-10【迁移】</strong>　burst_counter若把终值条件改为旧count=goal，会在哪一沿退出？分别分析N=3与N=15，并给最短区分测试。<a href="answers-10.html#a10-10">解析</a></p>
+<p><a id="q10-11"></a><strong>题10-11【综合】</strong>　keyboard_exam_free在CLOCK_HZ=3、初始状态如正文，E1前按1110、E2前释放，给E1至E4沿后sample、cnt、LED；改用按键重启模型时从哪一拍开始不同？<a href="answers-10.html#a10-11">解析</a></p>
+<p><a id="q10-12"></a><strong>题10-12【迁移】</strong>　某流水改造把结果与valid晚一拍，但选择信号sel仍直通。两组输入的两路结果分别(5,9)、(20,40)，第一组sel=0、第二组sel=1。构造错误可见的沿间变化，并说明只测固定sel为什么漏错。<a href="answers-10.html#a10-12">解析</a></p>
+<p><a id="q10-13"></a><strong>题10-13【综合】</strong>　简答题要求“不改变电路逻辑功能”。给两个允许改变拍延迟和不允许改变拍延迟的应用场景，说明流水化何时可作为合格答案；列出至少三个应同步移动的元信息。<a href="answers-10.html#a10-13">解析</a></p>
+<p><a id="q10-14"></a><strong>题10-14【查证】</strong>　软件仿真所有断言通过，能否宣布12MHz按键板卡可靠工作、所有IO电压相容、指定书已读？分别列出还缺的证据，且指出哪些不应阻止数字逻辑教材继续编写。<a href="answers-10.html#a10-14">解析</a></p>
+<h2 id="来源与交付后学习">10.11 来源与交付后学习</h2>
+<p>当前考试依据：<span class="local-source" title="来源原件与制作记录保存在本地项目中">2026评分标准</span>第1页，已视觉核对；<a data-local-reference="../资料/课堂字幕/第10周%20-%20周二%20第9节.txt" title="此项为本地编写档案">第10周周二第9节字幕</a>08:27–14:54与对应<a href="https://oc.sjtu.edu.cn/courses/93954/external_tools/8329?display=borderless">课堂视频入口</a>。字幕为自动转写，准确题型与分值以正式说明为准。本书引用的是教师介绍的大类和例子，不根据转写误词发明额外考试要求。</p>
+<p>归档卷第1–2页概念与时序多选，第2–3页判断，第3–4页简答，第4页图到代码，第5页查错，第6页锁存/触发波形，第7–8页按键流水灯。全部8页已查看，完整原卷仍在公共只读目录。教材交付后的答疑可按“题10-5，我的复位写法如下”定位；学生作答、真实得分和掌握情况另记，不以教材完成率代替。</p>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="09.html"><small>上一章</small>时序约束与设计技巧</a><a href="formulas.html"><small>开卷查阅</small>符号与公式</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E6%9C%AC%E7%8F%AD%E8%80%83%E8%AF%95%E4%BE%9D%E6%8D%AE%E4%B8%8E%E6%9F%A5%E9%98%85%E6%96%B9%E6%B3%95">10.1 本班考试依据与查阅方法</a><a href="#%E6%A6%82%E5%BF%B5%E9%A2%98%E5%85%88%E5%8C%BA%E5%88%86%E5%AF%B9%E8%B1%A1%E5%86%8D%E8%AE%A1%E7%AE%97">10.2 概念题：先区分对象，再计算</a><a href="#%E5%9B%BE%E5%88%B0%E4%BB%A3%E7%A0%81%E6%B3%A2%E5%BD%A2%E5%88%B0%E8%A1%8C%E4%B8%BA">10.3 图到代码、波形到行为</a><a href="#%E9%80%90%E8%A1%8C%E6%9F%A5%E9%94%99%E7%9A%84%E5%9B%9B%E5%B1%82%E6%A3%80%E6%9F%A5">10.4 逐行查错的四层检查</a><a href="#%E7%BB%BC%E5%90%88%E4%BE%8B%E9%A2%98%E5%8F%AF%E6%9A%82%E5%81%9C%E7%9A%84%E5%AE%9A%E9%95%BF%E8%AE%A1%E6%95%B0%E4%BB%BB%E5%8A%A1">10.5 综合例题：可暂停的定长计数任务</a><a href="#%E5%BD%92%E6%A1%A3%E6%B5%81%E6%B0%B4%E7%81%AF%E9%A2%98%E7%9A%84%E6%8E%A5%E5%8F%A3%E7%BA%A6%E5%AE%9A">10.6 归档流水灯题的接口约定</a><a href="#%E7%BB%BC%E5%90%88%E8%87%AA%E6%B5%8B%E5%8D%B7">10.7 综合自测卷</a><a href="#%E4%BB%8E%E8%A7%84%E6%A0%BC%E5%88%B0%E5%8F%AF%E6%A3%80%E6%9F%A5%E7%9A%84%E5%A5%91%E7%BA%A6">10.8 从规格到可检查的契约</a><a href="#%E5%8E%9F%E5%8D%B7%E5%A1%AB%E7%A9%BA%E7%9A%84%E4%B8%A4%E7%A7%8D%E8%AE%A1%E7%A7%92%E7%9B%B8%E4%BD%8D">10.9 原卷填空的两种计秒相位</a><a href="#%E8%B7%A8%E7%AB%A0%E8%BF%81%E7%A7%BB%E7%BB%83%E4%B9%A0">10.10 跨章迁移练习</a><a href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E4%BA%A4%E4%BB%98%E5%90%8E%E5%AD%A6%E4%B9%A0">10.11 来源与交付后学习</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

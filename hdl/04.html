@@ -1,0 +1,409 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第04章 存储、时钟与寄存器 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="04" data-kind="chapter"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link current" aria-current="page" href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>正文</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="selected" href="04.html">正文与练习</a><a class="" href="answers-04.html">独立解析</a></div><article class="prose"><h1 id="第04章-存储时钟与寄存器">第04章 存储、时钟与寄存器</h1>
+<p><a href="about.html">目录</a> · <a href="03.html">上一章</a> · <a href="05.html">下一章</a> · <a href="answers-04.html">解析</a></p>
+<h2 id="目标与先修">4.1 目标与先修</h2>
+<p>先修：组合逻辑、process和向量。本章增加“记住过去”的能力。学完应能从波形区分锁存器与触发器，正确写同步/异步复位和使能，并在每个有效边沿更新寄存器。计数器、状态机、流水线都依赖这一套规则。</p>
+<p>如果相同当前输入可能对应不同输出，必须再知道内部保存了什么，这就是状态。一个保存1位的单元可记0或1；八个共同控制的位组成八位寄存器。数据输入叫D，保存输出叫Q；D改变不一定立即改变Q，取决于保存规则。</p>
+<p><a id="k15"></a></p>
+<p><a id="k16"></a></p>
+<h2 id="电平敏感与边沿触发">4.2 电平敏感与边沿触发</h2>
+<p>锁存器（latch）在使能有效期间透明，Q跟随D；使能无效时保持最后的值。下面是有意设计的高电平透明锁存器。它和第03章的“意外锁存”代码相同，区别是规格是否要求这种行为。</p>
+<!-- file: latch1.vhd -->
+<div class="sourceCode" id="cb1"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">latch1</span> <span class="kw">is</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (d<span class="ot">,</span> en <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity latch1;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">latch1</span> <span class="kw">is</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(d<span class="ot">,</span> en)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> en <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>            q <span class="ot">&lt;=</span> d;</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><strong>例04-1：透明窗口（原创）。</strong> t=0时en=1、d=0，稳定后q=0；t=2 ns时d=1，q跟随变1；t=4 ns时en=0，q保存1；t=6 ns时d变0，q仍1；t=8 ns时en重新为1，q才变0。这里ns是纳秒，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> ns</mtext><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mtext> s</mtext></mrow><annotation encoding="application/x-tex">1\text{ ns}=10^{-9}\text{ s}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mord text"><span class="mord"> ns</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mord text"><span class="mord"> s</span></span></span></span></span>，即十亿分之一秒。</p>
+<p><strong>例04-2：将使能换成时钟并不自动成为触发器（原创）。</strong> 即便把en命名为clk，只要仍用 <code>if clk='1' then</code>，整个高电平阶段都会透明。若希望只在0→1瞬间采样，必须写 <code>if rising_edge(clk) then</code>。触发器（flip-flop）的输出在边沿之外保持，上升沿到下一上升沿之间D可以变化很多次而不立刻影响Q。</p>
+<p>时钟是一种周期性信号。相邻两个同类边沿的时间差为周期T，频率 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">f=1/T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>。若T=20 ns，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>20</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mtext> Hz</mtext><mo>=</mo><mn>50</mn><mtext> MHz</mtext></mrow><annotation encoding="application/x-tex">f=1/(20\times10^{-9})=50\times10^6\text{ Hz}=50\text{ MHz}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">9</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span><span class="mord text"><span class="mord"> Hz</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">50</span><span class="mord text"><span class="mord"> MHz</span></span></span></span></span>。Hz表示每秒周期数；MHz是一百万Hz。占空比是高电平时间除以周期，例如高5 ns、低15 ns仍是20 ns周期，但占空比25%。本书普通上升沿逻辑按完整周期采样，不按高电平长度计数。</p>
+<p><strong>例04-3：边沿采样（原创）。</strong> 上升沿在5、15、25 ns，D分别在3 ns变1、12 ns变0、20 ns变1。忽略物理建立保持违例，Q在三个上升沿后依次1、0、1。D在12 ns变化时，Q保持上一个沿的1直到15 ns。</p>
+<p><strong>例04-4：改成下降沿（原创）。</strong> 相同时钟下降沿在10、20、30 ns；为了不让数据恰在采样时改变，把第三次D变化放在22 ns。三个下降沿采到1、0、1。修改代码用 <code>falling_edge(clk)</code>，而不是在上升沿模板内把某个数据取反。本书默认上升沿，其他沿必须显式说明。</p>
+<p>对正常0/1时钟，<code>clk'event and clk='1'</code> 与 <code>rising_edge(clk)</code>常表现相同；但九值逻辑下不同，例如从U到1前者可成立，而 <code>rising_edge</code> 不把它作为正常0到1边沿。采用标准函数可表达更明确的边沿语义。</p>
+<p><a id="k17"></a></p>
+<h2 id="复位把状态带到已知起点">4.3 复位把状态带到已知起点</h2>
+<p>复位规定起始状态，不等于重新执行整个程序。高有效rst=1表示请求清零；低有效rst_n=0表示请求清零。同步复位只在有效时钟沿被采样；异步复位无需等待时钟沿就影响寄存器。代码中的位置表达这种区别。</p>
+<p><strong>完整文件：同步复位、使能寄存器。</strong></p>
+<!-- file: reg8_sync.vhd -->
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">reg8_sync</span> <span class="kw">is</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> rst<span class="ot">,</span> en <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>          d <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>          q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>));</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity reg8_sync;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">reg8_sync</span> <span class="kw">is</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> q_i <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                q_i <span class="ot">&lt;=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> en <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                q_i <span class="ot">&lt;=</span> d;</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> q_i;</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><code>(others=&gt;'0')</code> 将目标范围全部置0，自动匹配8位。先检查rst，后检查en，表示复位优先于使能；rst=0且en=0时不赋值，保持。这次缺少else恰好是所需触发器使能，不是组合process的意外锁存。</p>
+<p><strong>例04-5：复位与使能同时有效（原创）。</strong> 某个上升沿前q=37，d=92，rst=en=1。先进入rst分支，沿后q=0；不会装92。下一个沿rst=0、en=1才装92。再一个沿en=0，即使d=12也保持92。这里数值都按8位unsigned显示，只为阅读方便。</p>
+<p><strong>例04-6：复位脉冲完全落在两个沿之间（原创）。</strong> 上升沿在10、20 ns，rst在12 ns拉高、18 ns拉低，同步寄存器没在有效沿看到rst=1，因此不会复位。敏感列表改成 <code>(clk,rst)</code> 但仍把rst条件放在 <code>rising_edge</code> 内，仍然是同步复位；事件唤醒不等于满足边沿条件。</p>
+<p><strong>完整文件：异步复位、使能寄存器。</strong></p>
+<!-- file: reg8_async.vhd -->
+<div class="sourceCode" id="cb3"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">reg8_async</span> <span class="kw">is</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> rst<span class="ot">,</span> en <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>          d <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>          q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>));</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity reg8_async;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">reg8_async</span> <span class="kw">is</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> q_i <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk<span class="ot">,</span> rst)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> rst <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            q_i <span class="ot">&lt;=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elsif</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> en <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                q_i <span class="ot">&lt;=</span> d;</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> q_i;</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><strong>例04-7：同一脉冲用于异步复位（原创）。</strong> rst在12 ns拉高时process被唤醒，不需上升沿就把q_i安排为0；复位期间即使时钟上升也仍为0。18 ns释放复位没有上升沿，寄存器保持0；20 ns上升沿再按en、d工作。</p>
+<p><strong>例04-8：改为低有效异步复位（原创）。</strong> 接口改为rst_n，列表写 <code>(clk,rst_n)</code>，最外层条件改 <code>if rst_n='0' then</code>，其余不变。不能只改端口名字而不改比较值。真实器件对异步复位释放有恢复/移除时间要求，常采用异步拉入、同步释放；仿真模板本身不保证板上安全释放，见第09章。</p>
+<p><a id="k18"></a></p>
+<h2 id="使能移位与多个寄存器">4.4 使能、移位与多个寄存器</h2>
+<p>使能决定某个有效时钟沿是否装载数据。时钟仍连续运行，不能把 <code>clk and en</code> 当作等价通用替代，因为en变化可能产生额外时钟边沿。第09章解释门控时钟毛刺与专用时钟资源。</p>
+<p>四位移位寄存器一次将旧q(2 downto 0)移到新q(3 downto 1)，串行输入sin放入新q(0)。这里按下标意义叫向高位移位；画图的左右方向必须与下标标记一致。</p>
+<!-- file: shift4.vhd -->
+<div class="sourceCode" id="cb4"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">shift4</span> <span class="kw">is</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> rst<span class="ot">,</span> en<span class="ot">,</span> sin <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>          q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>));</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity shift4;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">shift4</span> <span class="kw">is</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> q_i <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                q_i <span class="ot">&lt;=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> en <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                q_i <span class="ot">&lt;=</span> q_i(<span class="dv">2</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">&amp;</span> sin;</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> q_i;</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><strong>例04-9：串入1011（原创）。</strong> 复位后0000，四个使能沿依次输入1、0、1、1，结果为0001、0010、0101、1011。每个新值都由沿前旧q计算；一个沿不会把新输入一次传播四级。</p>
+<p><strong>例04-10：中途暂停（原创）。</strong> 前两个使能沿得到0010，下一沿en=0、sin=1，q仍0010；再一个沿en=1、sin=1，q变0101。暂停使延迟按实际时钟数增加，但有效采样的排列没有改变。</p>
+<p>两条时钟内信号赋值 <code>q1&lt;=d; q2&lt;=q1;</code> 也读取沿前旧q1，形成两级寄存器。不能按普通程序直觉认为q2同沿拿到新d。若用process变量 <code>v:=d; q2&lt;=v;</code>，则q2同沿采到d，结构变了。第06章给逐delta推演。</p>
+<h2 id="存储电路的统一模型先求下一状态">4.5 存储电路的统一模型：先求下一状态</h2>
+<p>把寄存器当前保存值记作<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">Q_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>，第k个有效时钟沿之后的值记为<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">Q_{k+1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>。组合逻辑先根据旧状态和输入求下一状态，再由时钟沿把结果装入寄存器。对§4.3的同步复位使能寄存器，严格规则是</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Q</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>0</mn><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>r</mi><mi>s</mi><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>D</mi><mi>k</mi></msub><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>r</mi><mi>s</mi><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn><mtext>且</mtext><mi>e</mi><msub><mi>n</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>Q</mi><mi>k</mi></msub><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>r</mi><mi>s</mi><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn><mtext>且</mtext><mi>e</mi><msub><mi>n</mi><mi>k</mi></msub><mo>=</mo><mn>0.</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+Q_{k+1}=\begin{cases}
+0,&amp;rst_k=1,\\
+D_k,&amp;rst_k=0\text{且}en_k=1,\\
+Q_k,&amp;rst_k=0\text{且}en_k=0.
+\end{cases}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">s</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">s</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mord text"><span class="mord cjk_fallback">且</span></span><span class="mord mathnormal">e</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">s</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mord text"><span class="mord cjk_fallback">且</span></span><span class="mord mathnormal">e</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>这里带下标的输入指边沿到来时被采样的值，不是沿后Testbench刚改的新输入。硬件可看成D触发器前放选择器：复位选择0，否则使能选择外部D，否则选择反馈Q。反馈经过触发器，具有明确的一拍存储；它与第03章没有存储元件的组合自反馈不同。</p>
+<p><strong>例04-11：交换两个寄存器。</strong> 同一上升沿中写<code>a&lt;=b; b&lt;=a;</code>，右侧均取沿前值。若旧a=3、b=9，沿后a=9、b=3，真正交换。改成两个变量并顺序写<code>a:=b; b:=a;</code>，第一步a立刻成为9，第二步b读到新a，两者都为9，语义不同。反之，若先用临时变量保存旧a，再交换变量，又能正确。读时序代码要画出旧值到新值的箭头，而非仅看行序。</p>
+<p><strong>实质变式：带使能的流水链。</strong> <code>if en='1' then q1&lt;=d; q2&lt;=q1; end if;</code>中两个寄存器同时暂停，q2保存的是上一个<strong>有效采样</strong>的q1；若只给q1使能而q2每拍更新，暂停期间q2会追上q1。两种电路对连续en=1可能相同，一旦暂停就不同。这是后续流水线valid对齐的先修。</p>
+<h2 id="原卷两段波形逐事件解释为何更新或保持">4.6 原卷两段波形：逐事件解释为何更新或保持</h2>
+<p>来源为已购原卷PDF p6综合3，整题10分，未给两段单独分值。题目明确Q初始为1、忽略硬件延时。原图未标数值时间，下面以先后事件定位，不给原题虚构ns刻度。新增仿真用等间隔事件复现相同先后关系，仅用于验证逻辑。</p>
+<h3 id="第一段低有效异步复位的高电平透明锁存器">第一段：低有效异步复位的高电平透明锁存器</h3>
+<p>最外层<code>reset='0'</code>无须边沿就清零；否则<code>clock='1' and enable='0'</code>时Q跟随D。没有<code>event</code>或边沿函数，故不是D触发器。enable虽叫使能，却是低有效。原代码的<code>Q&lt;=Q</code>只表示保持，内部信号实现可以直接省略。</p>
+<!-- file: exam_latch.vhd -->
+<div class="sourceCode" id="cb5"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">exam_latch</span> <span class="kw">is</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (reset_n<span class="ot">,</span> enable_n<span class="ot">,</span> d<span class="ot">,</span> clk <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity exam_latch;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">model</span> <span class="kw">of</span> <span class="fu">exam_latch</span> <span class="kw">is</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> qi <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;1&#39;</span>; <span class="co">-- Original exercise assumes Q initially 1.</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(reset_n<span class="ot">,</span> enable_n<span class="ot">,</span> d<span class="ot">,</span> clk)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> reset_n<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>            qi <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elsif</span> (clk<span class="ot">=</span><span class="bn">&#39;1&#39;</span>) <span class="kw">and</span> (enable_n<span class="ot">=</span><span class="bn">&#39;0&#39;</span>) <span class="cf">then</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>            qi <span class="ot">&lt;=</span> d;</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> qi;</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture model;</span></span></code></pre></div>
+<p>初始化1只落实题干给定的仿真起点；不宣称任意硬件上电必为1。正常工程应明确复位或器件初值配置。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>事件顺序</th>
+<th>输入变化与当时条件</th>
+<th>Q事件后</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始</td>
+<td>clock=0、enable=0、reset=1、D=0</td>
+<td>1</td>
+<td>题设初值，窗口关闭</td>
+</tr>
+<tr>
+<td>第1上升沿</td>
+<td>clock变1，reset=1、enable=0、D=0</td>
+<td>0</td>
+<td>窗口打开，跟随D</td>
+</tr>
+<tr>
+<td>reset拉低</td>
+<td>第1高电平内，reset变0</td>
+<td>0</td>
+<td>异步复位优先</td>
+</tr>
+<tr>
+<td>第1下降沿</td>
+<td>reset仍0</td>
+<td>0</td>
+<td>仍复位</td>
+</tr>
+<tr>
+<td>D升为1</td>
+<td>第1低电平内，reset仍0</td>
+<td>0</td>
+<td>不能覆盖复位</td>
+</tr>
+<tr>
+<td>第2上升沿</td>
+<td>reset仍0</td>
+<td>0</td>
+<td>仍复位</td>
+</tr>
+<tr>
+<td>reset释放</td>
+<td>第2高电平内，reset变1，enable=0、D=1</td>
+<td>1</td>
+<td>窗口此时开放，立即跟随D</td>
+</tr>
+<tr>
+<td>第2下降沿</td>
+<td>clock变0</td>
+<td>1</td>
+<td>窗口关闭，保存1</td>
+</tr>
+<tr>
+<td>第3上升沿</td>
+<td>D=1、enable=0</td>
+<td>1</td>
+<td>透明但数据未变</td>
+</tr>
+<tr>
+<td>enable升为1</td>
+<td>第3高电平内</td>
+<td>1</td>
+<td>关闭透明条件</td>
+</tr>
+<tr>
+<td>后续下降沿、D降0、第4脉冲</td>
+<td>enable保持1，reset=1</td>
+<td>1</td>
+<td>始终保持</td>
+</tr>
+</tbody>
+</table></div>
+<p>最容易漏的变化是“reset释放时Q升1”：它发生在高电平中间，并非时钟边沿。若把这段当触发器，会错误地拖到下一沿。</p>
+<h3 id="第二段下降沿触发低有效同步复位">第二段：下降沿触发、低有效同步复位</h3>
+<p>最外层条件是<code>clock'event and clock='0'</code>。只有时钟下降沿进入内部；reset低有效但在该条件内部，因此复位是同步的。enable同样低有效。D变化、reset变化虽然能唤醒原敏感列表，却不能凭空满足时钟事件条件。</p>
+<!-- file: exam_ff_fall.vhd -->
+<div class="sourceCode" id="cb6"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">exam_ff_fall</span> <span class="kw">is</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (reset_n<span class="ot">,</span> enable_n<span class="ot">,</span> d<span class="ot">,</span> clk <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity exam_ff_fall;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">model</span> <span class="kw">of</span> <span class="fu">exam_ff_fall</span> <span class="kw">is</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> qi <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;1&#39;</span>; <span class="co">-- Original exercise assumes Q initially 1.</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(reset_n<span class="ot">,</span> enable_n<span class="ot">,</span> d<span class="ot">,</span> clk)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> clk<span class="bn">&#39;event</span> <span class="kw">and</span> clk<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> reset_n<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                qi <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> enable_n<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>                qi <span class="ot">&lt;=</span> d;</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> qi;</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture model;</span></span></code></pre></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>Q事件后</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始、第1上升沿</td>
+<td>1</td>
+<td>无下降沿，保留题设值</td>
+</tr>
+<tr>
+<td>reset拉低</td>
+<td>1</td>
+<td>同步复位不立即响应</td>
+</tr>
+<tr>
+<td>第1下降沿，reset=0</td>
+<td>0</td>
+<td>在有效沿清零</td>
+</tr>
+<tr>
+<td>D升1、第2上升沿、reset释放</td>
+<td>0</td>
+<td>均不是下降沿</td>
+</tr>
+<tr>
+<td>第2下降沿，reset=1、enable=0、D=1</td>
+<td>1</td>
+<td>允许采样1</td>
+</tr>
+<tr>
+<td>第3上升沿、enable升1</td>
+<td>1</td>
+<td>无有效更新</td>
+</tr>
+<tr>
+<td>第3下降沿，enable=1</td>
+<td>1</td>
+<td>使能无效，保持</td>
+</tr>
+<tr>
+<td>D降0与第4脉冲</td>
+<td>1</td>
+<td>后续下降沿仍禁用</td>
+</tr>
+</tbody>
+</table></div>
+<figure>
+<img src="%E6%95%99%E6%9D%90/assets/storage_exam_events.svg" alt="原卷两段存储代码的事件序列重绘" />
+<figcaption aria-hidden="true">原卷两段存储代码的事件序列重绘</figcaption>
+</figure>
+<p>图中E0为初始，E1–E13依次为第1上升沿、复位拉低、第1下降沿、D升1、第2上升沿、复位释放、第2下降沿、第3上升沿、使能变无效、第3下降沿、D降0、第4上升沿、第4下降沿。横轴仅表示事件先后，不是原卷的时间刻度；两路输出均已按同一事件顺序通过NVC核验。</p>
+<p>两段最后都为1不能证明中途波形相同。第一段在第1上升沿清成0，第二段在第1下降沿才成0；第一段在reset释放即升1，第二段在第2下降沿才升1。必须画变化时刻，而非只给最后一个值。</p>
+<p><strong>变式例04-12：只交换reset条件位置。</strong> 将第二段的reset判断移到下降沿判断外，并把下降沿改成elsif，立刻变成异步复位：reset拉低时就清零，释放时如果没有下降沿则保持0。与第一段仍不同，因为它没有透明窗口。极性、同步性、采样边沿必须分别判断。</p>
+<h2 id="异步置位输出高阻与内部存储的区别">4.7 异步置位、输出高阻与内部存储的区别</h2>
+<p>课堂典型设计p8把异步控制有效时的输出设为固定10100100。本质是某些位异步置1、某些位异步清0，不是把外部D随时装入。下面完整模型按该含义写出。</p>
+<!-- file: reg8_async_pattern.vhd -->
+<div class="sourceCode" id="cb7"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">reg8_async_pattern</span> <span class="kw">is</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> force_pattern <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>          d <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>          q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>));</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity reg8_async_pattern;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">reg8_async_pattern</span> <span class="kw">is</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk<span class="ot">,</span>force_pattern)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> force_pattern<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            q <span class="ot">&lt;=</span> <span class="st">&quot;10100100&quot;</span>;</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elsif</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>            q <span class="ot">&lt;=</span> d;</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><strong>例04-13。</strong> 时钟低电平时force_pattern拉高，Q立即变A4；这时D改变不影响Q。控制释放时不自动装D，下一上升沿才采样。若把固定向量改为变量D并仍在异步分支装载，就已不再是普通复位/置位触发器模板，不能假定目标FPGA有这样的异步装载资源。</p>
+<p>TTL374类器件还把内部寄存器与输出使能分开。下面模型在每个上升沿存入data；oe_n=0时把存储值送到qout，oe_n=1时释放输出。</p>
+<!-- file: reg8_tristate.vhd -->
+<div class="sourceCode" id="cb8"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">reg8_tristate</span> <span class="kw">is</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> oe_n <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>          data <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>          qout <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>));</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity reg8_tristate;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">reg8_tristate</span> <span class="kw">is</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> qi <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span> qi<span class="ot">&lt;=</span>data; <span class="cf">end if;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    qout <span class="ot">&lt;=</span> qi <span class="kw">when</span> oe_n<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">else</span> (<span class="ot">others=&gt;</span><span class="bn">&#39;Z&#39;</span>);</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><strong>实质变式例04-14。</strong> oe_n=1时经历一个上升沿、data=A5，内部仍存入A5，但引脚是Z。之后不改变时钟，仅把oe_n拉0，立即能读到A5。这证明输出使能不等于寄存器时钟使能。若希望隐藏输出期间也暂停采样，应额外在时钟进程内加入数据使能条件，属于另一规格。</p>
+<h2 id="综合设计升序led数组与循环移动">4.8 综合设计：升序LED数组与循环移动</h2>
+<p>原卷p7–8把LED定义为<code>std_logic_vector(1 to 8)</code>，板上从上到下为LED1到LED8，低电平点亮。教材常用downto，遇到这种接口必须回到<strong>物理位置和数组下标</strong>推导，不能套用“左移就是往高位”。</p>
+<p>最低一个灯是LED8，所以应输出<code>11111110</code>；最低两个是LED7、8，对应<code>11111100</code>；三个是<code>11111000</code>；四个是<code>11110000</code>。字符串的第一个字符对应下标1，最后一个对应8。按键输入又是另一组编号，必须独立按题给连接表解释，不得由LED下标猜按键序号。原卷注释的key1–4次序与后页给定case注释存在不一致，最终按后页明确的<code>1110</code>点1灯等代码要求逐项说明，原卷详解将保留此歧义。</p>
+<p>希望“向上移动一位”，每个新LED(i)接原LED(i+1)，对i=1到7；最上端原LED1绕回最下端LED8。这正是<code>old(2 to 8) &amp; old(1)</code>。若只拼接’1’，叫补灭灯的移位，不是循环；经过8次所有灯可能熄灭。</p>
+<!-- file: led_rotate8.vhd -->
+<div class="sourceCode" id="cb9"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">led_rotate8</span> <span class="kw">is</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> rst<span class="ot">,</span> load<span class="ot">,</span> step <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>          pattern <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">1</span> <span class="ot">to</span> <span class="dv">8</span>);</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>          led <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic_vector</span>(<span class="dv">1</span> <span class="ot">to</span> <span class="dv">8</span>));</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity led_rotate8;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">led_rotate8</span> <span class="kw">is</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> qi <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">1</span> <span class="ot">to</span> <span class="dv">8</span>);</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> qi <span class="ot">&lt;=</span> (<span class="ot">others=&gt;</span><span class="bn">&#39;1&#39;</span>);</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> load<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> qi<span class="ot">&lt;=</span>pattern;</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> step<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> qi<span class="ot">&lt;=</span>qi(<span class="dv">2</span> <span class="ot">to</span> <span class="dv">8</span>) <span class="ot">&amp;</span> qi(<span class="dv">1</span>);</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    led<span class="ot">&lt;=</span>qi;</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p><strong>例04-15（综合选法）。</strong> 先装入最低两灯<code>11111100</code>，下一step沿后<code>11111001</code>，亮灯转到LED6、7；再一步<code>11110011</code>，亮LED5、6。load和step同时1时选择load，防止按键装载图案同沿又被移动。第05章负责产生每秒一次step，本模块只负责移动，使计时与数据排列分工明确。</p>
+<p>检查方法有两条独立不变量：循环一次前后0的数量不变；连续8次step后恢复原图案。只用全1或全0测试移动方向没有意义，因为两者旋转后都不变。选单0或不对称图案，才能区分上移、下移、补位与循环。</p>
+<h2 id="常见误解与模板检查">4.9 常见误解与模板检查</h2>
+<p>区分三个层次：有效电平决定复位极性；if在边沿内外决定同步性；if/elsif顺序决定优先级。q没有复位又没有有效采样时，仿真可能为U；不能声称硬件必定上电0。部分器件支持配置初值，但必须有工具和器件依据。读波形时标记“边沿前输入”和“边沿后输出”，不要让测试激励恰好卡在同一沿而不说明调度次序。</p>
+<h2 id="分层练习原创">4.10 分层练习（原创）</h2>
+<p><a id="q04-1"></a><strong>题04-1</strong>　时钟周期8 ns，频率多少MHz？高电平2 ns，占空比多少？<a href="answers-04.html#a04-1">解析</a></p>
+<p><a id="q04-2"></a><strong>题04-2</strong>　锁存器en=1期间D先0后1，之后en=0且D变0，最后Q是什么？改为上升沿触发器时还需要知道什么信息？<a href="answers-04.html#a04-2">解析</a></p>
+<p><a id="q04-3"></a><strong>题04-3</strong>　同步寄存器初始q=5。三个上升沿的(rst,en,d)依次为(0,0,9)、(1,1,9)、(0,1,9)，给出沿后q。<a href="answers-04.html#a04-3">解析</a></p>
+<p><a id="q04-4"></a><strong>题04-4</strong>　异步复位代码漏把rst放入敏感列表，rst在时钟不变时拉高，会发生什么仿真问题？<a href="answers-04.html#a04-4">解析</a></p>
+<p><a id="q04-5"></a><strong>题04-5</strong>　shift4复位后依次串入1、1、0，三次都使能；第四个沿禁用，第五沿使能且串入0。逐沿列q。<a href="answers-04.html#a04-5">解析</a></p>
+<p><a id="q04-6"></a><strong>题04-6</strong>　为何时钟process里不赋值可以表达保持，而组合process里缺赋值可能意外生成锁存器？用触发条件解释。<a href="answers-04.html#a04-6">解析</a></p>
+<h3 id="波形与控制条件迁移">波形与控制条件迁移</h3>
+<p><a id="q04-7"></a><strong>题04-7</strong>　沿前a=2、b=7，同一时钟process中依次a&lt;=b、b&lt;=a，沿后各是多少？改成变量即时赋值后呢？ <a href="answers-04.html#a04-7">解析</a></p>
+<p><a id="q04-8"></a><strong>题04-8</strong>　原卷第一段在reset释放那一刻，若enable已变为1，Q是否升1？若clock为0又如何？ <a href="answers-04.html#a04-8">解析</a></p>
+<p><a id="q04-9"></a><strong>题04-9</strong>　原卷第二段把enable升1的时刻推迟到第3下降沿之后，而D仍在该沿之后才降0，Q在第3下降沿会怎样？这个变式能区分什么行为？ <a href="answers-04.html#a04-9">解析</a></p>
+<p><a id="q04-10"></a><strong>题04-10</strong>　设计下降沿、低有效同步复位、低有效使能的一位寄存器，列出最小必要敏感列表，说明reset变化是否立即更新。 <a href="answers-04.html#a04-10">解析</a></p>
+<p><a id="q04-11"></a><strong>题04-11</strong>　异步固定置A4模型在force_pattern=1时D改变，Q如何？释放控制但时钟不变时如何？ <a href="answers-04.html#a04-11">解析</a></p>
+<p><a id="q04-12"></a><strong>题04-12</strong>　reg8_tristate在oe_n=1时采样到3C，随后oe_n=0但未再到时钟沿，引脚值是什么？若需要输出0而非Z，改哪一处？ <a href="answers-04.html#a04-12">解析</a></p>
+<p><a id="q04-13"></a><strong>题04-13</strong>　升序LED原值01111111，按上移循环公式执行一次。再执行7次结果是什么？若用qi(2 to 8)&amp;‘1’，有什么不同？ <a href="answers-04.html#a04-13">解析</a></p>
+<p><a id="q04-14"></a><strong>题04-14</strong>　两个寄存器q1&lt;=d、q2&lt;=q1。仅q1有使能，初始q1=1、q2=0，在en=0时再来一沿，q2是多少？若两个都受en控制呢？ <a href="answers-04.html#a04-14">解析</a></p>
+<p><a id="q04-15"></a><strong>题04-15</strong>　某电路必须记住任何时刻出现的报警，并在人工清除时归零。为何不能直接拿本章低有效锁存器模板当完整工程方案？说明还缺哪几项规格。 <a href="answers-04.html#a04-15">解析</a></p>
+<h2 id="来源">4.11 来源</h2>
+<p><span class="local-source" title="来源原件与制作记录保存在本地项目中">典型数字电路设计</span>第2–10页锁存、触发器、复位与寄存器；<span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-1</span>第27–31页时钟过程；<span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-2</span>第4页信号/变量寄存差别。课件第6页少一层end if，已按原图视觉检查并修复为本章模板。各数值波形为原创。物理时序限制在第09章，不用理想仿真代替时序分析。</p>
+<p>本轮新增原卷p6逐事件推导、p7–8升序低有效LED；典型数字电路p8、p12固定异步置位与寄存三态输出。原题无时间刻度，验证时间仅复现事件次序，不冒称原题实际ns数值。</p>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="03.html"><small>上一章</small>组合逻辑与并发描述</a><a href="05.html"><small>下一章</small>计数器与算术电路</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E7%9B%AE%E6%A0%87%E4%B8%8E%E5%85%88%E4%BF%AE">4.1 目标与先修</a><a href="#%E7%94%B5%E5%B9%B3%E6%95%8F%E6%84%9F%E4%B8%8E%E8%BE%B9%E6%B2%BF%E8%A7%A6%E5%8F%91">4.2 电平敏感与边沿触发</a><a href="#%E5%A4%8D%E4%BD%8D%E6%8A%8A%E7%8A%B6%E6%80%81%E5%B8%A6%E5%88%B0%E5%B7%B2%E7%9F%A5%E8%B5%B7%E7%82%B9">4.3 复位把状态带到已知起点</a><a href="#%E4%BD%BF%E8%83%BD%E7%A7%BB%E4%BD%8D%E4%B8%8E%E5%A4%9A%E4%B8%AA%E5%AF%84%E5%AD%98%E5%99%A8">4.4 使能、移位与多个寄存器</a><a href="#%E5%AD%98%E5%82%A8%E7%94%B5%E8%B7%AF%E7%9A%84%E7%BB%9F%E4%B8%80%E6%A8%A1%E5%9E%8B%E5%85%88%E6%B1%82%E4%B8%8B%E4%B8%80%E7%8A%B6%E6%80%81">4.5 存储电路的统一模型：先求下一状态</a><a href="#%E5%8E%9F%E5%8D%B7%E4%B8%A4%E6%AE%B5%E6%B3%A2%E5%BD%A2%E9%80%90%E4%BA%8B%E4%BB%B6%E8%A7%A3%E9%87%8A%E4%B8%BA%E4%BD%95%E6%9B%B4%E6%96%B0%E6%88%96%E4%BF%9D%E6%8C%81">4.6 原卷两段波形：逐事件解释为何更新或保持</a><a href="#%E5%BC%82%E6%AD%A5%E7%BD%AE%E4%BD%8D%E8%BE%93%E5%87%BA%E9%AB%98%E9%98%BB%E4%B8%8E%E5%86%85%E9%83%A8%E5%AD%98%E5%82%A8%E7%9A%84%E5%8C%BA%E5%88%AB">4.7 异步置位、输出高阻与内部存储的区别</a><a href="#%E7%BB%BC%E5%90%88%E8%AE%BE%E8%AE%A1%E5%8D%87%E5%BA%8Fled%E6%95%B0%E7%BB%84%E4%B8%8E%E5%BE%AA%E7%8E%AF%E7%A7%BB%E5%8A%A8">4.8 综合设计：升序LED数组与循环移动</a><a href="#%E5%B8%B8%E8%A7%81%E8%AF%AF%E8%A7%A3%E4%B8%8E%E6%A8%A1%E6%9D%BF%E6%A3%80%E6%9F%A5">4.9 常见误解与模板检查</a><a href="#%E5%88%86%E5%B1%82%E7%BB%83%E4%B9%A0%E5%8E%9F%E5%88%9B">4.10 分层练习（原创）</a><a href="#%E6%9D%A5%E6%BA%90">4.11 来源</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

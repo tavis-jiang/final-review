@@ -1,0 +1,235 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>原创综合模拟卷：完整解析 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="mock-answers" data-kind="reference"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility current" href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>参考资料</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><article class="prose"><h1 id="原创综合模拟卷完整解析">原创综合模拟卷：完整解析</h1>
+<p><a href="mock.html">题目卷</a> · <a href="about.html">教材目录</a>。以下分步分值为训练建议，不是本届官方评分细则。多选和判断应保留条件说明；设计题接受满足同一接口契约的等价写法。新增完整模块均以file标记提取后编译，自检证据见<span class="local-source" title="来源原件与制作记录保存在本地项目中">核验记录</span>。</p>
+<p><a id="ma-1"></a></p>
+<h2 id="m-1-多选8分">M-1 多选（8分）</h2>
+<p><a href="mock.html#m-1">题目</a>。第1组AC：5输入有<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">2^5=32</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span></span></span></span>地址，每输出需32位，双独立输出需64位；B错在函数数应为<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">2^{32}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">32</span></span></span></span></span></span></span></span></span></span></span></span>；D混淆BRAM和分布式RAM。第2组AC：A明确器件及模式条件，C符合Flash非易失性；B混淆USB下载器与JTAG电气协议，D忽略SRAM掉电丢失后必须恢复配置。第3组CD：C是DSP硬块职责，D有受限整数计数器作为反例证明可综合；A忽略共享VCCIO，B把CPU硬件描述误当应用程序。第4组BC：process可有is，generic是展开参数；A的敏感表只是唤醒集合，优先级在内部if顺序；D把可选资源说成所有器件必备。</p>
+<p>每组选择1分、给出对象/条件理由1分。仅记字母无法检验是否理解。知识入口：08例08-13至25、02接口、03敏感列表；迁移回查<a href="exam.html#i-1">原卷I-1至10</a>。</p>
+<p><a id="ma-2"></a></p>
+<h2 id="m-2-判断8分">M-2 判断（8分）</h2>
+<p><a href="mock.html#m-2">题目</a>。①错，93下用内部信号；2008允许读out，版本不可省。②错，脉冲可完全落在两个采样沿之间，用握手/toggle仍需速率和间隔条件。③错，目的可能跨过多个源状态；单步Gray性质和连续采样之间的变化不同。④对，模拟物理时间不自动映射为精确硬件延迟。⑤对，漏赋值保存旧值可能推锁存；漏敏感信号是另一类仿真问题。⑥错，低有效全0为全亮。⑦错，寄存器增多、时钟负载和延迟均可能增加。⑧错，综合输出网表后仍需实现与配置数据生成；两种文件对象不同。每项判断与关键理由合计1分，只有无理由猜测不计满分。</p>
+<p><a id="ma-3"></a></p>
+<h2 id="m-3-类型与数值6分">M-3 类型与数值（6分）</h2>
+<p><a href="mock.html#m-3">题目</a>。①6位无符号最大63，四项最大252，7位只到127不足、8位到255足够，和需8位。5位乘数最大31，乘积最大<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>252</mn><mo>×</mo><mn>31</mn><mo>=</mo><mn>7812</mn></mrow><annotation encoding="application/x-tex">252\times31=7812</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">252</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">31</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7812</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>12</mn></msup><mo>=</mo><mn>4096</mn><mo>&lt;</mo><mn>7813</mn><mo>≤</mo><mn>8192</mn><mo>=</mo><msup><mn>2</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">2^{12}=4096&lt;7813\le8192=2^{13}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6835em;vertical-align:-0.0391em;"></span><span class="mord">4096</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">7813</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8192</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">13</span></span></span></span></span></span></span></span></span></span></span></span>，需13位。先将输入扩到8位再加，不得先在6位中溢出后扩宽。（2分）</p>
+<p>②精确和10。4位补码表示范围−8..7，结果位1010按signed解释为−6，所以两个正数加出负数，溢出；5位01010表示10，范围−16..15，未溢出。应先符号扩展到5位再相加。（2分）</p>
+<p>③<code>(-7) mod 3=2</code>，因为−7=(−3)×3+2，mod余数与除数同号（非零时）；<code>(-7) rem 3=-1</code>，因为商向0截断为−2，−7=(−2)×3−1，rem余数与被除数同号。std_logic_vector只给位数组，不指定unsigned或signed数值解释；标准numeric_std算术须明确转换。（2分）检查见<a href="02.html#k09">02类型与算术</a>。</p>
+<p><a id="ma-4"></a></p>
+<h2 id="m-4-同步采样表决8分">M-4 同步采样表决（8分）</h2>
+<p><a href="mock.html#m-4">题目</a>。组合函数可写“所有三人子集同时赞成”的10项或式；4票和5票也至少包含一个全1三人子集，所以自然满足“至少三票”。也可数1的个数并比较≥3。组合计票结果接一个使能寄存器，rst优先清零，en=0保持。组合函数和硬件分解2分。</p>
+<p>下面完整模块使用循环表达组合计数，for静态展开并不表示用5个时钟依次投票。局部变量每次有效采样重新清0；它不是跨周期保存的计票器。</p>
+<!-- file: vote5_sampled.vhd -->
+<div class="sourceCode" id="cb1"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">vote5_sampled</span> <span class="kw">is</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span>rst<span class="ot">,</span>en <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>          v <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">4</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>          approve <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity vote5_sampled;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">vote5_sampled</span> <span class="kw">is</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> n <span class="ot">:</span> <span class="dt">natural</span> <span class="kw">range</span> <span class="dv">0</span> <span class="ot">to</span> <span class="dv">5</span>;</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> approve<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> en<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                n<span class="ot">:=</span><span class="dv">0</span>;</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> i <span class="kw">in</span> v<span class="bn">&#39;range</span> <span class="cf">loop</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> v(i)<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> n<span class="ot">:=</span>n<span class="ot">+</span><span class="dv">1</span>; <span class="cf">end if;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end loop;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> n<span class="ot">&gt;=</span><span class="dv">3</span> <span class="cf">then</span> approve<span class="ot">&lt;=</span><span class="bn">&#39;1&#39;</span>; <span class="cf">else</span> approve<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>; <span class="cf">end if;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p>完整声明、边沿/优先级、正确阈值、保持共4分。穷举32票型，参考直接数二进制1，比较沿后输出；还要在en=0时翻转所有票检查保持，以及rst=en=1、v全1时检查清0。10101有3票，第一沿approve=1；第二沿en=0，即便v=00000仍保持1。测试说明与两沿结果2分。未知位如何投票本题未定义，不能把此二值规格扩大为错误容忍投票系统。</p>
+<p><a id="ma-5"></a></p>
+<h2 id="m-5-暂停同时保存数值与方向8分">M-5 暂停同时保存数值与方向（8分）</h2>
+<p><a href="mock.html#m-5">题目</a>。q=1在上行和下行时下一值不同，故仅q通常不能确定未来，需要方向状态。MAX=0只输出0；MAX=1在0、1间交替。一般MAX&gt;0在峰值沿不能只反转方向而保持q，必须同时走向MAX−1；在底值沿同理立即到1。暂停应包住方向与q的全部更新。</p>
+<!-- file: triangle_pause.vhd -->
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>numeric_std<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">triangle_pause</span> <span class="kw">is</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">generic</span> (MAX <span class="ot">:</span> <span class="dt">natural</span> <span class="kw">range</span> <span class="dv">0</span> <span class="ot">to</span> <span class="dv">65535</span> <span class="ot">:=</span> <span class="dv">70</span>);</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span>rst<span class="ot">,</span>en <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; q <span class="ot">:</span> <span class="kw">out</span> <span class="dt">unsigned</span>(<span class="dv">15</span> <span class="ot">downto</span> <span class="dv">0</span>));</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity triangle_pause;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">triangle_pause</span> <span class="kw">is</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> value <span class="ot">:</span> <span class="dt">natural</span> <span class="kw">range</span> <span class="dv">0</span> <span class="ot">to</span> MAX;</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> up <span class="ot">:</span> <span class="dt">boolean</span>;</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> value<span class="ot">&lt;=</span><span class="dv">0</span>;up<span class="ot">&lt;=</span><span class="kw">true</span>;</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> en<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> MAX<span class="ot">=</span><span class="dv">0</span> <span class="cf">then</span> value<span class="ot">&lt;=</span><span class="dv">0</span>;up<span class="ot">&lt;=</span><span class="kw">true</span>;</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elsif</span> up <span class="cf">then</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> value<span class="ot">=</span>MAX <span class="cf">then</span> value<span class="ot">&lt;=</span>MAX<span class="ot">-</span><span class="dv">1</span>;up<span class="ot">&lt;=</span><span class="kw">false</span>;</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">else</span> value<span class="ot">&lt;=</span>value<span class="ot">+</span><span class="dv">1</span>;</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">end if;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> value<span class="ot">=</span><span class="dv">0</span> <span class="cf">then</span> value<span class="ot">&lt;=</span><span class="dv">1</span>;up<span class="ot">&lt;=</span><span class="kw">true</span>;</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">else</span> value<span class="ot">&lt;=</span>value<span class="ot">-</span><span class="dv">1</span>;</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">end if;</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end if;</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    q<span class="ot">&lt;=</span>to_unsigned(value<span class="ot">,</span><span class="dv">16</span>);</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p>完整程序4分；en序列1,1,1,0,1,1,1,1对应q为1,2,3,3,2,1,0,1，共2分；两个参数边界和方向说明2分。MAX=0时其他算术分支不会执行，但必须真实编译、展开和运行这个参数，不能只看默认70。测试用有效前进次数k的相位参考：MAX&gt;0时<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>k</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mi>M</mi><mi>A</mi><mi>X</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p=k\bmod(2MAX)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose">)</span></span></span></span>，q为<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>（p≤MAX）或<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>M</mi><mi>A</mi><mi>X</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">2MAX-p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>；暂停时k不变。参考式与实现的方向if不同，能发现端点重复与暂停丢方向错误。</p>
+<p><a id="ma-6"></a></p>
+<h2 id="m-6-仿真并不按信号赋值立即生效8分">M-6 仿真并不按信号赋值立即生效（8分）</h2>
+<p><a href="mock.html#m-6">题目</a>。①每沿s右值用旧s，v赋值立即生效。三沿后(s,v,a,b)分别(1,1,0,1)、(2,2,1,2)、(3,3,2,3)。a与b差1是语义导致，不能用软件顺序直觉把a也算成新s。（2分）</p>
+<p>②脉冲宽3 ns小于默认惯性延时5 ns。yi的待定上升在后续输入回落时被拒绝，保持0；yt在10 ns升1、13 ns回0，完整保留3 ns脉冲。初始已稳定是为排除启动U到0过程。（2分）</p>
+<p>③可拒绝时间倒退、列数/类型错误、期望结果错误；还应拒绝空文件。驱动发生后用适当等待越过DUT所需delta和组合层，或在约定稳定采样相位断言，不能在同delta立即读取新结果。维护非零测试计数，读完且全部比较完成后才report PASS；文件空也应failure，不能循环零次就通过。（2分）</p>
+<p>④event表示值改变；active表示该时刻有transaction，即便仍赋同值也可能active而非event。分析检查语法、类型并建立库；展开绑定实例和参数、构造层次；运行才执行事件调度。完成判据例如至少一条有效向量全部消费、最终断言完成且发出唯一PASS；单纯运行到stop-time不是已完成证明。（2分）本书<span class="local-source" title="来源原件与制作记录保存在本地项目中">06文件负向检查</span>已实际检查四类坏输入。</p>
+<p><a id="ma-7"></a></p>
+<h2 id="m-7-有效样本的历史8分">M-7 有效样本的历史（8分）</h2>
+<p><a href="mock.html#m-7">题目</a>。三个状态s0无前缀、s1末位1、s10末两位10。有效样本时转移如下；无效时任何状态保持，hit清0。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>接受0</th>
+<th>接受1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s0</td>
+<td>s0/hit0</td>
+<td>s1/hit0</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>s10/hit0</td>
+<td>s1/hit0</td>
+</tr>
+<tr>
+<td>s10</td>
+<td>s0/hit0</td>
+<td>s1/hit1</td>
+</tr>
+</tbody>
+</table></div>
+<p>s10接受1后回s1保留末尾1供重叠，三个状态含义及转移3分。</p>
+<!-- file: seq101_valid.vhd -->
+<div class="sourceCode" id="cb3"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">seq101_valid</span> <span class="kw">is</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span>rst<span class="ot">,</span>in_valid<span class="ot">,</span>x <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; hit <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity seq101_valid;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">seq101_valid</span> <span class="kw">is</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">type</span> state_t <span class="ot">is</span> (s0<span class="ot">,</span>s1<span class="ot">,</span>s10);</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> state <span class="ot">:</span> state_t;</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            hit<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> state<span class="ot">&lt;=</span>s0;</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> in_valid<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">case</span> state <span class="kw">is</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">when</span> <span class="dv">s0</span> <span class="ot">=&gt;</span> <span class="cf">if</span> x<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> state<span class="ot">&lt;=</span>s1; <span class="cf">end if;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">when</span> <span class="dv">s1</span> <span class="ot">=&gt;</span> <span class="cf">if</span> x<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span> state<span class="ot">&lt;=</span>s10; <span class="cf">end if;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">when</span> <span class="dv">s10</span> <span class="ot">=&gt;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">if</span> x<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> state<span class="ot">&lt;=</span>s1;hit<span class="ot">&lt;=</span><span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">else</span> state<span class="ot">&lt;=</span>s0;</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">end if;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end case;</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p>完整代码3分。题给有效样本串为10101，hit依次0,0,0,1,0,1；无效第二拍不消耗0。如果错误把无效拍当0，完整串为100101，第四拍不会命中，只在最后一拍命中。两种序列的差别不是“多等一拍”，而是历史被改变。（2分）hit是根据旧state和本次输入在沿后寄存的事件，不能直接替换成沿间组合输出而仍声称同一时刻有效。</p>
+<p><a id="ma-8"></a></p>
+<h2 id="m-8-gcd不变量与协议10分">M-8 GCD不变量与协议（10分）</h2>
+<p><a href="mock.html#m-8">题目</a>。①a&gt;b&gt;0时，任意同时整除a、b的数也整除a−b；反之若同时整除a−b和b，则也整除(a−b)+b=a，因此两对数的公因子集合相同，最大公因数不变。另一路同理。非零不等时大数减正小数仍为正，和a+b至少下降1，正整数和不可能无限下降；最终必相等，公共值即GCD。含0单独处理才能避免减0不前进。（3分）</p>
+<p>②接收沿E0装(27,15)，busy1，结果寄存器保持旧值。之后：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>沿</th>
+<th>沿后数对</th>
+<th>busy</th>
+<th>结果动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>(12,15)</td>
+<td>1</td>
+<td>保持</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>(12,3)</td>
+<td>1</td>
+<td>保持</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>(9,3)</td>
+<td>1</td>
+<td>保持</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>(6,3)</td>
+<td>1</td>
+<td>保持</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>(3,3)</td>
+<td>1</td>
+<td>保持</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>(3,3)</td>
+<td>0</td>
+<td>输出3</td>
+</tr>
+</tbody>
+</table></div>
+<p>E5才变相等，E6用旧相等数对完成，不能提前一拍。（3分）③新输入优先级最高，接收(0,21)沿立即result=21、busy=0，旧(65535,1)任务被取消，之后不会自动恢复或输出。若需要排队而非抢占，必须增加队列协议，不符合本题。（2分）④初始和最多131070，正数和至少2，每个非相等工作沿至少降1，故至多131068次相减，再加一次相等报告，共131069工作沿；这是保守上界，不宣称紧界，不含接收沿。独立参考用取模欧几里得算法或已知数学库，再验证协议优先级；用超时加最终结果双判据。（2分）完整实现见<a href="%E6%95%99%E6%9D%90/%E4%BB%A3%E7%A0%81/gcd.vhd">已验证gcd</a>和<a href="07.html#k56">07证明</a>。</p>
+<p><a id="ma-9"></a></p>
+<h2 id="m-9-建立和保持分开算8分">M-9 建立和保持分开算（8分）</h2>
+<p><a href="mock.html#m-9">题目</a>。①组合总延时10 ns。由最晚到达0.6+10≤T+0.2−0.4−0.1，得到T≥10.9 ns，fmax≈91.743 MHz。T=10时slack=10−10.9=−0.9 ns，建立失败。（2分）</p>
+<p>②最早到达0.1+0.1=0.2 ns；捕获边沿晚0.2且需保持0.15，要求至少0.35 ns，hold slack=−0.15 ns，至少补0.15 ns最小数据延时才到零裕量。降频改变下一拍的到达时间，不改变这个同拍保持窗口，不能直接修hold。（2分）</p>
+<p>③两种可插边界为2|3+5、2+3|5，最慢段分别8和5 ns，选5|5。每级Tmin=0.6+5+0.4−0.2+0.1=5.9 ns，II=1时建立限制下吞吐率约169.492 M项/s。但原给hold已失败，必须先修；也须检查新分级的最短路径。新增寄存级改变延迟，valid、sel及标签应与数据一起移动。不能把这组fmax当已经通过全部时序。（2分）</p>
+<p>④输入端到新寄存器之间多了2+3=5 ns组合预算，必须重查input delay与捕获要求；复位状态要经对应组合函数映射，不能一概把移过去后的寄存器也清零。重定时能保持序列需满足接口和初态等价条件。（2分）</p>
+<p><a id="ma-10"></a></p>
+<h2 id="m-10-独立选择恢复被屏蔽的数据通路8分">M-10 独立选择恢复被屏蔽的数据通路（8分）</h2>
+<p><a href="mock.html#m-10">题目</a>。①最外X=0选A，否则Y=1选D，否则按S选B/C：</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 完整组合process片段；信号声明按题目接口</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">process</span>(A<span class="ot">,</span>B<span class="ot">,</span>C<span class="ot">,</span>D<span class="ot">,</span>X<span class="ot">,</span>Y<span class="ot">,</span>S)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">begin</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">if</span> X<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">then</span> F<span class="ot">&lt;=</span>A;</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">elsif</span> Y<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">then</span> F<span class="ot">&lt;=</span>D;</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">elsif</span> S<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">then</span> F<span class="ot">&lt;=</span>B;</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">else</span> F<span class="ot">&lt;=</span>C;</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="kw">process</span>;</span></code></pre></div>
+<p>全部分支有赋值，不形成锁存；敏感表列出全部读取输入。X=1,Y=0,S=0时F=B。原卷因S与X同线才屏蔽B，此题分开后不能保留原化简。选择关系、代码、可观测条件共4分。完整独立选择模型见<a href="%E6%95%99%E6%9D%90/%E4%BB%A3%E7%A0%81/mux_independent.vhd">03代码mux_independent</a>。</p>
+<p>②下一值11100001；表达式<code>LED(2 to 8)&amp;LED(1)</code>把四个0从原5..8移到4..7，原1回8，所以不是11111000。（2分）③终值11,999,999。每秒翻转一次，输出要两秒回到同电平和相位，完整周期2 s，频率0.5 Hz；每秒拉高一时钟周期再回低才是1Hz事件脉冲重复率，两者不能混淆。（2分）</p>
+<p><a id="ma-11"></a></p>
+<h2 id="m-11-fifo状态属于各自时钟域10分">M-11 FIFO状态属于各自时钟域（10分）</h2>
+<p><a href="mock.html#m-11">题目</a>。①深度8地址3位，带回绕扩展指针4位。Gray为<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>⊕</mo><mo stretchy="false">(</mo><mi>b</mi><mo>&gt;</mo><mo>&gt;</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b\oplus(b&gt;&gt;1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span>，1000 xor 0100=1100；读二进制0000的Gray0000，写Gray恰翻转读Gray最高两位1100，所以满。若只比较低3位地址相等会混淆空和满。（2分）</p>
+<p>②读低字节不释放完整字槽，整字读指针不推进，所以仍满。高字节读完才释放一个槽，且写域需等待远端Gray经同步传到本域后才能安全解除full。不能借读域某组合信号立即改写域满标志；保守晚解除只降低瞬时吞吐，提前解除可能覆盖未读数据。（2分）</p>
+<p>③输入最大<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi>M</mi><mo>×</mo><mn>16</mn><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">100M\times16=1.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">100</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.6</span></span></span></span> Gbit/s，输出<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi>M</mi><mo>×</mo><mn>8</mn><mo>=</mo><mn>0.64</mn></mrow><annotation encoding="application/x-tex">80M\times8=0.64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord">80</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.64</span></span></span></span> Gbit/s。持续输入快于输出，任何有限FIFO最终会满。若读端持续全速且忽略其它开销，允许的写入拍比例最多0.64/1.6=0.4即40%；这是长期平均必要上界，不能替代突发容量与标志延迟检查。（2分）</p>
+<p>④留空一格深度8只能保存7完整字，即最多14个8位半字；本题扩展位方案为8字、16半字。读了一半的整字仍占一格，所以不能用剩余半字数直接推可写整字槽。（2分）</p>
+<p>⑤共同复位要覆盖两域各自有效沿，清指针、half与有效标志；未读旧数据按此契约丢弃。存储数组不必全部清零，因为空状态禁止把旧内容当有效数据。空读不接受、rd_valid=0，满写不接受且指针不动。数字仿真能检查这些协议，但不能证明亚稳态MTBF、Gray物理总线偏斜、RAM推断或板测可靠性。（2分）</p>
+<p><a id="ma-12"></a></p>
+<h2 id="m-12-从吞吐和端口反推资源10分">M-12 从吞吐和端口反推资源（10分）</h2>
+<p><a href="mock.html#m-12">题目</a>。①每个乘积最大255²=65025，和最大130050，16位65535不足，17位131071足够。单乘法器需每组两次启动，4拍组间隔可满足。给一种明确调度：E0接受并锁存a,b,c,d和组有效；E1启动ab；E2获得ab保存p，同时启动cd；E3获得cd保存r；E4把17位扩展后的p+r寄存并拉高结果valid，同时可接受下一组。这里约定“E1启动、一拍后E2得到”，避免把固定一拍歧义算成零拍。E4写存储也可在下一沿消费z和valid，须声明写接口看到的是旧信号。需要保存输入组、第一/第二乘积、阶段状态、结果valid和必要地址，不能E2直接读取下一组的c,d。（3分）</p>
+<p>②每拍一组需要每拍两个乘积，而单单元每拍最多一个，不论增加缓存多大，平均计算能力都不足。可采用两个可每拍启动的乘法单元并行，再相加，并流水对齐；或其它等效多运算能力资源。仅增加流水级不能让“每拍1个乘积”变“每拍2个乘积”。（2分）</p>
+<p>③容量1024×17=17408 bit=2176 byte。两块1024×9并联成1024×18，空闲一位；1024地址需10位。容量足够不代表读写端口无限，若需4个互相独立读地址，仍需复制/多Bank/调度等结构。（2分）</p>
+<p>④两个实例共用地址、时钟、写使能；低块接data(8 downto 0)，高块接补0后的data(16 downto 9)，读回时舍弃高块多余1位。命名关联如<code>addr=&gt;addr, we=&gt;we</code>，for generate展开两个实例；generic/位片索引在展开期确定，不是运行时依次访问两块。（1分）</p>
+<p>⑤1.8V与3.3V不相容输出标准分配到满足各自供电的Bank；异步单bit ready若是稳定电平可用接收域同步器，若短事件则需握手等协议。CPU软核处理低速控制软件，DSP硬块承担高速乘加，不可混称。综合后还需布局布线、完整时序与IO约束、电气/引脚核对、配置和真实板测；这里的算术和调度不能替代这些证据。（2分）</p>
+<h2 id="复查建议">复查建议</h2>
+<p>按知识步骤定位错误：对象混淆回08，位宽和signed回02，漏赋值回03，复位边沿回04，计数端点回05，旧值和断言回06，状态和抢占回07，时序/跨域回09。完成答案阅读不等于真实得分；训练评分应基于用户独立提交的作答，当前未记录任何学生成绩。</p>
+</article><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#m-1-%E5%A4%9A%E9%80%898%E5%88%86">M-1 多选（8分）</a><a href="#m-2-%E5%88%A4%E6%96%AD8%E5%88%86">M-2 判断（8分）</a><a href="#m-3-%E7%B1%BB%E5%9E%8B%E4%B8%8E%E6%95%B0%E5%80%BC6%E5%88%86">M-3 类型与数值（6分）</a><a href="#m-4-%E5%90%8C%E6%AD%A5%E9%87%87%E6%A0%B7%E8%A1%A8%E5%86%B38%E5%88%86">M-4 同步采样表决（8分）</a><a href="#m-5-%E6%9A%82%E5%81%9C%E5%90%8C%E6%97%B6%E4%BF%9D%E5%AD%98%E6%95%B0%E5%80%BC%E4%B8%8E%E6%96%B9%E5%90%918%E5%88%86">M-5 暂停同时保存数值与方向（8分）</a><a href="#m-6-%E4%BB%BF%E7%9C%9F%E5%B9%B6%E4%B8%8D%E6%8C%89%E4%BF%A1%E5%8F%B7%E8%B5%8B%E5%80%BC%E7%AB%8B%E5%8D%B3%E7%94%9F%E6%95%888%E5%88%86">M-6 仿真并不按信号赋值立即生效（8分）</a><a href="#m-7-%E6%9C%89%E6%95%88%E6%A0%B7%E6%9C%AC%E7%9A%84%E5%8E%86%E5%8F%B28%E5%88%86">M-7 有效样本的历史（8分）</a><a href="#m-8-gcd%E4%B8%8D%E5%8F%98%E9%87%8F%E4%B8%8E%E5%8D%8F%E8%AE%AE10%E5%88%86">M-8 GCD不变量与协议（10分）</a><a href="#m-9-%E5%BB%BA%E7%AB%8B%E5%92%8C%E4%BF%9D%E6%8C%81%E5%88%86%E5%BC%80%E7%AE%978%E5%88%86">M-9 建立和保持分开算（8分）</a><a href="#m-10-%E7%8B%AC%E7%AB%8B%E9%80%89%E6%8B%A9%E6%81%A2%E5%A4%8D%E8%A2%AB%E5%B1%8F%E8%94%BD%E7%9A%84%E6%95%B0%E6%8D%AE%E9%80%9A%E8%B7%AF8%E5%88%86">M-10 独立选择恢复被屏蔽的数据通路（8分）</a><a href="#m-11-fifo%E7%8A%B6%E6%80%81%E5%B1%9E%E4%BA%8E%E5%90%84%E8%87%AA%E6%97%B6%E9%92%9F%E5%9F%9F10%E5%88%86">M-11 FIFO状态属于各自时钟域（10分）</a><a href="#m-12-%E4%BB%8E%E5%90%9E%E5%90%90%E5%92%8C%E7%AB%AF%E5%8F%A3%E5%8F%8D%E6%8E%A8%E8%B5%84%E6%BA%9010%E5%88%86">M-12 从吞吐和端口反推资源（10分）</a><a href="#%E5%A4%8D%E6%9F%A5%E5%BB%BA%E8%AE%AE">复查建议</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

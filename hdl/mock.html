@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>原创综合模拟卷 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="mock" data-kind="reference"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility current" href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>参考资料</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><article class="prose"><h1 id="原创综合模拟卷">原创综合模拟卷</h1>
+<p><a href="about.html">教材目录</a> · <a href="mock-answers.html">独立完整解析</a> · <a href="exam.html">原卷详解</a></p>
+<p>这是一套原创训练卷，不是预测卷。题型参考归档卷的概念、判断、简答与综合设计，内容依据本届已取得的正式学习页、8份教学课件、HW1–3及本书先修。100分、建议150分钟是本书训练设定，不冒称本届时长或配分；覆盖和分值见卷末。默认VHDL-1993、IEEE.std_logic_1164和numeric_std；未另说明的输入为二值、同域、有效沿前稳定，所有数值仿真在信号稳定后观察。禁止用成绩推断实际学生掌握程度。</p>
+<p><a id="m-1"></a></p>
+<h2 id="m-1-多选与条件解释8分">M-1 多选与条件解释（8分）</h2>
+<p><a href="mock-answers.html#ma-1">分步解析</a></p>
+<p>每组2分，选择所有正确项，并说明未选项理由。训练评分：选择1分、理由1分。</p>
+<ol type="1">
+<li>A. 5输入单输出LUT有32个表项；B. 它只能表示32个函数；C. 任意双输出5输入映射需要64个独立真值表位；D. BRAM必由普通用户LUT拼成。</li>
+<li>A. 支持复用的JTAG脚在规定模式下可作用户IO；B. JTAG四线就是USB四线；C. Flash配置可掉电保持；D. SRAM配置位无需任何上电恢复。</li>
+<li>A. 同Bank所有引脚可以任意选择互不相容电压；B. CPU软核以软件应用程序本身交付；C. DSP硬块可提供乘加通路；D. 受限integer计数器可以综合。</li>
+<li>A. 把敏感列表顺序交换会改变if优先级；B. <code>process(clk) is begin ... end process;</code>结构可以合法；C. generic决定展开时硬件参数；D. 所有FPGA都必须包含SERDES、CPU硬核和DSP硬块。</li>
+</ol>
+<p><a id="m-2"></a></p>
+<h2 id="m-2-判断反例与版本8分">M-2 判断、反例与版本（8分）</h2>
+<p><a href="mock-answers.html#ma-2">分步解析</a></p>
+<p>每项1分，判断并给简短理由：①93版本out端口可任意读回。②双触发器同步一定捕获所有窄脉冲。③源Gray每次加一只变一位，因此目的相邻采样必只差一位。④<code>time</code>用于测试台延时不意味着可综合成精确延时。⑤组合process某分支不赋值可能形成锁存器。⑥低有效LED全0代表全灭。⑦流水化一定同时降低功耗与单项时间延迟。⑧配置下载文件就是逻辑综合直接输出的硬件网表。</p>
+<p><a id="m-3"></a></p>
+<h2 id="m-3-类型位宽和运算6分">M-3 类型、位宽和运算（6分）</h2>
+<p><a href="mock-answers.html#ma-3">分步解析</a></p>
+<p>每项2分：①四个6位unsigned整数先求精确和，再与一个5位unsigned数相乘，给和、积的最小位宽及最大值。②4位signed的7加3，给保留4位和保留5位的位模式、值及溢出结论。③计算<code>(-7) mod 3</code>、<code>(-7) rem 3</code>，说明余数符号规则；说明<code>std_logic_vector</code>为什么不能不指定数值含义就做标准算术。</p>
+<p><a id="m-4"></a></p>
+<h2 id="m-4-表决器加采样协议8分">M-4 表决器加采样协议（8分）</h2>
+<p><a href="mock-answers.html#ma-4">分步解析</a></p>
+<p>HW1的五人表决改为：输入v(4 downto 0)为5票，至少3票赞成才通过；只有上升沿en=1时采样表决结果，其余保持；rst为高有效同步复位，优先于en，把approve清0。①给组合条件和硬件分解（2分）；②写完整VHDL模块<code>vote5_sampled</code>（4分）；③给覆盖全部票型和暂停/复位优先的测试办法，并列v=10101、en=1、rst=0随后v=00000、en=0的沿后输出（2分）。不要把“至少三票”改成“恰好三票”。</p>
+<p><a id="m-5"></a></p>
+<h2 id="m-5-可暂停三角计数器8分">M-5 可暂停三角计数器（8分）</h2>
+<p><a href="mock-answers.html#ma-5">分步解析</a></p>
+<p>HW2改为增加en，计数值q为16位unsigned，generic MAX允许0..65535。同步高有效复位把q置0、方向置上行；只有en=1才前进一步，暂停同时保存方向。MAX=3时序列0,1,2,3,2,1,0,1…，端点不多停一拍。①写完整参数化模块<code>triangle_pause</code>（4分）；②从复位0起，en依次1,1,1,0,1,1,1,1，列q（2分）；③说明MAX=0/1的处理及最少状态位数为何不只有q（2分）。</p>
+<p><a id="m-6"></a></p>
+<h2 id="m-6-仿真调度与测试台设计8分">M-6 仿真调度与测试台设计（8分）</h2>
+<p><a href="mock-answers.html#ma-6">分步解析</a></p>
+<p>①某时钟process中s初值0，局部变量v初值0，每个上升沿执行<code>s&lt;=s+1; v:=v+1; a&lt;=s; b&lt;=v;</code>。列前三沿稳定后s、v、a、b（2分）。②x初始0，在5 ns升1，8 ns回0；<code>yi&lt;=x after 5 ns; yt&lt;=transport x after 5 ns;</code>初始已稳定为0。给yi、yt的全部后续变化（2分）。③某TextIO自检台读入“时间、输入、期望输出”三列，列应拒绝的三种坏文件，并说明如何防止同delta过早断言与空测试假通过（2分）。④比较<code>event</code>与<code>active</code>，并给分析、展开、运行的作用和一种可核实的完成判据（2分）。</p>
+<p><a id="m-7"></a></p>
+<h2 id="m-7-只按有效样本检测1018分">M-7 只按有效样本检测101（8分）</h2>
+<p><a href="mock-answers.html#ma-7">分步解析</a></p>
+<p>上升沿in_valid=1才接受x，无效拍不改变序列历史；允许重叠。hit是寄存输出，在接受并完成101的沿后为1，其余沿为0，包括无效沿。同步高有效rst最高优先。①给状态含义和转移表（3分）；②写完整<code>seq101_valid</code>（3分）；③沿序列(valid,x)为(1,1),(0,0),(1,0),(1,1),(1,0),(1,1)，给hit与有效样本串；说明若把无效拍当0有什么变化（2分）。</p>
+<p><a id="m-8"></a></p>
+<h2 id="m-8-gcd证明抢占和运行界限10分">M-8 GCD：证明、抢占和运行界限（10分）</h2>
+<p><a href="mock-answers.html#ma-8">分步解析</a></p>
+<p>采用本书HW3接口及行为：new_input最高优先，忙时新输入替换旧任务；非零输入接收沿仅装载，后续每拍比较，相等则输出并busy=0，否则大数减小数；输入含0在接收沿直接输出另一数，(0,0)约定输出0。①证明相减保持GCD，说明正数时终止（3分）。②接收(27,15)后列每工作沿寄存数对、busy和最终结果（3分）。③先接收(65535,1)，运行两拍后接收(0,21)，给接收新任务沿后的busy/result，说明旧任务结果会否稍后出现（2分）。④给16位非零输入一个保守有限拍数上界，并说明如何独立编写测试参考而非复制相减算法（2分）。完整实现以第07章gcd模块为接口基准。</p>
+<p><a id="m-9"></a></p>
+<h2 id="m-9-时序预算与优化限制8分">M-9 时序预算与优化限制（8分）</h2>
+<p><a href="mock-answers.html#ma-9">分步解析</a></p>
+<p>寄存器路径三个组合块延时2、3、5 ns，t_cq,max=0.6 ns、setup=0.4 ns、接收比发出时钟晚s=0.2 ns、建立不确定度0.1 ns。最小数据路径d_min=0.1 ns、t_cq,min=0.1 ns、hold=0.15 ns，保持不确定度0。①求Tmin、fmax和T=10 ns时setup slack（2分）。②求hold slack和至少需增加的最小数据延时，降频能否修复（2分）。③允许在块间增加一级寄存器，怎样分两级使最慢组合段最小？每级同样参数，求新Tmin和II=1吞吐率，并说明新增延迟、valid/sel对齐（2分）。④若把输入寄存器移到前两个组合块之后，必须重查什么接口预算和复位条件（2分）。</p>
+<p><a id="m-10"></a></p>
+<h2 id="m-10-图到代码与低有效接口8分">M-10 图到代码与低有效接口（8分）</h2>
+<p><a href="mock-answers.html#ma-10">分步解析</a></p>
+<p>①定义独立选择的三级MUX：u由S=0选B、S=1选C；v由Y=0选u、Y=1选D；F由X=0选A、X=1选v。写一个完整赋值的组合process，说明B是否可观测，给使F=B的选择条件（4分）。②LED(1 to 8)低有效、1在顶端，现值11110000，每次向上循环一位，给下一值与表达式（2分）。③12MHz系统计满一秒翻转某单bit输出，求终值、输出完整周期与频率，并比较“1Hz事件脉冲”的区别（2分）。</p>
+<p><a id="m-11"></a></p>
+<h2 id="m-11-非对称异步fifo10分">M-11 非对称异步FIFO（10分）</h2>
+<p><a href="mock-answers.html#ma-11">分步解析</a></p>
+<p>FIFO满容量深度8个16位整字，写域100MHz每拍最多写一字，读域80MHz每拍最多读8位，低字节先读；扩展指针跨域使用Gray、两级同步。①给地址/扩展指针位数，计算二进制写指针1000的Gray及其与读指针0000的满关系（2分）。②写满后仅接受一次低字节读，能否立刻再写一整字？再接受高字节后为何写端仍可能暂时full（2分）。③持续最大速率是否能稳定运行？给输入/输出bit速率及长期允许的写入比例上界（2分）。④若改成课件“留空一格”指针法，可存多少完整字、对应多少半字（2分）。⑤说明同时复位两个域、内存未清零、读空和写满的正确接口行为，以及数字仿真不能证明什么（2分）。</p>
+<p><a id="m-12"></a></p>
+<h2 id="m-12-运算存储与系统资源选择10分">M-12 运算、存储与系统资源选择（10分）</h2>
+<p><a href="mock-answers.html#ma-12">分步解析</a></p>
+<p>系统每4拍接收一组4个8位unsigned样本，需计算<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mi>b</mi><mo>+</mo><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">z=a b+c d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">ab</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">c</span><span class="mord mathnormal">d</span></span></span></span>并按顺序存入1024×17存储器，每组最终产生一个有效结果。某抽象硬件库的乘法器每拍可启动一次、固定一拍后得到结果；加法器组合延时已满足当前周期。①推z位宽，提出单乘法器分时调度并标明保存哪些数据与valid（3分）。②若输入变为每拍一组，说明一个每拍仅一乘积的单元为何不足，给不提高时钟的资源方向（2分）。③存储容量多少bit，若每块RAM支持1024×9，需要几块；为什么容量满足不代表任意端口数都满足（2分）。④用命名port map和generate说明两块存储扩宽时地址、控制、数据怎么连接，不要求厂商原语名（1分）。⑤外设分别需1.8V与3.3V输出、单bit异步ready、低速软件配置，分别说明Bank分配、CDC、CPU软核/DSP硬块的职责；并列出综合网表到板上运行间仍缺哪类验证（2分）。</p>
+<h2 id="训练范围说明">训练范围说明</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>范围</th>
+<th>本卷落点</th>
+<th>教材进一步训练</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先修、真值表、五人表决</td>
+<td>M-3、4</td>
+<td>01全部分层练习</td>
+</tr>
+<tr>
+<td>类型、数值、接口和结构语法</td>
+<td>M-1至3、5、10、12</td>
+<td>02、03</td>
+</tr>
+<tr>
+<td>存储、复位、计数、低有效方向</td>
+<td>M-4、5、10</td>
+<td>04、05及原卷IV-3</td>
+</tr>
+<tr>
+<td>并发、调度、延时、TextIO和命令</td>
+<td>M-6</td>
+<td>06及文件负向检查</td>
+</tr>
+<tr>
+<td>FSM、结构化、generic/generate、GCD</td>
+<td>M-5、7、8、12</td>
+<td>07</td>
+</tr>
+<tr>
+<td>器件配置、LUT、RAM、DSP、CPU、时钟、IO</td>
+<td>M-1、2、12；M-9时钟</td>
+<td>08及原卷I-4、III-2</td>
+</tr>
+<tr>
+<td>建立保持、优化、流水与重定时、CDC/FIFO</td>
+<td>M-2、9、11、12</td>
+<td>09</td>
+</tr>
+</tbody>
+</table></div>
+<p>有限时长卷不可能独立考遍所有57知识单元的每个边界。它覆盖已确认范围的大类；未单独设问的移位算子、record、三态总线、PLL倍分频等仍是正文和章后练习的正式内容，不能据此删去。题目与原卷相比改变了协议、有效样本、资源预算、位宽或跨域条件，不只替换数值。评分是训练建议，答案正确且假设清楚的等价实现应得到相应分数。</p>
+</article><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#m-1-%E5%A4%9A%E9%80%89%E4%B8%8E%E6%9D%A1%E4%BB%B6%E8%A7%A3%E9%87%8A8%E5%88%86">M-1 多选与条件解释（8分）</a><a href="#m-2-%E5%88%A4%E6%96%AD%E5%8F%8D%E4%BE%8B%E4%B8%8E%E7%89%88%E6%9C%AC8%E5%88%86">M-2 判断、反例与版本（8分）</a><a href="#m-3-%E7%B1%BB%E5%9E%8B%E4%BD%8D%E5%AE%BD%E5%92%8C%E8%BF%90%E7%AE%976%E5%88%86">M-3 类型、位宽和运算（6分）</a><a href="#m-4-%E8%A1%A8%E5%86%B3%E5%99%A8%E5%8A%A0%E9%87%87%E6%A0%B7%E5%8D%8F%E8%AE%AE8%E5%88%86">M-4 表决器加采样协议（8分）</a><a href="#m-5-%E5%8F%AF%E6%9A%82%E5%81%9C%E4%B8%89%E8%A7%92%E8%AE%A1%E6%95%B0%E5%99%A88%E5%88%86">M-5 可暂停三角计数器（8分）</a><a href="#m-6-%E4%BB%BF%E7%9C%9F%E8%B0%83%E5%BA%A6%E4%B8%8E%E6%B5%8B%E8%AF%95%E5%8F%B0%E8%AE%BE%E8%AE%A18%E5%88%86">M-6 仿真调度与测试台设计（8分）</a><a href="#m-7-%E5%8F%AA%E6%8C%89%E6%9C%89%E6%95%88%E6%A0%B7%E6%9C%AC%E6%A3%80%E6%B5%8B1018%E5%88%86">M-7 只按有效样本检测101（8分）</a><a href="#m-8-gcd%E8%AF%81%E6%98%8E%E6%8A%A2%E5%8D%A0%E5%92%8C%E8%BF%90%E8%A1%8C%E7%95%8C%E9%99%9010%E5%88%86">M-8 GCD：证明、抢占和运行界限（10分）</a><a href="#m-9-%E6%97%B6%E5%BA%8F%E9%A2%84%E7%AE%97%E4%B8%8E%E4%BC%98%E5%8C%96%E9%99%90%E5%88%B68%E5%88%86">M-9 时序预算与优化限制（8分）</a><a href="#m-10-%E5%9B%BE%E5%88%B0%E4%BB%A3%E7%A0%81%E4%B8%8E%E4%BD%8E%E6%9C%89%E6%95%88%E6%8E%A5%E5%8F%A38%E5%88%86">M-10 图到代码与低有效接口（8分）</a><a href="#m-11-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%BC%82%E6%AD%A5fifo10%E5%88%86">M-11 非对称异步FIFO（10分）</a><a href="#m-12-%E8%BF%90%E7%AE%97%E5%AD%98%E5%82%A8%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%B5%84%E6%BA%90%E9%80%89%E6%8B%A910%E5%88%86">M-12 运算、存储与系统资源选择（10分）</a><a href="#%E8%AE%AD%E7%BB%83%E8%8C%83%E5%9B%B4%E8%AF%B4%E6%98%8E">训练范围说明</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

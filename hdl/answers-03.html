@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第03章 习题解析 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="answers-03" data-kind="answer"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link current" aria-current="page" href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>习题解析</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="" href="03.html">正文与练习</a><a class="selected" href="answers-03.html">独立解析</a></div><article class="prose"><h1 id="第03章-习题解析">第03章 习题解析</h1>
+<p><a href="03.html">正文</a> · <a href="about.html">目录</a></p>
+<p><a id="a03-1"></a></p>
+<h2 id="题03-1">题03-1</h2>
+<p><a href="03.html#q03-1">题目</a>。a=1、b=0时，sel=0选a得1，sel=1选b得0。按(a,b,sel)从000到111，输出依次0、0、0、1、1、0、1、1。每一行先看sel选谁，再读对应数据，避免把sel当数据参与普通加法。</p>
+<p><a id="a03-2"></a></p>
+<h2 id="题03-2">题03-2</h2>
+<p><a href="03.html#q03-2">题目</a>。仿真初始化时process会执行，之后只有a事件能唤醒；b独自变化无法重新计算，输出可能保持旧值。改为 <code>process(a,b)</code>，并加入其他实际读取信号。即使某次输入使新旧输出碰巧相同，列表错误仍然存在。完整性不能只靠一组测试证明。</p>
+<p><a id="a03-3"></a></p>
+<h2 id="题03-3">题03-3</h2>
+<p><a href="03.html#q03-3">题目</a>。原代码在en=0时不赋值，y保持en关闭前保存的值，后续a变化不影响它。若新规格是en=0时输出not a，应写 <code>else y &lt;= not a;</code>。此时两分支都赋值，输出只取决于当前a、en，成为组合逻辑。</p>
+<p><a id="a03-4"></a></p>
+<h2 id="题03-4">题03-4</h2>
+<p><a href="03.html#q03-4">题目</a>。0000→code00、valid0；0011→code01、valid1；0101→code10、valid1；1000→code11、valid1。最低位优先就按req(0)、req(1)、req(2)、req(3)的顺序if/elsif，编号仍按对应位给出。不能只逆序编码值而不逆序条件。</p>
+<p><a id="a03-5"></a></p>
+<h2 id="题03-5">题03-5</h2>
+<p><a href="03.html#q03-5">题目</a>。最后无条件赋值总被执行，因此y的计划值恒为0，前面的条件不起作用。先给默认，再由满足条件的赋值覆盖，才是需要的优先方向；这里讨论同一process、同一激活、无显式延时的赋值。</p>
+<p><a id="a03-6"></a></p>
+<h2 id="题03-6">题03-6</h2>
+<p><a href="03.html#q03-6">题目</a>。按abc从000到111，输出为0、0、1、1、1、1、1、1。最简式y=a or b。a=1四行合成一组；b=1四行合成另一组，两组重叠允许。各组内c都取0和1，输出不变，因此c被消去。检查a=b=0时，不论c如何都必须0。</p>
+<p><a id="a03-7"></a></p>
+<h2 id="题03-7">题03-7</h2>
+<p><a href="03.html#q03-7">题目</a>。输出依次1、1、0、0、1、0、1、0。S=0选C作为最终选择信号，因此D不参与，C=0选A=1、C=1选B=0。S=1同理只看D。不要把SCD顺序误读成CSD。</p>
+<p><a id="a03-8"></a></p>
+<h2 id="题03-8">题03-8</h2>
+<p><a href="03.html#q03-8">题目</a>。先给默认0，再按明确二值条件判X。X=0选A；X=1时Y=1选D，Y=0时Z=0选B、Z=1选C；其余维持默认。这里使用嵌套if才能让未知选择落默认。完整可编译文件见本解析下方mux_independent。</p>
+<p><a id="a03-9"></a></p>
+<h2 id="题03-9">题03-9</h2>
+<p><a href="03.html#q03-9">题目</a>。独立并发赋值建立不同驱动器，std_logic解析强0和强1得到X。同一process同次激活的两条无延时赋值作用于同一驱动器，最后执行的q&lt;=1决定计划值。二者都不是“先产生一段可观察0再产生1”的普通软件赋值效果。</p>
+<p><a id="a03-10"></a></p>
+<h2 id="题03-10">题03-10</h2>
+<p><a href="03.html#q03-10">题目</a>。变量声明初始化只做一次。第一输入统计到1，第二输入又加1得到2，而当前输入实际仍只有一个1。持续激活后count可能大于5，触发范围错误。修正必须在process begin后每次count:=0；不要只扩大范围掩盖错误。</p>
+<p><a id="a03-11"></a></p>
+<h2 id="题03-11">题03-11</h2>
+<p><a href="03.html#q03-11">题目</a>。每次进程激活先n:=0，再for i in a’range检查a(i)=1就n:=n+1，最后n=2时f=1否则0；不需要时钟或4拍。代码见exact2of4完整模块。输入假定二值；测试16种输入、期望1的有0011、0101、0110、1001、1010、1100。</p>
+<p><a id="a03-12"></a></p>
+<h2 id="题03-12">题03-12</h2>
+<p><a href="03.html#q03-12">题目</a>。方向B到A，A与B均F0。外部A改驱0F时A各位冲突为X，B仍由外部驱F0且本模块对B为Z，故B仍F0。禁用后模块两边均释放，A=0F、B=F0，两个外设各自驱自己的总线，不再经模块相连。</p>
+<p><a id="a03-13"></a></p>
+<h2 id="题03-13">题03-13</h2>
+<p><a href="03.html#q03-13">题目</a>。不能。要逐个输出检查分支赋值，而非只看case选择是否穷尽。最小修正：process入口valid&lt;=0，在需有效的分支覆盖1；或者在所有其他分支明确给valid值。只修dout不影响valid的保持行为。</p>
+<p><a id="a03-14"></a></p>
+<h2 id="题03-14">题03-14</h2>
+<p><a href="03.html#q03-14">题目</a>。dout在lo=1时选dl，否则hi=1选dh，否则0；valid只在hi/lo为01或10时为1，11时即使选了dl也必须0。对二值输入valid=hi xor lo。把valid仍放在每个选中数据分支置1会违反新规格。有效标志与选择数据需要分别推导。</p>
+<p><a id="a03-15"></a></p>
+<h2 id="题03-15">题03-15</h2>
+<p><a href="03.html#q03-15">题目</a>。上游并发赋值给t安排下一delta更新，原输入事件唤醒下游时t仍旧；t之后变化又不能唤醒下游，输出可能停在旧结果。扁平式直接用原输入写完整函数；分层式把t加入下游敏感列表，并只读取它实际依赖的输入。增加真实时间延迟不是修复敏感表的方法。</p>
+<p><a id="a03-16"></a></p>
+<h2 id="题03-16">题03-16</h2>
+<p><a href="03.html#q03-16">题目</a>。B只在最左MUX的X=0时被选中；而该路径被最终MUX传到F又要求X=1，两条件矛盾，所以B无法影响输出。最终选择若改W，则条件变为X=0且W=1，可以同时成立；B恢复可观察性。这个证明依赖共享的同一个选择信号，不适用于名字不同却“看起来类似”的信号。</p>
+<h3 id="题03-8完整设计">题03-8完整设计</h3>
+<!-- file: mux_independent.vhd -->
+<div class="sourceCode" id="cb1"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">mux_independent</span> <span class="kw">is</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (a<span class="ot">,</span>b<span class="ot">,</span>c<span class="ot">,</span>d<span class="ot">,</span>x<span class="ot">,</span>y<span class="ot">,</span>z <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; f <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity mux_independent;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">mux_independent</span> <span class="kw">is</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(a<span class="ot">,</span>b<span class="ot">,</span>c<span class="ot">,</span>d<span class="ot">,</span>x<span class="ot">,</span>y<span class="ot">,</span>z)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        f <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> x<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>            f <span class="ot">&lt;=</span> a;</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elsif</span> x<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> y<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> f<span class="ot">&lt;=</span>d;</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> y<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> z<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="cf">then</span> f<span class="ot">&lt;=</span>b;</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elsif</span> z<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> f<span class="ot">&lt;=</span>c;</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end if;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<h3 id="题03-11完整设计">题03-11完整设计</h3>
+<!-- file: exact2of4.vhd -->
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">exact2of4</span> <span class="kw">is</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (a <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>); f <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity exact2of4;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">exact2of4</span> <span class="kw">is</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(a)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> n <span class="ot">:</span> <span class="dt">integer</span> <span class="kw">range</span> <span class="dv">0</span> <span class="ot">to</span> <span class="dv">4</span>;</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        n <span class="ot">:=</span> <span class="dv">0</span>;</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> a<span class="bn">&#39;range</span> <span class="cf">loop</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> a(i)<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span> n<span class="ot">:=</span>n<span class="ot">+</span><span class="dv">1</span>; <span class="cf">end if;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end loop;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        f <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n<span class="ot">=</span><span class="dv">2</span> <span class="cf">then</span> f<span class="ot">&lt;=</span><span class="bn">&#39;1&#39;</span>; <span class="cf">end if;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="02.html"><small>上一章</small>语言骨架与数据表示</a><a href="04.html"><small>下一章</small>存储、时钟与寄存器</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E9%A2%9803-1">题03-1</a><a href="#%E9%A2%9803-2">题03-2</a><a href="#%E9%A2%9803-3">题03-3</a><a href="#%E9%A2%9803-4">题03-4</a><a href="#%E9%A2%9803-5">题03-5</a><a href="#%E9%A2%9803-6">题03-6</a><a href="#%E9%A2%9803-7">题03-7</a><a href="#%E9%A2%9803-8">题03-8</a><a href="#%E9%A2%9803-9">题03-9</a><a href="#%E9%A2%9803-10">题03-10</a><a href="#%E9%A2%9803-11">题03-11</a><a href="#%E9%A2%9803-12">题03-12</a><a href="#%E9%A2%9803-13">题03-13</a><a href="#%E9%A2%9803-14">题03-14</a><a href="#%E9%A2%9803-15">题03-15</a><a href="#%E9%A2%9803-16">题03-16</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

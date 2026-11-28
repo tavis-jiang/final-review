@@ -1,0 +1,370 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第06章 仿真与Testbench · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="06" data-kind="chapter"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link current" aria-current="page" href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>正文</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="selected" href="06.html">正文与练习</a><a class="" href="answers-06.html">独立解析</a></div><article class="prose"><h1 id="第06章-仿真与testbench">第06章 仿真与Testbench</h1>
+<p><a href="about.html">目录</a> · <a href="05.html">上一章</a> · <a href="07.html">下一章</a> · <a href="answers-06.html">解析</a></p>
+<h2 id="目标与先修">6.1 目标与先修</h2>
+<p>先修：process、信号变量区别、寄存器、计数器。仿真器按语言规则计算信号如何随时间变化；Testbench是给设计输入激励并检查输出的测试环境。被测设计称DUT（device under test），也常写UUT。Testbench通常没有外部端口，因为它在内部生成所有输入、观察输出。</p>
+<p>本章回答：信号何时更新？两个process谁先执行会不会改变结果？测试该什么时候比较输出？怎样证明复位、置数、边界与保持都测过？“波形看起来会动”不能证明规格正确；应把预期值写成自动检查。</p>
+<p><a id="k24"></a></p>
+<h2 id="事件事务与delta周期">6.2 事件、事务与delta周期</h2>
+<p>信号赋值先安排驱动器将来的值，称事务；信号当前有效值真的改变时产生事件。赋相同值可能有事务但无事件。敏感列表等待的是事件。变量赋值 <code>:=</code> 在执行到该行时立刻改变变量，后面的语句看到新值；无显式延时的信号赋值 <code>&lt;=</code> 不在当前process执行途中立即改信号。</p>
+<p>delta周期是在同一个物理仿真时刻内，用于传播零延时事件的计算轮次。它没有“1 ns”这样的物理长度。某轮运行process产生赋值，随后更新信号；有事件的信号再唤醒依赖它的process，直到稳定，仿真时间才能前进到下一个定时事件。</p>
+<p><strong>例06-1：零延时链（原创）。</strong> a、b、c初始0，并发语句 <code>b&lt;=a; c&lt;=b;</code>。在10 ns刺激进程执行 <code>a&lt;='1';</code>，其后立刻读取a仍是0；经过一次delta，a更新1；b随a事件安排更新；再一个delta，b变1；再一个delta，c变1。所有这些都可发生在时间标签10 ns之内。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>10 ns内观察点</th>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>刺激赋值后，未挂起</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>第1次 <code>wait for 0 ns</code> 后</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>第2次后</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>第3次后</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>下列完整测试把这个表写成断言，可用于核实对delta的理解。</p>
+<!-- file: tb_delta.vhd -->
+<div class="sourceCode" id="cb1"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">tb_delta</span> <span class="kw">is</span> <span class="cf">end entity tb_delta;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">sim</span> <span class="kw">of</span> <span class="fu">tb_delta</span> <span class="kw">is</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> a<span class="ot">,</span> b<span class="ot">,</span> c <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;=</span> a;</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    c <span class="ot">&lt;=</span> b;</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">10</span> <span class="dt">ns</span>;</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        a <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> a <span class="ot">=</span> <span class="bn">&#39;0&#39;</span> <span class="kw">report</span> <span class="st">&quot;a updated too early&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">0</span> <span class="dt">ns</span>;</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> a <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">and</span> b <span class="ot">=</span> <span class="bn">&#39;0&#39;</span> <span class="kw">and</span> c <span class="ot">=</span> <span class="bn">&#39;0&#39;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>            <span class="kw">report</span> <span class="st">&quot;delta 1 mismatch&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">0</span> <span class="dt">ns</span>;</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> b <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">and</span> c <span class="ot">=</span> <span class="bn">&#39;0&#39;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            <span class="kw">report</span> <span class="st">&quot;delta 2 mismatch&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">0</span> <span class="dt">ns</span>;</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> c <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="kw">report</span> <span class="st">&quot;delta 3 mismatch&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="kw">report</span> <span class="st">&quot;PASS tb_delta&quot;</span> <span class="kw">severity</span> <span class="kw">note</span>;</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture sim;</span></span></code></pre></div>
+<p><strong>例06-2：加入物理延时（原创）。</strong> 把第一条连接改为 <code>b &lt;= a after 2 ns;</code>，a在10 ns更新后，b在12 ns才更新，c再经过delta随b更新。<code>after 2 ns</code>是模型中的时间延时，不是“综合后自动得到一个精确2 ns延时器”。普通RTL功能仿真常省略它；实际延时来自器件与布线。</p>
+<p>默认信号延时使用惯性（inertial）模型，短脉冲可能被滤去；<code>transport</code>运输延时则保留输入事务所描述的脉冲。若输入在10 ns变1、11 ns变0，<code>y&lt;=a after 2 ns</code>的默认惯性可能抑制这1 ns脉冲，而 <code>y&lt;=transport a after 2 ns</code> 将它移到12–13 ns。本段用于理解仿真模型，不建议用after描述可综合的时序电路。</p>
+<p><a id="k23"></a></p>
+<h2 id="signal与variable差异会改变硬件">6.3 signal与variable：差异会改变硬件</h2>
+<p><strong>例06-3：两个采样级（按VHDL-2第4页改编）。</strong> 时钟process中 <code>s&lt;=d; qs&lt;=s;</code>，qs读沿前的s。若复位后s=qs=0，连续沿前d为1、0、1，沿后(s,qs)依次(1,0)、(0,1)、(1,0)，qs比s晚一拍。</p>
+<p><strong>例06-4：中间改成变量（改编）。</strong> <code>v:=d; qv&lt;=v;</code> 中v立刻变成当前d，qv同沿采到d。相同d序列使qv为1、0、1。变量只是本process中间计算，不能凭名字或声明就把它认作寄存器；如果读旧变量后才给新值，仍可能需要保存。下面完整文件让两路并排比较。</p>
+<!-- file: signal_variable_demo.vhd -->
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">signal_variable_demo</span> <span class="kw">is</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clk<span class="ot">,</span> rst<span class="ot">,</span> d <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>; qs<span class="ot">,</span> qv <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity signal_variable_demo;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">signal_variable_demo</span> <span class="kw">is</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> s <span class="ot">:</span> <span class="dt">std_logic</span>;</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clk)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> v <span class="ot">:</span> <span class="dt">std_logic</span>;</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clk) <span class="cf">then</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> rst <span class="ot">=</span> <span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                s <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                qs <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>                qv <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>                s <span class="ot">&lt;=</span> d;</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                qs <span class="ot">&lt;=</span> s;</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                v <span class="ot">:=</span> d;</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                qv <span class="ot">&lt;=</span> v;</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p>process变量通常在仿真开始时创建，并不会因process每次唤醒自动“重新声明清空”。但是上例每次使用v之前都给v赋d，因此不依赖其旧值。信号连接跨process传递数据时，所有同时触发的时钟process都读到该沿前的信号值；不要依赖process执行顺序获取同沿新值。</p>
+<p><a id="k26"></a></p>
+<h2 id="自检testbench安排输入等稳定比较">6.4 自检Testbench：安排输入、等稳定、比较</h2>
+<p><code>wait for 5 ns</code>让该进程挂起5 ns；<code>wait until rising_edge(clk)</code>等待满足条件的时钟事件；单独 <code>wait;</code> 永久挂起。带敏感列表的process不能再混用内部wait。本书用独立clock进程产生时钟，stimulus进程设置输入。</p>
+<p><strong>例06-5：计数器的最小有意义测试（改编）。</strong> 输入在下降沿后改变，到下个上升沿有半周期稳定时间；输出在上升沿后等待1 ns再比较。这1 ns只是本测试的观察间隔，让零延时RTL的delta链稳定，不声称测到了器件建立保持时间。</p>
+<!-- file: tb_ud_counter8.vhd -->
+<div class="sourceCode" id="cb3"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>numeric_std<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">tb_ud_counter8</span> <span class="kw">is</span> <span class="cf">end entity tb_ud_counter8;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">sim</span> <span class="kw">of</span> <span class="fu">tb_ud_counter8</span> <span class="kw">is</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> clk <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> rst<span class="ot">,</span> ld<span class="ot">,</span> en<span class="ot">,</span> up <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> din<span class="ot">,</span> q <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">:=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> done <span class="ot">:</span> <span class="dt">boolean</span> <span class="ot">:=</span> <span class="kw">false</span>;</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="dv">dut</span><span class="ot">:</span> <span class="kw">entity</span> <span class="fu">work.ud_counter8</span>(rtl)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="kw">port map</span>(clk <span class="ot">=&gt;</span> clk<span class="ot">,</span> rst <span class="ot">=&gt;</span> rst<span class="ot">,</span> ld <span class="ot">=&gt;</span> ld<span class="ot">,</span> en <span class="ot">=&gt;</span> en<span class="ot">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                 up <span class="ot">=&gt;</span> up<span class="ot">,</span> din <span class="ot">=&gt;</span> din<span class="ot">,</span> q <span class="ot">=&gt;</span> q);</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="dv">clock_gen</span><span class="ot">:</span> <span class="sc">process</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="kw">not</span> done <span class="cf">loop</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            clk <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">5</span> <span class="dt">ns</span>;</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            clk <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">5</span> <span class="dt">ns</span>;</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end loop;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="dv">stimulus</span><span class="ot">:</span> <span class="sc">process</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">procedure</span> <span class="dv">check</span>(<span class="ot">constant</span> expected <span class="ot">:</span> <span class="dt">natural</span>) <span class="cf">is</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        <span class="kw">begin</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>            <span class="kw">wait</span> <span class="kw">until</span> <span class="kw">rising_edge</span>(clk);</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1</span> <span class="dt">ns</span>;</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> q <span class="ot">=</span> <span class="dt">std_logic_vector</span>(to_unsigned(expected<span class="ot">,</span> <span class="dv">8</span>))</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>                <span class="kw">report</span> <span class="st">&quot;counter value mismatch&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end procedure;</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        rst <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; ld <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; en <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; din <span class="ot">&lt;=</span> x<span class="st">&quot;C8&quot;</span>;</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        check(<span class="dv">0</span>);</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">until</span> <span class="kw">falling_edge</span>(clk);</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        rst <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; ld <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; en <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; din <span class="ot">&lt;=</span> x<span class="st">&quot;FE&quot;</span>;</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        check(<span class="dv">254</span>);</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">until</span> <span class="kw">falling_edge</span>(clk);</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        ld <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; en <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; up <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        check(<span class="dv">255</span>);</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>        check(<span class="dv">0</span>);</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">until</span> <span class="kw">falling_edge</span>(clk);</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>        up <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>        check(<span class="dv">255</span>);</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">until</span> <span class="kw">falling_edge</span>(clk);</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>        en <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>        check(<span class="dv">255</span>);</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>        done <span class="ot">&lt;=</span> <span class="kw">true</span>;</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        <span class="kw">report</span> <span class="st">&quot;PASS tb_ud_counter8&quot;</span> <span class="kw">severity</span> <span class="kw">note</span>;</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture sim;</span></span></code></pre></div>
+<p><code>port map</code>左边是DUT端口名，右边是Testbench信号；第07章详细介绍。procedure把“等沿、等稳定、比较”封装起来；它不是额外硬件。本章procedure只在无敏感列表的测试进程中调用，因此允许wait。</p>
+<p><code>assert condition report "message" severity failure;</code> 在condition为false时报告错误并按模拟器设置停止。<code>report ... severity note</code>输出通过标记。不要使用 <code>assert false severity failure</code>表示正常完成，否则自动测试会把成功误判为失败。</p>
+<p><strong>例06-6：条件改变，扩大覆盖（原创）。</strong> 只测254→255→0仍未测普通向下计数、置数与使能同时有效、复位与置数竞争。可用循环遍历初始q=0到255，每次先置数，再分别测试上/下和保持，参考值用整数 <code>(q+1) mod 256</code>、<code>(q+255) mod 256</code> 计算。整数参考模型与RTL的unsigned运算写法不同，更容易发现位宽错误。测试还应检查输入在非有效沿变化时输出保持。</p>
+<p><a id="k27"></a></p>
+<h2 id="文件激励与textio">6.5 文件激励与TextIO</h2>
+<p>对很多向量，文件比手写wait更便于维护。<code>std.textio</code>提供text文件、line行缓冲、<code>readline</code>整行读取、<code>read</code>解析字段、<code>write</code>添加字段、<code>writeline</code>输出整行。文件I/O属于测试环境，不把“读取磁盘文件”综合进FPGA。</p>
+<p><strong>例06-7：读三列整数（原创）。</strong> 用 <code>add_vectors.txt</code> 每行记录a、b、expected：</p>
+<pre class="text"><code>0 0 0
+15 1 16
+15 15 30</code></pre>
+<p>下面完整Testbench调用第02章全精度加法器。文件相对路径相对于运行目录，运行时须把向量文件放在工作目录，不能误认为相对VHDL源码文件。</p>
+<!-- file: tb_add_file.vhd -->
+<div class="sourceCode" id="cb5"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>numeric_std<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> std<span class="ot">.</span>textio<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">tb_add_file</span> <span class="kw">is</span> <span class="cf">end entity tb_add_file;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">sim</span> <span class="kw">of</span> <span class="fu">tb_add_file</span> <span class="kw">is</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> a<span class="ot">,</span> b<span class="ot">,</span> low4 <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">3</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">:=</span> (<span class="ot">others</span> <span class="ot">=&gt;</span> <span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> sum <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">4</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> carry <span class="ot">:</span> <span class="dt">std_logic</span>;</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="dv">dut</span><span class="ot">:</span> <span class="kw">entity</span> <span class="fu">work.add4_full</span>(rtl)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="kw">port map</span>(a <span class="ot">=&gt;</span> a<span class="ot">,</span> b <span class="ot">=&gt;</span> b<span class="ot">,</span> sum <span class="ot">=&gt;</span> sum<span class="ot">,</span> low4 <span class="ot">=&gt;</span> low4<span class="ot">,</span> carry <span class="ot">=&gt;</span> carry);</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="kw">file</span> vectors <span class="ot">:</span> <span class="dt">text</span> <span class="kw">open</span> read_mode <span class="kw">is</span> <span class="st">&quot;add_vectors.txt&quot;</span>;</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> line_in <span class="ot">:</span> <span class="dt">line</span>;</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> av<span class="ot">,</span> bv<span class="ot">,</span> expected <span class="ot">:</span> <span class="dt">integer</span>;</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> good <span class="ot">:</span> <span class="dt">boolean</span>;</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="kw">not</span> endfile(vectors) <span class="cf">loop</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            readline(vectors<span class="ot">,</span> line_in);</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>            read(line_in<span class="ot">,</span> av<span class="ot">,</span> good);</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> good <span class="kw">report</span> <span class="st">&quot;bad a field&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>            read(line_in<span class="ot">,</span> bv<span class="ot">,</span> good);</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> good <span class="kw">report</span> <span class="st">&quot;bad b field&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>            read(line_in<span class="ot">,</span> expected<span class="ot">,</span> good);</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> good <span class="kw">report</span> <span class="st">&quot;bad expected field&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> av <span class="ot">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> av <span class="ot">&lt;=</span> <span class="dv">15</span> <span class="kw">and</span> bv <span class="ot">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> bv <span class="ot">&lt;=</span> <span class="dv">15</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                <span class="kw">and</span> expected <span class="ot">&gt;=</span> <span class="dv">0</span> <span class="kw">and</span> expected <span class="ot">&lt;=</span> <span class="dv">30</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>                <span class="kw">report</span> <span class="st">&quot;vector outside range&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>            a <span class="ot">&lt;=</span> <span class="dt">std_logic_vector</span>(to_unsigned(av<span class="ot">,</span> <span class="dv">4</span>));</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            b <span class="ot">&lt;=</span> <span class="dt">std_logic_vector</span>(to_unsigned(bv<span class="ot">,</span> <span class="dv">4</span>));</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>            <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1</span> <span class="dt">ns</span>;</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> sum <span class="ot">=</span> <span class="dt">std_logic_vector</span>(to_unsigned(expected<span class="ot">,</span> <span class="dv">5</span>))</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>                <span class="kw">report</span> <span class="st">&quot;file vector mismatch&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end loop;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        <span class="kw">report</span> <span class="st">&quot;PASS tb_add_file&quot;</span> <span class="kw">severity</span> <span class="kw">note</span>;</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture sim;</span></span></code></pre></div>
+<p><strong>例06-8：损坏输入与错误期望（原创）。</strong> 把第二行改为 <code>15 one 16</code>，第二次字段读取的good为false，应报bad b field；改为 <code>15 1 0</code>，字段合法但期望算错，应在比较时失败。检查文件格式和检查DUT功能是两层不同验证。带时间字段时还需说明时间是绝对时刻还是相邻向量间隔，并拒绝时间倒退。</p>
+<p><a id="k28"></a></p>
+<h2 id="编译展开运行与证据边界">6.6 编译、展开、运行与证据边界</h2>
+<p>编译/分析检查语法、类型和名称；展开确定顶层、实例和参数；运行才推进时间并执行断言。需要先分析被实例化的DUT，再分析Testbench。以NVC为例，在含代码及向量文件的目录运行：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nvc</span> <span class="at">--std</span><span class="op">=</span>1993 <span class="at">-a</span> ud_counter8.vhd tb_ud_counter8.vhd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nvc</span> <span class="at">--std</span><span class="op">=</span>1993 <span class="at">-e</span> tb_ud_counter8</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">nvc</span> <span class="at">--std</span><span class="op">=</span>1993 <span class="at">-r</span> tb_ud_counter8 <span class="at">--stop-time</span><span class="op">=</span>200ns</span></code></pre></div>
+<p>具体可用命令与版本以<span class="local-source" title="来源原件与制作记录保存在本地项目中">核验记录</span>为准。终止时间是防死循环的上限，不是通过标准；必须同时看到PASS、无失败断言、覆盖到预期末尾。没有时钟初值时，<code>clk &lt;= not clk after 5 ns</code>可能从U一直得到U；本书明确初始化时钟0并采用可停止的时钟进程。</p>
+<p>功能仿真检验描述行为，不证明芯片的资源、布线或setup/hold满足要求。测试通过只证明已执行输入序列上的断言成立；扩大覆盖应针对未测规格，不是盲目延长仿真时间。</p>
+<h2 id="事务不是事件属性与观察时刻">6.7 事务不是事件：属性与观察时刻</h2>
+<p>VHDL-2 p5列出五种信号属性。<code>s'active</code>表示当前仿真周期有事务更新驱动器；<code>s'event</code>表示信号有效值发生改变；<code>s'last_active</code>、<code>s'last_event</code>分别是距最近事务、最近值变化的时间；<code>s'last_value</code>是最近一次值变化前的值。这里“当前”不是整个同一ns标签覆盖的所有delta轮次，必须在正确的更新轮次观察。</p>
+<p><strong>例06-9（基础）。</strong> s初始0，5ns时再次安排s&lt;=0。下一次信号更新有事务，但0仍为0：active=true、event=false。10ns时安排s&lt;=1，更新后active和event都true，last_value为0。12ns没有新的赋值时，last_event=2ns；如果12ns再赋1，active可为true而event为false，last_event仍2ns，last_active则重新从0计时。用active统计“值变化次数”会多算。</p>
+<p><strong>条件变化：多驱动解析。</strong> 一个驱动器变化不一定改变最终解析信号。例如另一路强1保持，而一条弱驱动变化，最终值可能仍为1。属性观察的是所写前缀信号及其更新规则；不能从单一驱动器的事务直接推断总线一定有事件。普通敏感列表只被有效值的事件唤醒，这与“每次赋值都执行一次”不同。</p>
+<p>初始化也是仿真执行的一部分。每个process通常在初始时刻先运行到等待点；默认std_logic是U，integer子类型的默认值取其范围左界，枚举取最左项。不要因为某个integer仿真恰好从0开始，就宣布物理寄存器有复位。第02章range_sum4初始wide为U，比较会产生metavalue warning；输入传播稳定后才有可靠数值。这类告警应该分析来源，既不能全部忽略，也不能把每条告警都当成最终功能失败。</p>
+<p><a id="k25"></a></p>
+<h2 id="惯性与传输延迟保留哪些脉冲">6.8 惯性与传输延迟：保留哪些脉冲</h2>
+<p><strong>例06-10：1ns脉冲经过2ns模型。</strong> 假设a在20ns从0变1，21ns回0，之前已稳定0。并发赋值<code>y_i&lt;=a after 2 ns</code>默认采用惯性模型，默认脉冲拒绝时间等于2ns。20ns准备在22ns输出1；21ns输入已变回0，这个脉冲宽度1ns小于拒绝时间，未到时的1事务被滤除，因此y_i不出现高脉冲。</p>
+<p><code>y_t&lt;=transport a after 2 ns</code>则把两个跳变都后移2ns：22ns升1、23ns降0。它适合抽象传输通道保留脉冲的模型，不表示物理导线可以任意无失真传输无限窄脉冲。</p>
+<p>也可显式写<code>y_r&lt;=reject 500 ps inertial a after 2 ns</code>，传播时间仍2ns，但拒绝阈值改为0.5ns，1ns脉冲得以保留。不要把reject时间和传播时间混成同一个参数。reject值必须非负且不大于该赋值首个延迟时间。本例刻意避开恰好等于阈值的边界，以便先理解事务删除的机制。</p>
+<p>下列完整Testbench同时验证属性、短脉冲与长脉冲。它是时间模型，不能拿去综合成2ns延迟器。</p>
+<!-- file: tb_semantics.vhd -->
+<div class="sourceCode" id="cb7"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">tb_semantics</span> <span class="kw">is</span> <span class="cf">end entity tb_semantics;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">sim</span> <span class="kw">of</span> <span class="fu">tb_semantics</span> <span class="kw">is</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> s<span class="ot">,</span> a <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> yi<span class="ot">,</span> yt<span class="ot">,</span> yr <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    yi <span class="ot">&lt;=</span> a <span class="kw">after</span> <span class="dv">2</span> <span class="dt">ns</span>;</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    yt <span class="ot">&lt;=</span> <span class="kw">transport</span> a <span class="kw">after</span> <span class="dv">2</span> <span class="dt">ns</span>;</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    yr <span class="ot">&lt;=</span> <span class="kw">reject</span> <span class="dv">500</span> <span class="dt">ps</span> <span class="kw">inertial</span> a <span class="kw">after</span> <span class="dv">2</span> <span class="dt">ns</span>;</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">5</span> <span class="dt">ns</span>;</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        s <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">0</span> <span class="dt">ns</span>;</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> s<span class="bn">&#39;active</span> <span class="kw">and</span> <span class="kw">not</span> s<span class="bn">&#39;event</span> <span class="kw">report</span> <span class="st">&quot;same-value transaction&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">5</span> <span class="dt">ns</span>;</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        s <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">0</span> <span class="dt">ns</span>;</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> s<span class="bn">&#39;event</span> <span class="kw">and</span> s<span class="bn">&#39;last_value=&#39;</span><span class="dv">0</span><span class="bn">&#39;</span> <span class="kw">and</span> s<span class="bn">&#39;last_event</span><span class="ot">=</span><span class="dv">0</span> <span class="dt">ns</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>            <span class="kw">report</span> <span class="st">&quot;event attributes&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">2</span> <span class="dt">ns</span>;</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> s<span class="bn">&#39;last_event</span><span class="ot">=</span><span class="dv">2</span> <span class="dt">ns</span> <span class="kw">report</span> <span class="st">&quot;last event elapsed&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        s <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">0</span> <span class="dt">ns</span>;</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> s<span class="bn">&#39;active</span> <span class="kw">and</span> <span class="kw">not</span> s<span class="bn">&#39;event</span> <span class="kw">and</span> s<span class="bn">&#39;last_active</span><span class="ot">=</span><span class="dv">0</span> <span class="dt">ns</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>            <span class="kw">and</span> s<span class="bn">&#39;last_event</span><span class="ot">=</span><span class="dv">2</span> <span class="dt">ns</span> <span class="kw">report</span> <span class="st">&quot;active versus event&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">8</span> <span class="dt">ns</span>; a <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1</span> <span class="dt">ns</span>; a <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1500</span> <span class="dt">ps</span>;</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> yi<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">and</span> yt<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">and</span> yr<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">report</span> <span class="st">&quot;short pulse&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1</span> <span class="dt">ns</span>;</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> yi<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">and</span> yt<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">and</span> yr<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">report</span> <span class="st">&quot;pulse ended&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">6500</span> <span class="dt">ps</span>; a <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">3</span> <span class="dt">ns</span>;</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> yi<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">and</span> yt<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">and</span> yr<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">report</span> <span class="st">&quot;long pulse passes&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>        a <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; <span class="kw">wait</span> <span class="kw">for</span> <span class="dv">3</span> <span class="dt">ns</span>;</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> yi<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">and</span> yt<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">and</span> yr<span class="ot">=</span><span class="bn">&#39;0&#39;</span> <span class="kw">report</span> <span class="st">&quot;long pulse ended&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>        <span class="kw">report</span> <span class="st">&quot;PASS tb_semantics&quot;</span> <span class="kw">severity</span> <span class="kw">note</span>;</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture sim;</span></span></code></pre></div>
+<p><strong>实质变式例06-11：一条多事务赋值。</strong> <code>s&lt;='1', '0' after 5 ns;</code>在当前时刻的后续delta安排1，并在5ns后安排0；它不是先阻塞5ns再返回。process会继续执行下一行。与之相反，<code>s&lt;='1'; wait for 5 ns; s&lt;='0';</code>会暂停此process。若暂停期间还有其他输入变化，有敏感性或其他process交互时，两种描述的整体语义可能不同。</p>
+<p><code>wait until condition</code>也不是“如果condition现在为true就立刻通过”的普通if；它先等待相关事件，再判断条件。等待已经为1且再也不变化的done可能永远挂起。可先<code>if done/='1' then wait until done='1'; end if;</code>，并给系统测试增加超时失败，防止测试无声卡住。带敏感列表的process末尾隐含等待列表事件，不能再放显式wait。</p>
+<h2 id="综合验证绝对时间文件输出日志与反向测试">6.9 综合验证：绝对时间文件、输出日志与反向测试</h2>
+<p>Testbench课件p13–17把时间、输入和期望输出放在文件里。写这种平台要同时解决文件格式、时间调度、DUT语义和判断时刻四层问题。这里用已经核验的ud_counter8，列顺序为<code>time_ns rst ld en up din expected</code>。时间是<strong>施加输入的绝对时刻</strong>，不是相邻行间隔；时钟周期10ns，上升沿5、15、25ns……，各行在0、10、20ns……施加，留出半周期稳定时间。</p>
+<p>文件<code>counter_timed_vectors.txt</code>内容如下（文件中不含标题行）：</p>
+<pre class="text"><code>0  1 1 1 1 200 0
+10 0 1 0 1 254 254
+20 0 0 1 1 0   255
+30 0 0 1 1 0   0
+40 0 0 1 0 0   255
+50 0 0 0 0 0   255</code></pre>
+<p>第一行同时拉高复位、置数、使能，期望0，检查优先级；第二行en=0但ld=1，仍装254；其后检查上溢、下溢和保持。把期望输出只写成“上次+1”会掩盖对复位与置数规格的误解。</p>
+<!-- file: tb_counter_timed_file.vhd -->
+<div class="sourceCode" id="cb9"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>numeric_std<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> std<span class="ot">.</span>textio<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">tb_counter_timed_file</span> <span class="kw">is</span> <span class="cf">end entity tb_counter_timed_file;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">sim</span> <span class="kw">of</span> <span class="fu">tb_counter_timed_file</span> <span class="kw">is</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> clk <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> rst<span class="ot">,</span>ld<span class="ot">,</span>en<span class="ot">,</span>up <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> din<span class="ot">,</span>q <span class="ot">:</span> <span class="dt">std_logic_vector</span>(<span class="dv">7</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">:=</span> (<span class="ot">others=&gt;</span><span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> done <span class="ot">:</span> <span class="dt">boolean</span> <span class="ot">:=</span> <span class="kw">false</span>;</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">function</span> <span class="dv">logic</span>(n <span class="ot">:</span> <span class="dt">integer</span>) <span class="cf">return</span> <span class="dt">std_logic</span> <span class="kw">is</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">begin</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> n<span class="ot">=</span><span class="dv">0</span> <span class="kw">or</span> n<span class="ot">=</span><span class="dv">1</span> <span class="kw">report</span> <span class="st">&quot;control outside binary range&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n<span class="ot">=</span><span class="dv">1</span> <span class="cf">then</span> <span class="cf">return</span> <span class="bn">&#39;1&#39;</span>; <span class="cf">else</span> <span class="cf">return</span> <span class="bn">&#39;0&#39;</span>; <span class="cf">end if;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">end function;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="dv">dut</span> <span class="ot">:</span> <span class="kw">entity</span> <span class="fu">work.ud_counter8</span> <span class="kw">port map</span>(clk<span class="ot">,</span>rst<span class="ot">,</span>ld<span class="ot">,</span>en<span class="ot">,</span>up<span class="ot">,</span>din<span class="ot">,</span>q);</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="kw">not</span> done <span class="cf">loop</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>            clk<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>;<span class="kw">wait</span> <span class="kw">for</span> <span class="dv">5</span> <span class="dt">ns</span>;clk<span class="ot">&lt;=</span><span class="bn">&#39;1&#39;</span>;<span class="kw">wait</span> <span class="kw">for</span> <span class="dv">5</span> <span class="dt">ns</span>;</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end loop;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>        <span class="kw">file</span> fin <span class="ot">:</span> <span class="dt">text</span> <span class="kw">open</span> read_mode <span class="kw">is</span> <span class="st">&quot;counter_timed_vectors.txt&quot;</span>;</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        <span class="kw">file</span> fout <span class="ot">:</span> <span class="dt">text</span> <span class="kw">open</span> write_mode <span class="kw">is</span> <span class="st">&quot;counter_observed.txt&quot;</span>;</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> li<span class="ot">,</span>lo <span class="ot">:</span> <span class="dt">line</span>;</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> t<span class="ot">,</span>r<span class="ot">,</span>l<span class="ot">,</span>e<span class="ot">,</span>u<span class="ot">,</span>d<span class="ot">,</span>expected <span class="ot">:</span> <span class="dt">integer</span>;</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>        <span class="ot">variable</span> rows <span class="ot">:</span> <span class="dt">natural</span> <span class="ot">:=</span> <span class="dv">0</span>;</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>        <span class="kw">procedure</span> <span class="dv">field</span>(<span class="ot">variable</span> buf <span class="ot">:</span> <span class="kw">inout</span> <span class="dt">line</span>; <span class="ot">variable</span> value <span class="ot">:</span> <span class="kw">out</span> <span class="dt">integer</span>) <span class="cf">is</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>            <span class="ot">variable</span> good <span class="ot">:</span> <span class="dt">boolean</span>;</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>        <span class="kw">begin</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>            read(buf<span class="ot">,</span>value<span class="ot">,</span>good);</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> good <span class="kw">report</span> <span class="st">&quot;malformed vector field&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end procedure;</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="kw">not</span> endfile(fin) <span class="cf">loop</span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>            readline(fin<span class="ot">,</span>li);</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>            field(li<span class="ot">,</span>t);field(li<span class="ot">,</span>r);field(li<span class="ot">,</span>l);field(li<span class="ot">,</span>e);</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>            field(li<span class="ot">,</span>u);field(li<span class="ot">,</span>d);field(li<span class="ot">,</span>expected);</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> t<span class="ot">&gt;=</span><span class="dv">0</span> <span class="kw">and</span> t <span class="kw">mod</span> <span class="dv">10</span><span class="ot">=</span><span class="dv">0</span> <span class="kw">report</span> <span class="st">&quot;stimulus must precede rising edge&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> t<span class="ot">*</span><span class="dv">1</span> <span class="dt">ns</span><span class="ot">&gt;=</span>now <span class="kw">report</span> <span class="st">&quot;vector time moved backward&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> d<span class="ot">&gt;=</span><span class="dv">0</span> <span class="kw">and</span> d<span class="ot">&lt;=</span><span class="dv">255</span> <span class="kw">and</span> expected<span class="ot">&gt;=</span><span class="dv">0</span> <span class="kw">and</span> expected<span class="ot">&lt;=</span><span class="dv">255</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>                <span class="kw">report</span> <span class="st">&quot;numeric field outside range&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> t<span class="ot">*</span><span class="dv">1</span> <span class="dt">ns</span><span class="ot">&gt;</span>now <span class="cf">then</span> <span class="kw">wait</span> <span class="kw">for</span> t<span class="ot">*</span><span class="dv">1</span> <span class="dt">ns</span><span class="ot">-</span>now; <span class="cf">end if;</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>            rst<span class="ot">&lt;=</span>logic(r);ld<span class="ot">&lt;=</span>logic(l);en<span class="ot">&lt;=</span>logic(e);up<span class="ot">&lt;=</span>logic(u);</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>            din<span class="ot">&lt;=</span><span class="dt">std_logic_vector</span>(to_unsigned(d<span class="ot">,</span><span class="dv">8</span>));</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>            <span class="kw">wait</span> <span class="kw">until</span> <span class="kw">rising_edge</span>(clk);<span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1</span> <span class="dt">ns</span>;</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>            <span class="kw">assert</span> to_integer(<span class="dt">unsigned</span>(q))<span class="ot">=</span>expected <span class="kw">report</span> <span class="st">&quot;timed vector mismatch&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>            write(lo<span class="ot">,</span>now);write(lo<span class="ot">,</span>string<span class="bn">&#39;(&quot; &quot;)</span>);</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>            write(lo<span class="ot">,</span>to_integer(<span class="dt">unsigned</span>(q)));writeline(fout<span class="ot">,</span>lo);</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>            rows<span class="ot">:=</span>rows<span class="ot">+</span><span class="dv">1</span>;</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end loop;</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>        <span class="kw">assert</span> rows<span class="ot">&gt;</span><span class="dv">0</span> <span class="kw">report</span> <span class="st">&quot;empty stimulus file&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>        done<span class="ot">&lt;=</span><span class="kw">true</span>;</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>        <span class="kw">report</span> <span class="st">&quot;PASS tb_counter_timed_file&quot;</span> <span class="kw">severity</span> <span class="kw">note</span>;</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>        <span class="kw">wait</span>;</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture sim;</span></span></code></pre></div>
+<p><code>readline</code>把磁盘一行装进line对象；每次read消耗其中一个整数。输出write只向行缓冲追加内容，必须writeline才把整行写到磁盘。这里不用旧std_logic_textio扩展，控制先读整数再检查0/1。记录输出时刻应为6、16、26、36、46、56ns，值为0、254、255、0、255、255。记录数值与文件断言相互补充，不用日志存在代替正确性。</p>
+<p><strong>反向测试例06-12。</strong> 故意把第二行的254改成错误期望253，应运行失败且报告timed vector mismatch；把字段改为one，应该在解析阶段失败；把第二行时间改0，应该发现它早于当前6ns而失败。平台能抓住这些人为缺陷，才有证据表明断言真的执行过。坏输入应在临时工作目录生成，不覆盖正式向量文件。</p>
+<p>课程还展示ModelSim的<code>force</code>、<code>run</code>命令：<code>force -repeat 20ns clk 0 0ns, 1 10ns</code>描述20ns周期，<code>run 100ns</code>只推进仿真。命令行刺激适合交互检查，回归测试应保存激励和断言。实例化的Testbench已自带驱动时，不要再用force覆盖同一信号而忘记释放，造成“测试的不是原激励”。本轮实际运行工具是NVC，未声称执行过ModelSim GUI命令。</p>
+<p>NVC可追加<code>--wave=trace.vcd --format=vcd</code>保存波形；使用<code>--exit-severity=error</code>让error及以上严重度导致失败。一次通过需要测试到末尾PASS、退出状态正常且检查内容达到计划。回归日志中的波形和命令用于定位，不是形式化证明。官方选项说明见<a href="https://www.nickg.me.uk/nvc/manual.html">手册</a>。</p>
+<h2 id="分层练习原创">6.10 分层练习（原创）</h2>
+<p><a id="q06-1"></a><strong>题06-1</strong>　信号x初始0，在process中写 <code>x&lt;=1; assert x=1;</code>（x为integer），为什么立即断言可能失败？<a href="answers-06.html#a06-1">解析</a></p>
+<p><a id="q06-2"></a><strong>题06-2</strong>　复位后s=qs=0，对 <code>s&lt;=d; qs&lt;=s;</code>，三沿d=1、1、0，列(s,qs)；改用 <code>v:=d; qv&lt;=v;</code> 列qv。<a href="answers-06.html#a06-2">解析</a></p>
+<p><a id="q06-3"></a><strong>题06-3</strong>　为何 <code>wait until rising_edge(clk); assert q=expected;</code> 对时钟输出可能过早？给一种本书测试方式。<a href="answers-06.html#a06-3">解析</a></p>
+<p><a id="q06-4"></a><strong>题06-4</strong>　将tb_add_file的15+1期望写0。测试应通过还是失败？这能揭示哪一种RTL位宽错误？<a href="answers-06.html#a06-4">解析</a></p>
+<p><a id="q06-5"></a><strong>题06-5</strong>　模拟器退出码0且达到stop-time，但没有PASS，能否宣布测试通过？还需查什么？<a href="answers-06.html#a06-5">解析</a></p>
+<p><a id="q06-6"></a><strong>题06-6</strong>　列出ud_counter8至少六类必须检查的情形，包含两个同时有效控制的情况。<a href="answers-06.html#a06-6">解析</a></p>
+<h3 id="调度与测试平台迁移">调度与测试平台迁移</h3>
+<p><a id="q06-7"></a><strong>题06-7</strong>　s初始0，5ns赋0，10ns赋1，12ns再赋1。分别指出各更新时active、event、last_value和12ns的last_event。 <a href="answers-06.html#a06-7">解析</a></p>
+<p><a id="q06-8"></a><strong>题06-8</strong>　输入20–21ns为1，其余为0。传播延时2ns，默认inertial与transport分别在何时输出1？reject改为0.5ns又如何？ <a href="answers-06.html#a06-8">解析</a></p>
+<p><a id="q06-9"></a><strong>题06-9</strong>　若输入高脉冲宽3ns、传播时间2ns，两种模型的高脉冲位置与宽度分别是多少？是否能据此说两模型总等价？ <a href="answers-06.html#a06-9">解析</a></p>
+<p><a id="q06-10"></a><strong>题06-10</strong>　信号s在同一process中先s&lt;=1后s&lt;=2，process随后wait；变量v同样先1再2。进程内部末尾和更新后看到什么？ <a href="answers-06.html#a06-10">解析</a></p>
+<p><a id="q06-11"></a><strong>题06-11</strong>　变量在声明时:=0，每次时钟先q&lt;=v再v:=d。它是否仍可能需要一个寄存器保存v？与本章先赋v再读有什么区别？ <a href="answers-06.html#a06-11">解析</a></p>
+<p><a id="q06-12"></a><strong>题06-12</strong>　绝对时间文件上一行检查在26ns完成，下一行写20ns。应接受、立即施加还是报错？说明理由。 <a href="answers-06.html#a06-12">解析</a></p>
+<p><a id="q06-13"></a><strong>题06-13</strong>　tb_counter_timed_file把expected254改253，怎样确认失败来自测试断言而不是语法错误？ <a href="answers-06.html#a06-13">解析</a></p>
+<p><a id="q06-14"></a><strong>题06-14</strong>　done在调用wait until done=1之前已为1且不再变化，会发生什么？写出不漏掉已完成状态的等待方式，并说明还需超时的原因。 <a href="answers-06.html#a06-14">解析</a></p>
+<p><a id="q06-15"></a><strong>题06-15</strong>　测试输出有内部寄存器、一级转换、两级组合连接，为什么只wait for0ns一次未必能读稳定结果？提出两种合理观察策略。 <a href="answers-06.html#a06-15">解析</a></p>
+<p><a id="q06-16"></a><strong>题06-16</strong>　新计数器要求置数受en限制。原测试第二行应该怎样修改期望？能否只改DUT而沿用旧参考说它失败？ <a href="answers-06.html#a06-16">解析</a></p>
+<h2 id="来源">6.11 来源</h2>
+<p><span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-2</span>第2–5页信号、变量、属性与delta；<span class="local-source" title="来源原件与制作记录保存在本地项目中">Testbench</span>第5–17页时钟、激励、TextIO及输出验证。完整测试为本书重新编写，避免直接复制课件中的旧库依赖和排版片段。NVC命令结构、标准选择和运行上限依据<a href="https://www.nickg.me.uk/nvc/manual.html">官方手册</a>。</p>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="05.html"><small>上一章</small>计数器与算术电路</a><a href="07.html"><small>下一章</small>状态机与模块连接</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E7%9B%AE%E6%A0%87%E4%B8%8E%E5%85%88%E4%BF%AE">6.1 目标与先修</a><a href="#%E4%BA%8B%E4%BB%B6%E4%BA%8B%E5%8A%A1%E4%B8%8Edelta%E5%91%A8%E6%9C%9F">6.2 事件、事务与delta周期</a><a href="#signal%E4%B8%8Evariable%E5%B7%AE%E5%BC%82%E4%BC%9A%E6%94%B9%E5%8F%98%E7%A1%AC%E4%BB%B6">6.3 signal与variable：差异会改变硬件</a><a href="#%E8%87%AA%E6%A3%80testbench%E5%AE%89%E6%8E%92%E8%BE%93%E5%85%A5%E7%AD%89%E7%A8%B3%E5%AE%9A%E6%AF%94%E8%BE%83">6.4 自检Testbench：安排输入、等稳定、比较</a><a href="#%E6%96%87%E4%BB%B6%E6%BF%80%E5%8A%B1%E4%B8%8Etextio">6.5 文件激励与TextIO</a><a href="#%E7%BC%96%E8%AF%91%E5%B1%95%E5%BC%80%E8%BF%90%E8%A1%8C%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%BE%B9%E7%95%8C">6.6 编译、展开、运行与证据边界</a><a href="#%E4%BA%8B%E5%8A%A1%E4%B8%8D%E6%98%AF%E4%BA%8B%E4%BB%B6%E5%B1%9E%E6%80%A7%E4%B8%8E%E8%A7%82%E5%AF%9F%E6%97%B6%E5%88%BB">6.7 事务不是事件：属性与观察时刻</a><a href="#%E6%83%AF%E6%80%A7%E4%B8%8E%E4%BC%A0%E8%BE%93%E5%BB%B6%E8%BF%9F%E4%BF%9D%E7%95%99%E5%93%AA%E4%BA%9B%E8%84%89%E5%86%B2">6.8 惯性与传输延迟：保留哪些脉冲</a><a href="#%E7%BB%BC%E5%90%88%E9%AA%8C%E8%AF%81%E7%BB%9D%E5%AF%B9%E6%97%B6%E9%97%B4%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8F%8D%E5%90%91%E6%B5%8B%E8%AF%95">6.9 综合验证：绝对时间文件、输出日志与反向测试</a><a href="#%E5%88%86%E5%B1%82%E7%BB%83%E4%B9%A0%E5%8E%9F%E5%88%9B">6.10 分层练习（原创）</a><a href="#%E6%9D%A5%E6%BA%90">6.11 来源</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

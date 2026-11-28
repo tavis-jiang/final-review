@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第08章 习题解析 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="answers-08" data-kind="answer"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link " href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link current" aria-current="page" href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.27<br>在线阅读 · 指定书对照待补</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>习题解析</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="" href="08.html">正文与练习</a><a class="selected" href="answers-08.html">独立解析</a></div><article class="prose"><h1 id="第08章-习题解析">第08章 习题解析</h1>
+<p><a href="08.html">正文</a> · <a href="about.html">目录</a></p>
+<p><a id="a08-1"></a></p>
+<h2 id="题08-1">题08-1</h2>
+<p><a href="08.html#q08-1">题目</a>。5个地址输入有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">2^5=32</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32</span></span></span></span> 种组合，每种存一个输出值，共32 bit。5位是地址宽度，不是完整真值表容量；此处忽略实际LUT分裂、多输出和配置附加位。</p>
+<p><a id="a08-2"></a></p>
+<h2 id="题08-2">题08-2</h2>
+<p><a href="08.html#q08-2">题目</a>。512×16=8192 bit，除8得1024 byte；<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>=</mo><msup><mn>2</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">512=2^9</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">512</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span></span>，需9位地址。数据口16位与地址口9位负责不同角色。</p>
+<p><a id="a08-3"></a></p>
+<h2 id="题08-3">题08-3</h2>
+<p><a href="08.html#q08-3">题目</a>。写入沿q读取ram(2)旧值7，随后存储内容变9；下个只读沿q为9。把q&lt;=din放在写分支则是另一种行为，不能当无关语句顺序调整。</p>
+<p><a id="a08-4"></a></p>
+<h2 id="题08-4">题08-4</h2>
+<p><a href="08.html#q08-4">题目</a>。三句均不能成立。存在非易失配置器件；乘法可用LUT、一个或多个DSP并受宽度和综合设置影响；功能仿真不包含完整物理布线延时，也不证明时序约束完整。每项结论都应限定器件与工具条件。</p>
+<p><a id="a08-5"></a></p>
+<h2 id="题08-5">题08-5</h2>
+<p><a href="08.html#q08-5">题目</a>。软核CPU用可编程逻辑资源构建，硬核为预制处理器电路。Testbench由主机模拟器访问磁盘；FPGA若要访问外部存储，需要真实总线、控制器、引脚和时序协议。相同“读数据”文字不能替代这些硬件。</p>
+<p><a id="a08-6"></a></p>
+<h2 id="题08-6">题08-6</h2>
+<p><a href="08.html#q08-6">题目</a>。可能需要8位状态寄存器、加法/进位链、使能选择、复位控制、布线及输入输出连接。若保留进位则还需更宽状态或标志。具体LUT数量、是否用DSP、寄存器位置、最高时钟频率、功耗和引脚电压标准不能仅由这句规格确定，需完整RTL、器件、约束和实现报告。</p>
+<p><a id="a08-7"></a></p>
+<h2 id="题08-7">题08-7</h2>
+<p><a href="08.html#q08-7">题目</a>。综合读取可综合HDL、顶层/参数、库及有关约束，生成逻辑网表和报告；布局布线后才能生成配置数据。Diamond是EDA软件，CPLD是可编程器件类别。</p>
+<p><a id="a08-8"></a></p>
+<h2 id="题08-8">题08-8</h2>
+<p><a href="08.html#q08-8">题目</a>。地址0到7输出0、1、1、0、1、0、0、1，故TABLE从7到0为”10010110”。字符串左端不是地址0。</p>
+<p><a id="a08-9"></a></p>
+<h2 id="题08-9">题08-9</h2>
+<p><a href="08.html#q08-9">题目</a>。对第五输入x作香农展开，两个余因子各依赖四输入，x驱动MUX。若两个余因子完全相同，可删除MUX及冗余副本，只保留一个4-LUT；还可能进一步化简。</p>
+<p><a id="a08-10"></a></p>
+<h2 id="题08-10">题08-10</h2>
+<p><a href="08.html#q08-10">题目</a>。256×32四块共用8位地址，数据并联扩宽；1024×8需要10位地址，高2位译码选择块，低8位进入各块，读取经MUX，写使能只选中一块。</p>
+<p><a id="a08-11"></a></p>
+<h2 id="题08-11">题08-11</h2>
+<p><a href="08.html#q08-11">题目</a>。不能。虽然18432bit大于16384bit，但一次只提供18位且题目不允许重组。需两块并联，或改变接口为多拍读写；后者已经改变规格。</p>
+<p><a id="a08-12"></a></p>
+<h2 id="题08-12">题08-12</h2>
+<p><a href="08.html#q08-12">题目</a>。VCO=600MHz，输出100MHz、40MHz。还需目标型号的参考频率/VCO/分频范围、抖动、锁定及相位要求，算术结果不是配置通过证明。</p>
+<p><a id="a08-13"></a></p>
+<h2 id="题08-13">题08-13</h2>
+<p><a href="08.html#q08-13">题目</a>。零延时指特定反馈点的相位补偿；Bank混用必须供电/参考电压/标准相容；JTAG复用必须器件允许且正确配置。MachXO2条件见8.10，不能推广所有型号。</p>
+<p><a id="a08-14"></a></p>
+<h2 id="题08-14">题08-14</h2>
+<p><a href="08.html#q08-14">题目</a>。单项最大4095²=16769025；16项最大268304400，小于2²⁸而大于2²⁷-1，需28位unsigned。保存28位和、项计数和valid；确认清零/第16项输出的优先级，乘法与反馈流水不能破坏连续累加依赖。测试全0、全最大、清零边界、16项计数与输入每拍到达。</p>
+<p><a id="a08-15"></a></p>
+<h2 id="题08-15">题08-15</h2>
+<p><a href="08.html#q08-15">题目</a>。可考虑运算分时复用但需证明8拍内完成、保存输入和控制协议；异步读写仍需CDC/FIFO，不能删除同步器和空满保护。平均速率低也不能消除亚稳态。</p>
+<p><a id="a08-16"></a></p>
+<h2 id="题08-16">题08-16</h2>
+<p><a href="08.html#q08-16">题目</a>。例如integer range 0 to 15计数并在15回0可推断有限位宽状态；测试台wait for 10 ns产生仿真时间等待。静态常量中的时间属性是否支持由工具语境决定，不能按类型名称一刀切。</p>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="07.html"><small>上一章</small>状态机与模块连接</a><a href="09.html"><small>下一章</small>时序约束与设计技巧</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E9%A2%9808-1">题08-1</a><a href="#%E9%A2%9808-2">题08-2</a><a href="#%E9%A2%9808-3">题08-3</a><a href="#%E9%A2%9808-4">题08-4</a><a href="#%E9%A2%9808-5">题08-5</a><a href="#%E9%A2%9808-6">题08-6</a><a href="#%E9%A2%9808-7">题08-7</a><a href="#%E9%A2%9808-8">题08-8</a><a href="#%E9%A2%9808-9">题08-9</a><a href="#%E9%A2%9808-10">题08-10</a><a href="#%E9%A2%9808-11">题08-11</a><a href="#%E9%A2%9808-12">题08-12</a><a href="#%E9%A2%9808-13">题08-13</a><a href="#%E9%A2%9808-14">题08-14</a><a href="#%E9%A2%9808-15">题08-15</a><a href="#%E9%A2%9808-16">题08-16</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

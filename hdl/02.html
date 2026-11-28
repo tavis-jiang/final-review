@@ -301,6 +301,12 @@ V=\neg(sa\mathbin{\mathrm{xor}}sb)\land(sa\mathbin{\mathrm{xor}}ss).
 <p><a id="q02-15"></a><strong>题02-15</strong>　两路4位unsigned数相加再减5，要求结果为有符号且不丢信息。求值域、最小位宽并写出正确转换顺序。 <a href="answers-02.html#a02-15">解析</a></p>
 <p><a id="q02-16"></a><strong>题02-16</strong>　对§2.10扩宽和模块，给出能同时检出“错用unsigned”“先加后扩”“比较截位结果”三类错误的测试输入和期望结果。 <a href="answers-02.html#a02-16">解析</a></p>
 <h2 id="来源">2.13 来源</h2>
+<h3 id="完整中文参考书的类型与位宽校正">完整中文参考书的类型与位宽校正</h3>
+<p>取得的《VHDL数字电路设计教程》为2005中文版权、2009年第5次印刷。PDF34页（正文20页）原图确实把<code>std_logic</code>写成八值；本章使用九值体系：<code>std_logic</code>是<code>std_ulogic</code>附带解析函数的子类型，二者都有U。区别在于多驱动如何处理，不是删除一个逻辑值。两个强驱动0与1解析成X；一个Z与一个1解析成1。这是仿真模型规则，不意味着真实短接两个输出是安全的。</p>
+<p>旧书PDF42页将signed/unsigned的运算限制建立在旧算术包上。换成本书的<code>numeric_std</code>后，这两类向量也有逐位逻辑运算。例如<code>1100 and 1010</code>得到1000；若按四位signed解释，三个值分别是−4、−6、−8。<strong>位运算规则和结果的数值解释要分开。</strong> 不应把旧包的限制背成VHDL所有版本的禁令。</p>
+<p>旧书PDF48页（正文34页）例3.3直接将两个四位数之和接到五位输出。不能把这种写法不加检查地迁移到<code>numeric_std</code>：右侧四位加法的结果仍为四位。即使先转integer，7+1若已在四位中变成1000，再转换也只能得到−8。应使用本章的“先扩展两个输入，再相加”，或分别转integer后再相加。新增NVC测试穷举四位signed全部256组输入，验证扩展后的五位结果等于数学和。</p>
+<p>PDF55页的循环示例存在语法问题。遍历向量应写<code>for i in x'range loop</code>，或明确写<code>for i in 0 to 7 loop</code>；<code>range(0 to 7)</code>不是这里可调用的函数。<code>x'left</code>与<code>x'high</code>也不可混同：升序<code>unsigned(0 to 3)</code>的左端是0、数值最高位在左端，1000表示8。枚举的<code>state_t'pos(run)</code>返回声明顺序中的位置，不承诺综合后状态机实际采用该二进制编码。</p>
+<p>以上对应原页已视觉核对，并由<span class="local-source" title="来源原件与制作记录保存在本地项目中">新增语义测试</span>与<span class="local-source" title="来源原件与制作记录保存在本地项目中">运行记录</span>支撑。完整书本其余页段的阅读进度见<span class="local-source" title="来源原件与制作记录保存在本地项目中">全书核对记录</span>，不能把这几页核验扩大为全书已验收。</p>
 <p><span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-1</span>第5–18页：接口、方向、九值类型、库；<span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-2</span>第2–15页：信号变量、类型、运算符和旧转换函数。本书补码、位宽及显式转换推导为原创教学展开。完整代码以IEEE <code>numeric_std</code> 运算规则为基线，实际编译器和测试覆盖见<span class="local-source" title="来源原件与制作记录保存在本地项目中">核验记录</span>。</p>
 <p>本轮逐页补足VHDL-2 p10–15的自定义类型、运算符、转换及字面量，代码采用NVC VHDL-1993验证。2026-11-28补读Pedroni英文第三版作者公开第10章（印刷243–264），核对numeric_std位宽规则和扩宽顺序；这不等于取得课程未确定版次的中文版全书。</p>
 <h3 id="正式参考样章的一个位号陷阱">正式参考样章的一个位号陷阱</h3>

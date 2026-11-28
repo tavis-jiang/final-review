@@ -400,6 +400,64 @@
 <p><strong>S4。</strong> <code>q&lt;=d; qbar&lt;=not q;</code>都在同一上升沿分支中。qbar反映本拍d还是旧q？若要求qbar始终为寄存器q的反相，怎样组织？</p>
 <p><strong>S5。</strong> 组合进程读取a、b，只列a为敏感信号。b单独变化时仿真会怎样？综合成功是否能免除这个错误？</p>
 <p><strong>S6。</strong> 在同一工具中通过了RTL仿真，是否已经证明器件上电初值、真实复位和管脚电压均正确？列出还需要的三类证据。</p>
-<h2 id="来源">6.13 来源</h2>
+<h2 id="信号活动不等于逻辑高电平">6.13 信号活动不等于逻辑高电平</h2>
+<p>完整中文参考书PDF55页（正文41页，表格在PDF63页重复）把<code>active</code>解释成当前值为1，并把<code>last_active</code>解释成上次为1至今的时间。原页视觉检查确认这不是OCR错误。正确区分如下：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>属性</th>
+<th>所观察的事情</th>
+<th>不是在问什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s'event</code></td>
+<td>当前仿真周期s的有效值是否发生变化</td>
+<td>不是“是否执行过赋值语句”</td>
+</tr>
+<tr>
+<td><code>s'active</code></td>
+<td>当前仿真周期s是否有驱动事务发生</td>
+<td>不是“s是否等于1”</td>
+</tr>
+<tr>
+<td><code>s'last_event</code></td>
+<td>距最近一次值变化的时间</td>
+<td>不是周期或占空比</td>
+</tr>
+<tr>
+<td><code>s'last_active</code></td>
+<td>距最近一次驱动事务的时间</td>
+<td>不是距最近一次逻辑高电平的时间</td>
+</tr>
+<tr>
+<td><code>s'stable(T)</code></td>
+<td>过去T时间内是否没有值变化</td>
+<td>相同值重新驱动不算值变化</td>
+</tr>
+<tr>
+<td><code>s'quiet(T)</code></td>
+<td>过去T时间内是否没有驱动事务</td>
+<td>相同值重新驱动也会打破quiet</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里的事务是驱动器在某仿真时刻更新的操作；如果驱动值与原值一样，可以有活动而没有事件。含延迟赋值时，执行赋值语句是在安排未来事务，不代表信号当时已经活动。<code>stable</code>和<code>quiet</code>是隐式信号，其更新还涉及delta周期；测试平台要按约定的观察阶段采样。</p>
+<p><strong>原创例：重复驱动0。</strong> 令s初始为0。5 ns时执行<code>s &lt;= '0';</code>，在该事务更新的周期，active为true、event为false。跨过隐式信号的更新后，<code>stable(2 ns)</code>仍为true，<code>quiet(2 ns)</code>变为false；超过2 ns且无新事务后quiet恢复true。8 ns时将s改为1，active与event均为true；到11 ns若再无事务，s仍为1，active却为false。这就直接排除了“active等于s为1”的解释。</p>
+<p>这些属性主要帮助仿真和定位错误。不能把<code>quiet(2 ns)</code>直接理解为芯片会自动生成一个2 ns计时电路。可综合的边沿识别、实际时序约束和仿真属性各有适用范围。本例已在NVC的VHDL-93模式实跑，见<span class="local-source" title="来源原件与制作记录保存在本地项目中">代码</span>及<span class="local-source" title="来源原件与制作记录保存在本地项目中">日志</span>。属性定义可对照<a href="https://www.hdlworks.com/hdl_corner/vhdl_ref/VHDLContents/AttributesPredefined.htm">HDLWorks工具文档</a>。</p>
+<p><a id="reference-attributes-questions"></a></p>
+<h3 id="新增原创自测r1r4">新增原创自测R1–R4</h3>
+<p>本组单独编号，不改原161题与已有S/M/P/LQ题号。<a href="answers-06.html#reference-attributes-answers">独立解析</a>。</p>
+<p><strong>R1。</strong> s保持1达10 ns且没有新驱动事务，能否由<code>s='1'</code>推出<code>s'active=true</code>？说明原因。</p>
+<p><strong>R2。</strong> s已稳定为0达5 ns，此时重新驱动0。事务更新后，event、active、stable(2 ns)、quiet(2 ns)分别如何？说明隐式信号观察时机。</p>
+<p><strong>R3。</strong> 四位signed的7和1先相加，再把结果扩成五位，为什么不是8？怎样修改？</p>
+<p><strong>R4。</strong> RAM地址始终为2，但两次写入不同值后读到不同结果。能否将整个RAM判为组合逻辑？异步读组合接口与存储状态如何区分？</p>
+<h2 id="来源">6.14 来源</h2>
 <p><span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-2</span>第2–5页信号、变量、属性与delta；<span class="local-source" title="来源原件与制作记录保存在本地项目中">Testbench</span>第5–17页时钟、激励、TextIO及输出验证。完整测试为本书重新编写，避免直接复制课件中的旧库依赖和排版片段。NVC命令结构、标准选择和运行上限依据<a href="https://www.nickg.me.uk/nvc/manual.html">官方手册</a>。</p>
-</article><nav class="page-navigation" aria-label="章节翻页"><a href="05.html"><small>上一章</small>计数器与算术电路</a><a href="07.html"><small>下一章</small>状态机与模块连接</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E7%9B%AE%E6%A0%87%E4%B8%8E%E5%85%88%E4%BF%AE">6.1 目标与先修</a><a href="#%E4%BA%8B%E4%BB%B6%E4%BA%8B%E5%8A%A1%E4%B8%8Edelta%E5%91%A8%E6%9C%9F">6.2 事件、事务与delta周期</a><a href="#signal%E4%B8%8Evariable%E5%B7%AE%E5%BC%82%E4%BC%9A%E6%94%B9%E5%8F%98%E7%A1%AC%E4%BB%B6">6.3 signal与variable：差异会改变硬件</a><a href="#%E8%87%AA%E6%A3%80testbench%E5%AE%89%E6%8E%92%E8%BE%93%E5%85%A5%E7%AD%89%E7%A8%B3%E5%AE%9A%E6%AF%94%E8%BE%83">6.4 自检Testbench：安排输入、等稳定、比较</a><a href="#%E6%96%87%E4%BB%B6%E6%BF%80%E5%8A%B1%E4%B8%8Etextio">6.5 文件激励与TextIO</a><a href="#%E7%BC%96%E8%AF%91%E5%B1%95%E5%BC%80%E8%BF%90%E8%A1%8C%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%BE%B9%E7%95%8C">6.6 编译、展开、运行与证据边界</a><a href="#%E4%BA%8B%E5%8A%A1%E4%B8%8D%E6%98%AF%E4%BA%8B%E4%BB%B6%E5%B1%9E%E6%80%A7%E4%B8%8E%E8%A7%82%E5%AF%9F%E6%97%B6%E5%88%BB">6.7 事务不是事件：属性与观察时刻</a><a href="#%E6%83%AF%E6%80%A7%E4%B8%8E%E4%BC%A0%E8%BE%93%E5%BB%B6%E8%BF%9F%E4%BF%9D%E7%95%99%E5%93%AA%E4%BA%9B%E8%84%89%E5%86%B2">6.8 惯性与传输延迟：保留哪些脉冲</a><a href="#%E7%BB%BC%E5%90%88%E9%AA%8C%E8%AF%81%E7%BB%9D%E5%AF%B9%E6%97%B6%E9%97%B4%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8F%8D%E5%90%91%E6%B5%8B%E8%AF%95">6.9 综合验证：绝对时间文件、输出日志与反向测试</a><a href="#%E5%88%86%E5%B1%82%E7%BB%83%E4%B9%A0%E5%8E%9F%E5%88%9B">6.10 分层练习（原创）</a><a href="#%E6%80%8E%E6%A0%B7%E8%AF%BB%E6%97%A7%E7%89%88%E5%8F%82%E8%80%83%E4%B9%A6%E8%AF%AD%E4%B9%89%E5%B7%A5%E5%85%B7%E9%99%90%E5%88%B6%E4%B8%8E%E5%8D%B0%E5%88%B7%E9%94%99%E8%AF%AF%E5%88%86%E5%BC%80">6.11 怎样读旧版参考书：语义、工具限制与印刷错误分开</a><a href="#%E5%8E%9F%E9%A1%B5%E6%A0%B8%E5%AF%B9%E5%90%8E%E7%9A%84%E8%BF%81%E7%A7%BB%E8%87%AA%E6%B5%8B">6.12 原页核对后的迁移自测</a><a href="#%E6%9D%A5%E6%BA%90">6.13 来源</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>
+</article><nav class="page-navigation" aria-label="章节翻页"><a href="05.html"><small>上一章</small>计数器与算术电路</a><a href="07.html"><small>下一章</small>状态机与模块连接</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E7%9B%AE%E6%A0%87%E4%B8%8E%E5%85%88%E4%BF%AE">6.1 目标与先修</a><a href="#%E4%BA%8B%E4%BB%B6%E4%BA%8B%E5%8A%A1%E4%B8%8Edelta%E5%91%A8%E6%9C%9F">6.2 事件、事务与delta周期</a><a href="#signal%E4%B8%8Evariable%E5%B7%AE%E5%BC%82%E4%BC%9A%E6%94%B9%E5%8F%98%E7%A1%AC%E4%BB%B6">6.3 signal与variable：差异会改变硬件</a><a href="#%E8%87%AA%E6%A3%80testbench%E5%AE%89%E6%8E%92%E8%BE%93%E5%85%A5%E7%AD%89%E7%A8%B3%E5%AE%9A%E6%AF%94%E8%BE%83">6.4 自检Testbench：安排输入、等稳定、比较</a><a href="#%E6%96%87%E4%BB%B6%E6%BF%80%E5%8A%B1%E4%B8%8Etextio">6.5 文件激励与TextIO</a><a href="#%E7%BC%96%E8%AF%91%E5%B1%95%E5%BC%80%E8%BF%90%E8%A1%8C%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%BE%B9%E7%95%8C">6.6 编译、展开、运行与证据边界</a><a href="#%E4%BA%8B%E5%8A%A1%E4%B8%8D%E6%98%AF%E4%BA%8B%E4%BB%B6%E5%B1%9E%E6%80%A7%E4%B8%8E%E8%A7%82%E5%AF%9F%E6%97%B6%E5%88%BB">6.7 事务不是事件：属性与观察时刻</a><a href="#%E6%83%AF%E6%80%A7%E4%B8%8E%E4%BC%A0%E8%BE%93%E5%BB%B6%E8%BF%9F%E4%BF%9D%E7%95%99%E5%93%AA%E4%BA%9B%E8%84%89%E5%86%B2">6.8 惯性与传输延迟：保留哪些脉冲</a><a href="#%E7%BB%BC%E5%90%88%E9%AA%8C%E8%AF%81%E7%BB%9D%E5%AF%B9%E6%97%B6%E9%97%B4%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA%E6%97%A5%E5%BF%97%E4%B8%8E%E5%8F%8D%E5%90%91%E6%B5%8B%E8%AF%95">6.9 综合验证：绝对时间文件、输出日志与反向测试</a><a href="#%E5%88%86%E5%B1%82%E7%BB%83%E4%B9%A0%E5%8E%9F%E5%88%9B">6.10 分层练习（原创）</a><a href="#%E6%80%8E%E6%A0%B7%E8%AF%BB%E6%97%A7%E7%89%88%E5%8F%82%E8%80%83%E4%B9%A6%E8%AF%AD%E4%B9%89%E5%B7%A5%E5%85%B7%E9%99%90%E5%88%B6%E4%B8%8E%E5%8D%B0%E5%88%B7%E9%94%99%E8%AF%AF%E5%88%86%E5%BC%80">6.11 怎样读旧版参考书：语义、工具限制与印刷错误分开</a><a href="#%E5%8E%9F%E9%A1%B5%E6%A0%B8%E5%AF%B9%E5%90%8E%E7%9A%84%E8%BF%81%E7%A7%BB%E8%87%AA%E6%B5%8B">6.12 原页核对后的迁移自测</a><a href="#%E4%BF%A1%E5%8F%B7%E6%B4%BB%E5%8A%A8%E4%B8%8D%E7%AD%89%E4%BA%8E%E9%80%BB%E8%BE%91%E9%AB%98%E7%94%B5%E5%B9%B3">6.13 信号活动不等于逻辑高电平</a><a href="#%E6%9D%A5%E6%BA%90">6.14 来源</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

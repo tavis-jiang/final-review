@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第01章 习题解析 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="answers-01" data-kind="answer"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link current" aria-current="page" href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.28<br>参考书已取得 · 对照范围见说明</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>习题解析</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="" href="01.html">正文与练习</a><a class="selected" href="answers-01.html">独立解析</a></div><article class="prose"><h1 id="第01章-习题解析">第01章 习题解析</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第01章 习题解析 · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="answers-01" data-kind="answer"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">教材章节</p><a class="chapter-link current" aria-current="page" href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">重编中 · 2026.11.30<br>逐步讲解 · 独立解析</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>习题解析</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="" href="01.html">正文与练习</a><a class="selected" href="answers-01.html">独立解析</a></div><article class="prose"><h1 id="第01章-习题解析">第01章 习题解析</h1>
 <p><a href="01.html">返回正文</a> · <a href="about.html">目录</a></p>
 <p><a id="a01-1"></a></p>
 <h2 id="题01-1">题01-1</h2>
@@ -67,4 +67,51 @@
 <p><a id="a01-14"></a></p>
 <h2 id="题01-14">题01-14</h2>
 <p>不能仅依赖当前输入。历史甲从未发生危险，当前a=b=c=0、clear=0，灯应灭；历史乙曾经多数危险，之后恢复，同样当前输入，灯应亮。相同当前输入要求不同输出，说明必须保存历史状态。第04章用寄存器保存“已报警”，复位/清除决定何时删除历史。把反馈随手接回组合逻辑不能替代规范的存储设计。</p>
+<p><a id="a01-gates-1"></a> ## 起步练习1：先判断规则，再选运算</p>
+<p><a href="01.html#q01-gates-1">返回题目</a>。a=0表示第一处没故障，b=1表示第二处有故障。规则说任何一处有故障就报警，所以y=1。表达式为 <code>a or b</code>，信号赋值为 <code>y &lt;= a or b;</code>。如果误用 <code>and</code>，由于a=0，与门输出0，会漏报只有b故障的情况。</p>
+<p>这里检查的是一条规格中的具体情况；继续检查另外三行，才覆盖这两个二值输入的全部组合。</p>
+<p><a id="a01-gates-2"></a> ## 起步练习2：启动条件与它的相反条件</p>
+<p><a href="01.html#q01-gates-2">返回题目</a>。启动要求“两者都确认”，所以 <code>start &lt;= a and b;</code>。灯亮要求“至少一人未确认”，正好是“并非两者都确认”，因此 <code>lamp &lt;= not (a and b);</code>。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th>start</th>
+<th>lamp</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>都没确认，不能启动，灯亮</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>a未确认，不能启动，灯亮</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>b未确认，不能启动，灯亮</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>都确认，可以启动，灯灭</td>
+</tr>
+</tbody>
+</table></div>
+<p>也可把灯写成 <code>(not a) or (not b)</code>：a未确认或b未确认就亮。四行均与上表相同。若错写为 <code>not a and not b</code>，仅在都没确认时亮，会漏掉01和10。</p>
 </article><nav class="page-navigation" aria-label="章节翻页"><a href="index.html"><small>全书导航</small>返回目录</a><a href="02.html"><small>下一章</small>语言骨架与数据表示</a></nav><footer class="page-footer">硬件描述语言与系统仿真自学教材 · ICE3308-01 · 陈立<br>先跟随推导，再独立作答；练习解析按题号单独查阅。<a href="sources.html">查看资料依据</a><a href="离线阅读包.zip" download class="offline-download">下载离线阅读包</a></footer></main><aside class="toc" aria-label="本页目录"><p>本页目录</p><nav><a href="#%E9%A2%9801-1">题01-1</a><a href="#%E9%A2%9801-2">题01-2</a><a href="#%E9%A2%9801-3">题01-3</a><a href="#%E9%A2%9801-4">题01-4</a><a href="#%E9%A2%9801-5">题01-5</a><a href="#%E9%A2%9801-6">题01-6</a><a href="#%E9%A2%9801-7">题01-7</a><a href="#%E9%A2%9801-8">题01-8</a><a href="#%E9%A2%9801-9">题01-9</a><a href="#%E9%A2%9801-10">题01-10</a><a href="#%E9%A2%9801-11">题01-11</a><a href="#%E9%A2%9801-12">题01-12</a><a href="#%E9%A2%9801-13">题01-13</a><a href="#%E9%A2%9801-14">题01-14</a></nav><a class="back-top" href="#main">回到顶部</a></aside></div></div><dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">搜索全书</h2><button class="button" id="search-close" aria-label="关闭搜索">关闭 · Esc</button></div><label class="sr-only" for="search-input">输入关键词或题号</label><input id="search-input" type="search" autocomplete="off" placeholder="试试：建立时间、numeric_std、09-3"><p id="search-status" aria-live="polite">搜索正文、例题和独立解析。</p><div id="search-results"></div></dialog></body></html>

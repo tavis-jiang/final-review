@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第01章 数字电路与第一段VHDL · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="01" data-kind="chapter"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">完整教材</p><a class="chapter-link current" aria-current="page" href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">资料范围 · 2026.11.28<br>参考书已取得 · 对照范围见说明</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>正文</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="selected" href="01.html">正文与练习</a><a class="" href="answers-01.html">独立解析</a></div><article class="prose"><h1 id="第01章-数字电路与第一段vhdl">第01章 数字电路与第一段VHDL</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5e56"><meta name="description" content="硬件描述语言与系统仿真自学教材：10章正文、161道章后练习、原卷详解与原创模拟卷。"><title>第01章 数字电路与第一段VHDL · 硬件描述语言</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="style.css"><script src="settings.js"></script><script defer src="search-data.js"></script><script defer src="app.js"></script></head><body data-page="01" data-kind="chapter"><a class="skip-link" href="#main">跳到正文</a><div class="reading-progress" aria-hidden="true"></div><aside class="sidebar" id="sidebar"><a class="portal-link" href="../index.html">← 四科教材首页</a><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⌁</span><span>硬件描述语言<small>系统仿真 · ICE3308</small></span></a><button class="search-trigger" type="button"><span>搜索教材</span><kbd>/</kbd></button><nav aria-label="教材目录"><a class="nav-home " href="index.html">阅读首页</a><p class="nav-caption">教材章节</p><a class="chapter-link current" aria-current="page" href="01.html"><span class="chapter-number">01</span><span>数字电路与第一段VHDL</span></a><a class="chapter-link " href="02.html"><span class="chapter-number">02</span><span>语言骨架与数据表示</span></a><a class="chapter-link " href="03.html"><span class="chapter-number">03</span><span>组合逻辑与并发描述</span></a><a class="chapter-link " href="04.html"><span class="chapter-number">04</span><span>存储、时钟与寄存器</span></a><a class="chapter-link " href="05.html"><span class="chapter-number">05</span><span>计数器与算术电路</span></a><a class="chapter-link " href="06.html"><span class="chapter-number">06</span><span>仿真与Testbench</span></a><a class="chapter-link " href="07.html"><span class="chapter-number">07</span><span>状态机与模块连接</span></a><a class="chapter-link " href="08.html"><span class="chapter-number">08</span><span>综合与FPGA结构</span></a><a class="chapter-link " href="09.html"><span class="chapter-number">09</span><span>时序约束与设计技巧</span></a><a class="chapter-link " href="10.html"><span class="chapter-number">10</span><span>开卷查阅与综合设计</span></a><p class="nav-caption">随时查阅</p><a class="utility " href="exam.html">原卷逐题详解</a><a class="utility " href="mock.html">原创模拟卷</a><a class="utility " href="mock-answers.html">模拟卷解析</a><a class="utility " href="coverage.html">覆盖与反查</a><a class="utility " href="formulas.html">符号与公式</a><a class="utility " href="sources.html">考点与资料</a><a class="utility " href="code.html">VHDL代码</a><a class="utility " href="about.html">教材说明</a></nav><p class="sidebar-note">重编中 · 2026.11.30<br>逐步讲解 · 独立解析</p></aside><button class="nav-scrim" aria-label="关闭目录" hidden></button><div class="page"><header class="toolbar"><button id="menu-toggle" class="button mobile-menu" aria-label="展开教材目录" aria-expanded="false" aria-controls="sidebar">☰ 目录</button><a class="breadcrumb" href="index.html">硬件描述语言<span>/</span>正文</a><div class="reader-controls"><button class="button" id="font-toggle" aria-label="调整字号">字号</button><button class="button" id="theme-toggle" aria-label="切换深色模式">深色</button><button class="button" id="search-top" aria-label="搜索教材">搜索</button></div></header><div class="reading-layout "><main id="main" tabindex="-1"><div class="chapter-tabs" aria-label="章节阅读方式"><a class="selected" href="01.html">正文与练习</a><a class="" href="answers-01.html">独立解析</a></div><article class="prose"><h1 id="第01章-数字电路与第一段vhdl">第01章 数字电路与第一段VHDL</h1>
 <p><a href="about.html">目录</a> · <a href="02.html">下一章</a> · <a href="answers-01.html">本章解析</a></p>
 <h2 id="学习目标与必要先修">1.1 学习目标与必要先修</h2>
 <p>本章不要求先学过数字电路。只需会整数加法、乘法。读完后应能把开关条件写成真值表、逻辑表达式和一份完整的 VHDL 文件。它是后续选择器、计数器、状态机编程题的基础，也是判断“代码在描述什么硬件”的第一步。</p>
-<p>电路接收输入，产生输出。数字电路把规定电压范围解释为逻辑0或1；0和1是逻辑类别，不是固定的0伏和1伏。器件的有效电压范围取决于电源和接口标准。先用0表示开关关闭，1表示打开；暂不研究电压连续变化、噪声与延时，第08、09章再补上。</p>
+<p>电路接收输入，产生输出。数字电路把规定电压范围解释为逻辑0或1；0和1是逻辑类别，不是固定的0伏和1伏。器件的有效电压范围取决于电源和接口标准。先明确一个输入约定：0表示按钮未按下，1表示按钮已按下；暂不研究电压连续变化、噪声与延时，第08、09章再补上。</p>
 <p>一个二值位置叫一位（bit）。<code>a</code>、<code>b</code> 是我们给两根信号线起的名字，不是默认数值。<code>y</code> 表示输出。同一时刻，每个输入可能为0或1。两根二值输入线共有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\times2=4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> 种组合；三根共有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2\times2\times2=8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span> 种。记号 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 表示把2相乘n次，称2的n次幂；规定 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^0=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。</p>
 <p><a id="k01"></a></p>
 <h2 id="二进制一组位如何表示数">1.2 二进制：一组位如何表示数</h2>
@@ -15,7 +15,60 @@ N=b_3 2^3+b_2 2^2+b_1 2^1+b_0 2^0=8b_3+4b_2+2b_1+b_0.
 <p><strong>例01-2：位数改变（原创）。</strong> 三位能表示的最大无符号数是 <code>111</code>，即 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">4+2+1=7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>。加上最小数0，一共有8种。四位最大15；一般n位范围是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>N</mi><mo>≤</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le N\le2^n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。为什么减1？共有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 个不同编码，从0开始数，最后一个编号就是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。三位的7再加1，数学结果是8，二进制 <code>1000</code> 需要四位。若硬件只保存最低三位，就得到 <code>000</code>，最高进位丢失。第05章将区分回绕和保留进位。</p>
 <p>表示13至少需四位，因为三位最大7，四位最大15。不要用“十进制有两位”决定二进制位宽。十六进制每个数字代表四个二进制位，例如 <code>A</code> 对应 <code>1010</code>，<code>F</code> 对应 <code>1111</code>；本书只有明确标注十六进制时才使用这种简写。</p>
 <h2 id="逻辑门与真值表">1.3 逻辑门与真值表</h2>
-<p>真值表列出全部输入组合及期望输出。下表同时给出几种基本运算。<code>not</code> 是取反，<code>and</code> 是与，<code>or</code> 是或，<code>xor</code> 是异或。</p>
+<h3 id="先给电路一个可以判断对错的任务">先给电路一个可以判断对错的任务</h3>
+<p>要做一个报警器：房间有两个故障传感器a、b。规定某传感器发现故障时输出1，没有故障时输出0；报警灯y为1时亮、为0时灭。名字a、b、y指三根信号线，数值0和1指这些线此刻的逻辑状态。</p>
+<p>现在规则是“任意一处发生故障就报警”。先不写代码，逐个回答所有可能情况：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>a的状态</th>
+<th>b的状态</th>
+<th>规则要求的y</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0，无故障</td>
+<td>0，无故障</td>
+<td>0，灯灭</td>
+<td>两处都没故障</td>
+</tr>
+<tr>
+<td>0，无故障</td>
+<td>1，有故障</td>
+<td>1，灯亮</td>
+<td>b已经足以触发</td>
+</tr>
+<tr>
+<td>1，有故障</td>
+<td>0，无故障</td>
+<td>1，灯亮</td>
+<td>a已经足以触发</td>
+</tr>
+<tr>
+<td>1，有故障</td>
+<td>1，有故障</td>
+<td>1，灯亮</td>
+<td>两处都有故障，当然仍要报警</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个列出<strong>所有输入组合和对应输出</strong>的表叫真值表。两根二值输入线共有四种组合，不能只测一两种就当成规则已经完整。输入列按00、01、10、11排列只是便于避免漏项，并不是电路一定按这个顺序运行。</p>
+<h3 id="或门至少一个条件成立">或门：至少一个条件成立</h3>
+<p>上一张表的规则叫逻辑“或”，VHDL写作 <code>a or b</code>。它的含义是“至少一个为1”，包括两个都为1。把这个关系安排给输出，写成 <code>y &lt;= a or b;</code>。这里先把整行读成“y由a与b的逻辑或决定”，完整文件在1.5节建立。</p>
+<p><code>or</code> 不是普通加法。a=b=1时，灯只需要一种“亮”的状态，所以结果仍为1，不会出现逻辑值2。硬件里实现这种输入输出关系的部件叫或门；“门”在此是逻辑电路的名称。</p>
+<h3 id="与门两个条件必须同时成立">与门：两个条件必须同时成立</h3>
+<p>如果改变要求为“a和b两处都发生故障才报警”，就必须重新检查四种输入。00、01、10都不满足“两处同时”，输出均为0；只有11输出1。这叫逻辑“与”，写成 <code>a and b</code>。</p>
+<p><strong>例01-3：两种报警规则（原创）。</strong> a=1、b=0时，<code>a or b=1</code>，<code>a and b=0</code>；a=1、b=1时，两种规则都输出1。所以只测11无法区分与门和或门，必须再检查10或01。规则确定后再选运算符，不能只看哪段代码更短。</p>
+<h3 id="非门把某一个条件反过来">非门：把某一个条件反过来</h3>
+<p>一个传感器用1表示故障，若希望“没有故障时亮绿灯”，可将状态取反：输入a=0时输出1，a=1时输出0。这叫逻辑“非”，写成 <code>not a</code>。它只需要一个输入，不需要第二个b。</p>
+<p>若要“两处都没故障时亮绿灯”，可先计算是否有故障 <code>a or b</code>，再取反：<code>not (a or b)</code>。a=0、b=1时，括号内为1，取反后为0；a=b=0时，括号内为0，取反后为1。括号表示先计算哪一部分，不是装饰。</p>
+<h3 id="异或门两个输入不同才为1">异或门：两个输入不同才为1</h3>
+<p>再换一个任务：两个传感器在测同一个对象，若读数不一致就提示检查。00表示一致，11也表示一致，这两行都不提示；01和10不同，才提示。这个关系叫异或，写成 <code>a xor b</code>。</p>
+<p><strong>例01-4：不一致报警（原创）。</strong> a=1、b=1时，“有故障就报警”的或门会输出1，但“不一致才报警”的异或输出0，因为两个读数一致。若改为“一致时亮绿灯”，先求是否不一致，再取反，得到 <code>not (a xor b)</code>。这时11先算异或为0，再取反为1。</p>
+<p>二输入异或也可读成“恰好一个输入为1”。以后遇到三个以上输入连续异或，要重新按运算推导；不能把多输入异或一律解释成“恰好一个1”。</p>
+<h3 id="最后把四张规则表合在一起供查询">最后把四张规则表合在一起，供查询</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
 <thead>
 <tr>
@@ -62,10 +115,11 @@ N=b_3 2^3+b_2 2^2+b_1 2^1+b_0 2^0=8b_3+4b_2+2b_1+b_0.
 </tr>
 </tbody>
 </table></div>
-<p>与门要求两个条件同时成立；或门要求至少一个成立，包括两个都成立；异或要求恰好一个成立。<code>nand</code> 是与的结果再取反，<code>nor</code> 是或的结果再取反，<code>xnor</code> 是异或再取反。</p>
-<p><strong>例01-3：两种报警规则（原创）。</strong> a、b各表示一个故障。任意故障都报警，输出为 <code>a or b</code>；必须两处同时故障才报警，输出为 <code>a and b</code>。输入10时前者报警，后者不报警；输入11时两者都报警。不能因为中文“或者”就默认使用异或。</p>
-<p><strong>例01-4：规则变为“不一致报警”（原创）。</strong> 两个传感器应报告相同状态，只有读数不一致才报警。00和11不报警，01和10报警，因此使用 <code>xor</code>。若改为“一致时亮绿灯”，输出是 <code>not (a xor b)</code>。当a=1、b=1，异或是0，取反后绿灯为1。这是在同一真值表上改变输出条件，不是重新猜运算符。</p>
-<p>串接电路时，括号说明先算哪一部分。<code>not (a and b)</code> 与 <code>(not a) and b</code> 不等价：a=b=0时，前者1、后者0。混合逻辑运算建议明确加括号，避免语言优先级和直觉冲突。</p>
+<p>表中的 <code>not a</code> 与b无关，所以a相同时该列重复。读表时每次固定一行，再计算需要的那一列，不要把整张表当作必须一次背完的字符串。</p>
+<p>另外三个常见名称都由刚才的结果再取反得到：<code>nand</code> 是 <code>not (a and b)</code>；<code>nor</code> 是 <code>not (a or b)</code>；<code>xnor</code> 是 <code>not (a xor b)</code>。例如a=b=0时，与门输出0，所以与非门 <code>nand</code> 输出1。先掌握基础运算，再按“先算括号、再取反”求这些值即可。</p>
+<p><code>not (a and b)</code> 与 <code>(not a) and b</code> 描述不同连接：前者取反的是整个与门结果，后者只先反转a。用a=b=0检查，前者为1，后者为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mtext> and </mtext><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1\text{ and }0=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">1</span><span class="mord text"><span class="mord"> and </span></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>。一个反例就足以证明两电路并不等价。</p>
+<p><a id="q01-gates-1"></a> <strong>起步练习1｜补一行。</strong> “任何一处有故障就报警”，当a=0、b=1时，先填输出y，再写对应的逻辑表达式。如果误用 <code>and</code>，这一行会出什么错？<a href="answers-01.html#a01-gates-1">独立解析</a></p>
+<p><a id="q01-gates-2"></a> <strong>起步练习2｜由新规则选运算。</strong> 两根输入线a、b分别表示两名操作员已经确认。只有两人都确认才启动设备；另有一盏灯要求“至少一人尚未确认时亮”。分别写启动信号和灯信号，并检查00、01、10、11四行。<a href="answers-01.html#a01-gates-2">独立解析</a></p>
 <p><a id="k02"></a></p>
 <h2 id="从文字到表达式">1.4 从文字到表达式</h2>
 <p>数学教材常把与写为乘号、或写为加号、非写为上横线。本书优先使用逻辑词或 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∧</mo><mo separator="true">,</mo><mo>∨</mo><mo separator="true">,</mo><mi mathvariant="normal">¬</mi></mrow><annotation encoding="application/x-tex">\land,\lor,\neg</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.75em;vertical-align:-0.1944em;"></span><span class="mord">∧</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∨</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">¬</span></span></span></span>，避免把“或”误当普通加法。例如逻辑 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>∨</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\lor1=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∨</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>，普通算术 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1+1=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>。</p>
@@ -159,8 +213,60 @@ b ───┘</code></pre>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    y <span class="ot">&lt;=</span> a <span class="kw">and</span> b;</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
-<p>逐行阅读：<code>library ieee</code> 引用名为ieee的库；<code>use</code> 使标准逻辑包中的类型和运算可直接使用。<code>entity</code> 定义模块对外接口，名字为 <code>and_gate</code>。<code>port</code> 内a、b为输入，y为输出；冒号之后依次是方向和类型。<code>std_logic</code> 是一种逻辑类型，下一章解释其九种值。端口声明之间用分号分隔，最后一项后不再加分隔分号。</p>
-<p><code>architecture rtl of and_gate</code> 定义该接口的一种实现，<code>rtl</code> 是实现名称。<code>begin</code> 前是内部声明区，本例为空；之后是并发语句区。<code>y &lt;= a and b;</code> 中 <code>&lt;=</code> 是信号赋值符号，意为把右侧逻辑结果安排给y。它不是这里的“小于等于比较”。<code>;</code> 结束语句。<code>--</code> 后面直到行末是注释。普通标识符不区分大小写；为了阅读，本书统一小写。</p>
+<h3 id="按接口内部关系仿真变化读这份文件">按“接口、内部关系、仿真变化”读这份文件</h3>
+<p>先看我们希望做出的电路：两根输入a、b接到一个与门，与门的结果送到输出y。文件的核心关系是 <code>y &lt;= a and b;</code>；其余结构是在说明这些线叫什么、什么方向、采用哪种逻辑类型，以及这份实现属于哪个模块。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>文件里的部分</th>
+<th>它在本例回答什么问题</th>
+<th>对应电路含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity and_gate is</code></td>
+<td>模块叫什么？</td>
+<td>一个名为and_gate的电路模块</td>
+</tr>
+<tr>
+<td><code>a : in std_logic;</code></td>
+<td>a是什么方向、什么类型？</td>
+<td>a是一根输入逻辑线</td>
+</tr>
+<tr>
+<td><code>b : in std_logic;</code></td>
+<td>b是什么方向、什么类型？</td>
+<td>b是另一根输入逻辑线</td>
+</tr>
+<tr>
+<td><code>y : out std_logic</code></td>
+<td>y是什么方向、什么类型？</td>
+<td>y是输出逻辑线</td>
+</tr>
+<tr>
+<td><code>architecture rtl of and_gate is</code></td>
+<td>下面为哪个接口提供内部实现？</td>
+<td>为and_gate描述一种名叫rtl的实现</td>
+</tr>
+<tr>
+<td><code>y &lt;= a and b;</code></td>
+<td>输出怎样由输入决定？</td>
+<td>与门连接关系</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>entity</code>部分描述对外接口，相当于先列出模块有哪些接线端；<code>architecture</code>部分描述内部实现，相当于说明端子之间怎样通过逻辑连接。<code>rtl</code>只是这份实现的名字，不会因为名字本身自动产生寄存器。一个接口可以有不同实现，本章先只写一个。</p>
+<p>开头 <code>library ieee;</code> 引用名为ieee的标准库；<code>use ieee.std_logic_1164.all;</code> 让我们能够直接使用逻辑类型 <code>std_logic</code> 及其运算。先把 <code>std_logic</code> 理解为“一根能表示逻辑状态的线所用的类型”；实际它还含未知等状态，第2章解释。此处0、1真值表针对有效二值输入，不能拿它直接推断未知状态的结果。</p>
+<p><code>port</code>括号中，冒号左边是端口名，右边依次写方向和类型。端口项之间用分号分隔，最后一项y后不再写分隔分号，然后用 <code>);</code> 结束端口声明。<code>end entity and_gate;</code> 结束接口部分。</p>
+<p><code>architecture</code>的 <code>begin</code> 以前是内部声明区，本例没有内部信号，所以为空；<code>begin</code> 之后是并发语句区。<code>y &lt;= a and b;</code> 中 <code>&lt;=</code> 是信号赋值，表示将右侧逻辑结果安排给y；它在此处不是“小于等于比较”。分号结束语句。<code>end architecture rtl;</code> 结束实现部分。</p>
+<p>这样逐层读完后，再回到核心行：当a或b改变，右侧与逻辑重新求值，输出经过仿真的信号更新后反映结果。它不需要你反复调用一个软件函数，也不是启动时算一次就永远停住。真实器件具有传播延迟，仿真更新也有规则，所以这里说“稳定后”的输出，第06章会把更新过程展开。</p>
+<p><code>--</code>开始一行注释，直到行尾都只供人阅读；普通名字不区分大小写，例如 <code>AND_GATE</code> 与 <code>and_gate</code> 指相同普通标识符。本书统一小写只是为了便于阅读。</p>
 <p><strong>例01-7：跟随输入变化（原创）。</strong> 先a=0、b=1，稳定后y=0；再a变1，b不变，稳定后y=1；再b变0，稳定后y=0。每次结果只取决于当前输入，这叫组合逻辑。它不记住上一次灯是否亮。仿真中的“稳定后”包含可能的delta更新，第06章详讲；真实器件还需经过传播延时。</p>
 <p><strong>例01-8：完整多数表决器（改编）。</strong> 保留相同文件结构，增加c端口，改变表达式即可。下面没有偷偷引入时钟或存储。</p>
 <!-- file: majority3.vhd -->

@@ -6,6 +6,9 @@
 <p><a id="k15"></a></p>
 <p><a id="k16"></a></p>
 <h2 id="电平敏感与边沿触发">4.2 电平敏感与边沿触发</h2>
+<blockquote>
+<p><strong>考法与做题抓手（原卷画波形题与时序查错必杀技）</strong>： 1. <strong>先判复位类型</strong>：<code>if rst = '1' then ... elsif rising_edge(clk)</code> 是<strong>异步复位</strong>（<code>rst</code> 一变高立即清零，不等时钟）；若 <code>if rst = '1'</code> 写在 <code>rising_edge(clk)</code> 里面则是<strong>同步复位</strong>（等下一个时钟上升沿才清零）。 2. <strong>边沿触发 vs 锁存器</strong>：<code>rising_edge(clk)</code> 只在上升沿瞬间采样“沿前”输入值；而电平敏感 <code>en='1'</code> 期间输出随输入即时变化。 3. <strong>信号延迟更新</strong>：同一 <code>process</code> 内 <code>a &lt;= b; c &lt;= a;</code> 会在时钟沿把旧 <code>a</code> 传给 <code>c</code>（构成两级移位寄存器），而不是把新 <code>b</code> 直接给 <code>c</code>。</p>
+</blockquote>
 <p>锁存器（latch）在使能有效期间透明，Q跟随D；使能无效时保持最后的值。下面是有意设计的高电平透明锁存器。它和第03章的“意外锁存”代码相同，区别是规格是否要求这种行为。</p>
 <!-- file: latch1.vhd -->
 <div class="sourceCode" id="cb1"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>

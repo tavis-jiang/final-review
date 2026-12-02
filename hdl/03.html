@@ -50,6 +50,9 @@ y=(\neg sel\land a)\lor(sel\land b).
 <p><a id="k10"></a></p>
 <p><a id="k12"></a></p>
 <h2 id="process的顺序语句与整体并发">3.3 process的顺序语句与整体并发</h2>
+<blockquote>
+<p><strong>考法与做题抓手（组合逻辑查错题三大高频考点）</strong>： 1. <strong>敏感列表漏信号</strong>：<code>process(...)</code> 必须列出所有<strong>被读取</strong>的输入信号，漏写会导致仿真与综合不一致。 2. <strong>不完整分支产生意外锁存器（Latch）</strong>：组合 <code>process</code> 中的 <code>if</code> 缺 <code>else</code>、或 <code>case</code> 漏分支且无 <code>when others =&gt;</code>、或未在进程开头给所有输出赋默认初值，都会综合出 Latch。 3. <strong>语句位置</strong>：<code>when ... else</code> 和 <code>with ... select</code> 是<strong>并发语句</strong>，只能写在 <code>process</code> 外；<code>if</code> 和 <code>case</code> 是<strong>顺序语句</strong>，只能写在 <code>process</code> 内。</p>
+</blockquote>
 <p>architecture中的每个process和每条并发赋值都同时代表硬件行为；process内部语句按顺序求值。顺序执行描述不等于“电路按一行一个时钟执行”。没有等待和时钟条件的组合process，一次激活就执行到结尾然后挂起。</p>
 <p>显式敏感列表列出哪些信号改变时要唤醒process。组合process应包含所有读取的信号；赋值左侧的输出若未读取，不必只因被赋值就加入。仿真开始时process会执行一次，之后等待列表中信号事件。</p>
 <p><strong>例03-5：完整列表（原创）。</strong> <code>process(a,b,sel)</code>读取a、b、sel，能在任一个变化时重新选择输出。若误写 <code>process(sel)</code>，sel保持0但a从0变1时，仿真process不醒，y仍是旧值。实际综合往往根据条件推断MUX，a变化能传到y，于是仿真与综合行为不一致。补敏感列表解决唤醒问题。</p>

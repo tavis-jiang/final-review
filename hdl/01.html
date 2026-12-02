@@ -192,6 +192,9 @@ y=(a\land b\land\neg c)\lor(a\land\neg b\land c)\lor(\neg a\land b\land c).
 <p>若a=0两边都为0；若a=1两边都等于 <code>b or c</code>，所以对全部二值输入成立。另一个常用规则是德摩根律：<code>not (a and b) = (not a) or (not b)</code>。左边表示“并非两者都成立”，也就是“至少一者不成立”。对四行真值表逐行检查即可证明。第03章用这些规则检查组合电路，不要求先掌握卡诺图。</p>
 <p><a id="k03"></a></p>
 <h2 id="第一份完整vhdl">1.5 第一份完整VHDL</h2>
+<blockquote>
+<p><strong>考法与做题抓手（VHDL 代码填空/查错必查骨架）</strong>： 1. <strong>三段式结构</strong>：<code>library ieee; use ieee.std_logic_1164.all;</code> → <code>entity 实体名 is port (...); end entity;</code>（<strong>踩坑点</strong>：<code>port(...)</code> 最后一个端口声明<strong>末尾没有分号</strong>）→ <code>architecture 架构名 of 实体名 is ... begin ... end architecture;</code>。 2. <strong>硬件映射</strong>：并发信号赋值 <code>&lt;=</code> 对应始终连通的导线/门电路，不是软件里只执行一次的“赋值”。</p>
+</blockquote>
 <p>硬件描述语言描述电路关系。下图是与门的功能框图，箭头只表示信息从输入传到输出，不表示电流方向或实际门延时。</p>
 <pre class="text"><code>a ───┐
      AND ─── y

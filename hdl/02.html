@@ -5,6 +5,9 @@
 <p>本班<span class="local-source" title="来源原件与制作记录保存在本地项目中">VHDL-1第16页</span>使用 <code>std_logic_arith</code> 和 <code>std_logic_unsigned</code>；这是常见旧写法。它们不是本书采用的IEEE标准算术接口。<code>numeric_std</code> 明确区分 <code>signed</code> 与 <code>unsigned</code>，更便于检查。本书保留课堂核心语法并用 <code>numeric_std</code> 写原创算术例子；没有证据证明教师强制指定了VHDL-93，93只是本书选择的可移植语法基线。不要在同一文件混用两套算术包，避免同名类型和重载冲突。</p>
 <p><a id="k04"></a></p>
 <h2 id="接口实现与对象">2.2 接口、实现与对象</h2>
+<blockquote>
+<p><strong>考法与做题抓手（看到“port 模式 / signal vs variable / 算术转换”）</strong>： 1. <strong><code>out</code> 端口不能在模块内部读回</strong>：若输出同时需要内部反馈（如计数器 <code>q &lt;= q + 1</code>），必须定义内部 <code>signal cnt</code> 再 <code>q &lt;= std_logic_vector(cnt)</code>，不能直接写 <code>q &lt;= q + 1</code>。 2. <strong>赋值符号</strong>：<code>signal</code> 用 <code>&lt;=</code>（进程挂起后才更新），<code>variable</code> 用 <code>:=</code>（进程内立即更新）。 3. <strong>做算术先转类型</strong>：<code>std_logic_vector</code> 不能直接 <code>+ 1</code>，须用 <code>ieee.numeric_std</code> 的 <code>unsigned(...)</code> / <code>signed(...)</code> 运算后再转回。</p>
+</blockquote>
 <p><code>entity</code> 像模块的插座说明书：有哪些端口、各向哪里传数据、每个端口多宽。<code>architecture</code> 像内部接线和功能：如何由输入产生输出。一份接口可以有多种实现；文件名不决定实体名，但保持一致利于管理。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
 <thead>

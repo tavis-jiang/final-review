@@ -176,6 +176,9 @@ S_{k+1}=F(S_k,X_k).
 <p>检查每个状态的全部输入分支、每条转移及每个输出；组合process默认赋值防止意外记忆，状态寄存器负责真正保存。若改成单processFSM，输出赋值读的是旧state还是根据输入计算的新状态，要逐沿解释，不能机械删掉next_state变量。</p>
 <p><a id="k31"></a></p>
 <h2 id="模块例化与port-map">7.5 模块例化与port map</h2>
+<blockquote>
+<p><strong>考法与做题抓手（状态机写代码、port map 填空与 HW3 GCD）</strong>： 1. <strong>FSM 三段/两段式模板</strong>：定义 <code>type state_t is (S0, S1, ...); signal state, next_state : state_t;</code> → 时序段 <code>rising_edge(clk)</code> 更新 <code>state &lt;= next_state</code> → 组合段 <code>case state is ...</code> 写清所有转移与输出（<strong>必加 <code>when others =&gt; next_state &lt;= S0;</code> 防锁存</strong>）。 2. <strong>Moore vs Mealy</strong>：Moore 输出只取决于当前 <code>state</code>（抗毛刺，输出晚一拍）；Mealy 输出同时取决于 <code>state</code> 和当前输入。 3. <strong><code>port map</code> 名称映射</strong>：一律用 <code>子模块端口 =&gt; 本层信号</code>（左子右父），不可写反。</p>
+</blockquote>
 <p>层次设计把一个电路实例放入更大电路。实例标签区分同一模块的多个副本；实体是类型说明，不是唯一对象。直接实体例化在本书93基线可用：</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 片段：architecture中已声明a、b、w等信号</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>u1<span class="ot">:</span> <span class="cf">entity</span> <span class="dv">work</span><span class="ot">.</span>and_gate(rtl)</span>

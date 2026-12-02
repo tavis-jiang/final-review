@@ -5,6 +5,9 @@
 <p>本章回答：信号何时更新？两个process谁先执行会不会改变结果？测试该什么时候比较输出？怎样证明复位、置数、边界与保持都测过？“波形看起来会动”不能证明规格正确；应把预期值写成自动检查。</p>
 <p><a id="k24"></a></p>
 <h2 id="事件事务与delta周期">6.2 事件、事务与delta周期</h2>
+<blockquote>
+<p><strong>考法与做题抓手（Testbench 仿真波形与信号/变量题必用）</strong>： 1. <strong>delta 周期</strong>：无显式延时的 <code>&lt;=</code> 在当前 <code>process</code> 挂起后经过 1 个 delta 才更新（物理时间仍不变）；<code>variable</code> 的 <code>:=</code> 立即更新。 2. <strong>惯性延迟 vs 传输延迟</strong>：默认 <code>y &lt;= x after 5 ns</code> 是<strong>惯性延迟</strong>（宽度小于 <code>5 ns</code> 的窄脉冲会被滤掉）；<code>y &lt;= transport x after 5 ns</code> 是<strong>传输延迟</strong>（原样延迟，不滤窄脉冲）。 3. <strong>Testbench 结构</strong>：无端口 <code>entity tb is end;</code> + <code>clk &lt;= not clk after T/2;</code> + <code>wait for</code> 激励 + <code>assert ... report ... severity error;</code>。</p>
+</blockquote>
 <p>信号赋值先安排驱动器将来的值，称事务；信号当前有效值真的改变时产生事件。赋相同值可能有事务但无事件。敏感列表等待的是事件。变量赋值 <code>:=</code> 在执行到该行时立刻改变变量，后面的语句看到新值；无显式延时的信号赋值 <code>&lt;=</code> 不在当前process执行途中立即改信号。</p>
 <p>delta周期是在同一个物理仿真时刻内，用于传播零延时事件的计算轮次。它没有“1 ns”这样的物理长度。某轮运行process产生赋值，随后更新信号；有事件的信号再唤醒依赖它的process，直到稳定，仿真时间才能前进到下一个定时事件。</p>
 <p><strong>例06-1：零延时链（原创）。</strong> a、b、c初始0，并发语句 <code>b&lt;=a; c&lt;=b;</code>。在10 ns刺激进程执行 <code>a&lt;='1';</code>，其后立刻读取a仍是0；经过一次delta，a更新1；b随a事件安排更新；再一个delta，b变1；再一个delta，c变1。所有这些都可发生在时间标签10 ns之内。</p>

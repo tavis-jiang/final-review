@@ -1,0 +1,51 @@
+{
+  "id": "machine-learning-textbook-reader",
+  "builtAt": "2026-12-02T12:36:49.256Z",
+  "pages": 27,
+  "formulas": 1816,
+  "images": 6,
+  "questionAnchors": 93,
+  "resources": 6,
+  "chapters": [
+    {
+      "slug": "01",
+      "title": "绪论与评估：先认任务，再算成绩"
+    },
+    {
+      "slug": "02",
+      "title": "线性回归：残差、梯度与同步更新"
+    },
+    {
+      "slug": "03",
+      "title": "分类：逻辑回归、Softmax与决策树"
+    },
+    {
+      "slug": "04",
+      "title": "生成学习与模型选择"
+    },
+    {
+      "slug": "05",
+      "title": "半监督、K-Means、GMM与EM"
+    },
+    {
+      "slug": "06",
+      "title": "PCA、稀疏编码与反向传播"
+    },
+    {
+      "slug": "07",
+      "title": "CNN：尺寸、参数与共享梯度"
+    },
+    {
+      "slug": "08",
+      "title": "RNN、LSTM与长程依赖"
+    },
+    {
+      "slug": "09",
+      "title": "Attention与Transformer矩阵手算"
+    },
+    {
+      "slug": "10",
+      "title": "生成模型：VAE、Diffusion与GAN"
+    }
+  ]
+}

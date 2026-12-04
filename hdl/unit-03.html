@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>并发与行为描述 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-03.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a class="current" aria-current="page" href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a></aside><main id="main"><span id="k10"></span><span id="k11"></span><span id="k12"></span><span id="k13"></span><span id="k14"></span><span id="q03-1"></span><span id="q03-10"></span><span id="q03-11"></span><span id="q03-12"></span><span id="q03-13"></span><span id="q03-14"></span><span id="q03-15"></span><span id="q03-16"></span><span id="q03-2"></span><span id="q03-3"></span><span id="q03-4"></span><span id="q03-5"></span><span id="q03-6"></span><span id="q03-7"></span><span id="q03-8"></span><span id="q03-9"></span><h1 id="并发与行为描述">并发与行为描述</h1>
+<p>依据：VHDL-2与课件中的process、signal/variable示例。</p>
+<h2 id="process内部顺序多个process并发">process内部顺序，多个process并发</h2>
+<p><strong>process</strong>被敏感列表中的事件唤醒后，内部语句依次执行；不同process之间并发执行。组合逻辑敏感列表要覆盖所有读取信号，VHDL-2008可用<code>process(all)</code>。</p>
+<p><strong>signal赋值</strong><code>&lt;=</code>安排后续更新，当前process本次执行中读取的通常仍是旧值。<strong>variable赋值</strong><code>:=</code>立即更新，后续语句读到新值。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">process</span>(clk)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">begin</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> <span class="kw">rising_edge</span>(clk) <span class="kw">then</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;=</span> d;</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;=</span> a;</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="kw">process</span>;</span></code></pre></div>
+<p>上升沿后a取得d，b取得沿前的a，形成两级寄存器，不是b同拍取得d。零物理时间内完成的事件传播称delta cycle，读波形时应区分它与真实时间延迟。</p>
+<h2 id="组合逻辑为什么会意外生成锁存器">组合逻辑为什么会意外生成锁存器</h2>
+<p><strong>锁存器</strong>在使能有效期间透明，关闭时保存旧值。若组合process某些分支未赋值，就要求硬件记住旧输出。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">process</span>(a<span class="ot">,</span>en)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">begin</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> en<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">then</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;=</span> a;</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="kw">process</span>;</span></code></pre></div>
+<p>这段是锁存行为。若本意为“en=0输出0”，必须补<code>else q &lt;= '0';</code>。另一种写法是process开头设默认值，再在条件满足时覆盖。</p>
+<p>有时钟沿条件的process，在非沿时保持寄存器本来就是期望行为；不能用“未写else必有锁存器”判断所有代码。</p>
+<h2 id="循环不等于分多拍运行">循环不等于分多拍运行</h2>
+<p><strong>固定范围for循环</strong>通常展开成组合硬件。五人表决器可以在组合process中用变量计数：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">process</span>(vote)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="ot">variable</span> count <span class="ot">:</span> <span class="dt">integer</span> <span class="kw">range</span> <span class="dv">0</span> <span class="ot">to</span> <span class="dv">5</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">begin</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  count <span class="ot">:=</span> <span class="dv">0</span>;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">for</span> i <span class="kw">in</span> vote<span class="bn">&#39;range</span> loop</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">if</span> vote(i)<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="kw">then</span> count <span class="ot">:=</span> count<span class="ot">+</span><span class="dv">1</span>; <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span> loop;</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> count<span class="ot">&gt;=</span><span class="dv">3</span> <span class="kw">then</span> win <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; <span class="kw">else</span> win <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="kw">process</span>;</span></code></pre></div>
+<p>每次执行先清零count，才能只统计本次输入；没有五个时钟周期。未知输入的处理需要题目另定，这段按有效0/1输入设计。</p>
+<h2 id="单驱动三态与冲突">单驱动、三态与冲突</h2>
+<p><strong>多驱动信号</strong>可能在仿真中解析为X，也可能不能综合为想要的内部电路。不要在两个process中分别给同一个寄存器赋值。将复位、使能、装载等优先级集中到一个时序process。</p>
+<p><strong>三态Z</strong>表示不主动驱动引脚，常用于双向I/O。芯片内部是否有真实三态资源取决于器件，综合工具可能改成多路选择器；不能把仿真中的Z理解成所有内部节点都能浮空。</p>
+<nav class="page-nav"><a href="unit-02.html">← 上一章</a><a href="unit-04.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#process内部顺序多个process并发">process内部顺序，多个process并发</a><a href="#组合逻辑为什么会意外生成锁存器">组合逻辑为什么会意外生成锁存器</a><a href="#循环不等于分多拍运行">循环不等于分多拍运行</a><a href="#单驱动三态与冲突">单驱动、三态与冲突</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>

@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本班HW3：独立解析 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="题解" data-course="硬件描述语言与系统仿真"><a class="skip" href="homework-3.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a></aside><main id="main"><h1 id="本班hw3独立解析">本班HW3：独立解析</h1>
+<h2 id="hw3从减法算法推到多周期gcd电路">7.10 HW3：从减法算法推到多周期GCD电路</h2>
+<h3 id="算法与终止条件">算法与终止条件</h3>
+<p>使用减法欧几里得算法：较大数减较小数，直到两数相等。依据是<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>gcd</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>gcd</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\gcd(a,b)=\gcd(a-b,b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span style="margin-right:0.0139em;">g</span>cd</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span style="margin-right:0.0139em;">g</span>cd</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span>（a&gt;b&gt;0）；每次正数和减小，所以最终停止。零输入需单独处理，否则减0会无限循环。本解约定gcd(a,0)=a、gcd(0,b)=b、gcd(0,0)=0。</p>
+<h3 id="数据通路与控制协议">数据通路与控制协议</h3>
+<p>数据通路保存16位x、y；组合比较x=y、x&gt;y；减法器产生x−y或y−x。控制器有空闲/运算两个模式，由busy保存。每个上升沿最多做一次减法，不是一次沿把整个循环做完。</p>
+<pre class="text"><code>          ┌────── 比较 x=y、x&gt;y ────── 控制 busy ──┐
+a ──装载──寄存器x ──┐                            │
+                   减法与选择 ── 回写x或y          │
+b ──装载──寄存器y ──┘                            │
+                  x=y时复制x ── result寄存器 ──────┘</code></pre>
+<p>HW3接口只有clock、new_input、a、b、result、busy，没有reset。要求在new_input=1的上升沿采输入，busy=0时result为最近一次任务的答案。对于“忙时又来new_input”的竞争，题干未单列完整协议，本书明确采用新请求最高优先级、覆盖旧任务，符合“最近一次new_input”口径；不把它暗称为教师唯一规定。实际工程若希望忙时拒绝，需额外ready协议或规定发送方仅在空闲请求。</p>
+<p>初始busy=0、result=0是此无复位接口的建模约定；FPGA是否采用该配置初值必须查器件。所有普通非零任务接受后busy=1，包括两输入相等；下一工作沿检查相等并完成。零输入在接受沿直接完成，busy=0、result已经有效。使用者必须在接受沿之后观察信号更新，不能在安排请求的同一process语句里立即读取旧busy。</p>
+<!-- file: gcd.vhd -->
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">library</span> ieee;</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>std_logic_1164<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> ieee<span class="ot">.</span>numeric_std<span class="ot">.</span><span class="kw">all</span>;</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">entity</span> <span class="dv">gcd</span> <span class="kw">is</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">port</span> (clock<span class="ot">,</span>new_input <span class="ot">:</span> <span class="kw">in</span> <span class="dt">std_logic</span>;</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>          a<span class="ot">,</span>b <span class="ot">:</span> <span class="kw">in</span> <span class="dt">unsigned</span>(<span class="dv">15</span> <span class="ot">downto</span> <span class="dv">0</span>);</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>          result <span class="ot">:</span> <span class="kw">out</span> <span class="dt">unsigned</span>(<span class="dv">15</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">:=</span> to_unsigned(<span class="dv">0</span><span class="ot">,</span><span class="dv">16</span>);</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>          busy <span class="ot">:</span> <span class="kw">out</span> <span class="dt">std_logic</span>);</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">end entity gcd;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">architecture</span> <span class="dv">rtl</span> <span class="kw">of</span> <span class="fu">gcd</span> <span class="kw">is</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> x<span class="ot">,</span>y <span class="ot">:</span> <span class="dt">unsigned</span>(<span class="dv">15</span> <span class="ot">downto</span> <span class="dv">0</span>) <span class="ot">:=</span> (<span class="ot">others=&gt;</span><span class="bn">&#39;0&#39;</span>);</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="ot">signal</span> running <span class="ot">:</span> <span class="dt">std_logic</span> <span class="ot">:=</span> <span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">begin</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    busy<span class="ot">&lt;=</span>running;</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="sc">process</span>(clock)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="sc">begin</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">rising_edge</span>(clock) <span class="cf">then</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> new_input<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> a<span class="ot">=</span><span class="dv">0</span> <span class="cf">then</span> result<span class="ot">&lt;=</span>b;running<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elsif</span> b<span class="ot">=</span><span class="dv">0</span> <span class="cf">then</span> result<span class="ot">&lt;=</span>a;running<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span> x<span class="ot">&lt;=</span>a;y<span class="ot">&lt;=</span>b;running<span class="ot">&lt;=</span><span class="bn">&#39;1&#39;</span>;</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end if;</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">elsif</span> running<span class="ot">=</span><span class="bn">&#39;1&#39;</span> <span class="cf">then</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> x<span class="ot">=</span>y <span class="cf">then</span> result<span class="ot">&lt;=</span>x;running<span class="ot">&lt;=</span><span class="bn">&#39;0&#39;</span>;</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elsif</span> x<span class="ot">&gt;</span>y <span class="cf">then</span> x<span class="ot">&lt;=</span>x<span class="ot">-</span>y;</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span> y<span class="ot">&lt;=</span>y<span class="ot">-</span>x;</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end if;</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end if;</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end if;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="sc">end process;</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="cf">end architecture rtl;</span></span></code></pre></div>
+<p>两个数之差不会负，因为仅从较大者减较小者；16位能容纳输入及所有后续x/y，故无需17位差值存储。x+y只用于证明，不在代码中存储；如果把它用于仿真参考，求和应扩到17位或使用足够范围的integer。</p>
+<p><strong>例07-15：18与12逐沿计算。</strong></p>
+<table>
+<thead>
+<tr>
+<th>沿</th>
+<th>进入该沿的控制/旧值</th>
+<th>沿后状态与输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接受沿A</td>
+<td>new_input=1，a=18、b=12</td>
+<td>x=18、y=12、busy=1；旧result暂不使用</td>
+</tr>
+<tr>
+<td>A+1</td>
+<td>x&gt;y</td>
+<td>x=6、y=12、busy=1</td>
+</tr>
+<tr>
+<td>A+2</td>
+<td>y&gt;x</td>
+<td>x=6、y=6、busy=1</td>
+</tr>
+<tr>
+<td>A+3</td>
+<td>x=y</td>
+<td>result=6、busy=0</td>
+</tr>
+</tbody>
+</table>
+<p>A+2沿同时安排y=6，但相等判断本沿读的是旧y=12，不能在同一个if链里用新y提前完成。若设计想在减法后同沿检查相等，可用明确的组合next_x/next_y和不同完成规则，但必须重做延迟协议，不能靠把两行信号赋值前后互换来实现。</p>
+<p><strong>条件变化例07-16：65535与1。</strong> 每次较大数仅减1，需要65534次减法，再一沿报告相等，因此接受后65535个工作沿完成。结果1，延迟远大于18/12。若测试只给固定10拍超时，会误判正确但较慢的设计；若不设任何超时，零输入bug可能永远挂起。对16位输入，本书保守测试上限131072工作沿来自x+y单调下降的界，足以覆盖该减法实现，不宣称性能已优化。</p>
+<p><strong>综合选法例07-17：新任务抢占。</strong> 原任务(65535,1)运行中，又在某沿new_input=1提交(12,8)。接受分支优先，把x/y重新装12/8；之后(4,8)、(4,4)、报告4。不能把旧任务的结果1当新任务结果。如果new_input连续保持1，每个沿都会重新装载同一任务，运算可能一直不能前进；请求应为一次采样脉冲，或采用明确握手。</p>
+<p>测试使用取余版欧几里得算法求参考GCD，避免复制减法DUT。覆盖0、相等、互质、公共因数、极端大小、忙时替换、连续请求、结果空闲保持。功能测试证明这些输入下的值和协议；一般正确性由上述公约数不变量与终止证明支撑，二者不可互相替代。</p>
+<footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#hw3从减法算法推到多周期gcd电路">7.10 HW3：从减法算法推到多周期GCD电路</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>

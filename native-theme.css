@@ -1,0 +1,143 @@
+/* Tavis's Island study reader. Keep these tokens in sync with native app.css. */
+:root {
+  --island-primary: 200 29% 45%;
+  --island-fg: 240 10% 3.9%;
+  --island-muted-fg: 240 3.8% 28.1%;
+  --island-bg: 210 33% 99%;
+  --island-muted: 240 4.8% 96%;
+  --island-border: 240 5.9% 88%;
+  --island-radius: .5rem;
+  --island-brand: #659EB9;
+  --island-link: color-mix(in srgb, hsl(var(--island-primary)) 86%, hsl(var(--island-fg)));
+}
+:root[data-theme=dark],
+body[data-course].dark {
+  color-scheme: dark;
+  --island-primary: 195 95% 85%;
+  --island-fg: 0 0% 98%;
+  --island-muted-fg: 240 5% 74.9%;
+  --island-bg: 240 20.54% 5.2%;
+  --island-muted: 240 5.9% 13%;
+  --island-border: 240 3.7% 22.9%;
+  --island-link: hsl(var(--island-primary));
+}
+:root,
+:root:not([data-theme]) body[data-course] {
+  --bg: hsl(var(--island-bg));
+  --fg: hsl(var(--island-fg));
+  --text: hsl(var(--island-fg));
+  --muted: hsl(var(--island-muted-fg));
+  --paper: hsl(var(--island-bg));
+  --card: hsl(var(--island-muted));
+  --sidebar: hsl(var(--island-muted));
+  --code: hsl(var(--island-muted));
+  --accent-light: hsl(var(--island-muted));
+  --line: hsl(var(--island-border));
+  --accent: var(--island-link);
+}
+:root[data-theme=dark] { --shadow: 0 20px 60px #0006 }
+:root[data-theme=light] { --shadow: 0 20px 60px #202f4b20 }
+body[data-course], body[data-page], body.island-legacy {
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.island-study-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 36px;
+  padding: .25rem .55rem;
+  color: hsl(var(--island-fg));
+  border: 1px solid hsl(var(--island-border));
+  border-radius: var(--island-radius);
+  font-size: .8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.island-study-link::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--island-brand);
+}
+.island-study-link:hover {
+  background: hsl(var(--island-muted));
+  color: var(--island-link);
+  text-decoration: none;
+}
+body[data-course] header,
+body[data-page] .toolbar {
+  background: hsl(var(--island-bg) / .96);
+  border-color: hsl(var(--island-border));
+  backdrop-filter: blur(8px);
+}
+body[data-course] header .island-course-name,
+body[data-page] .toolbar .breadcrumb { color: hsl(var(--island-muted-fg)); }
+body[data-page] .toolbar .breadcrumb { margin-right: auto; }
+body[data-page] .brand-mark { color: var(--island-brand); }
+body[data-page] .hero h1 { font-family: inherit; letter-spacing: -.02em; font-weight: 650; }
+body[data-page] .hero-wave { color: var(--island-brand); }
+body[data-course] :is(button,.sidebar a,.cards a,pre,dialog),
+body[data-page] :is(.button,.chapter-link,.utility,.nav-home,.chapter-tabs,.chapter-tabs a,.table-scroll,.prose pre,.primary-button,.reading-tip,.search-trigger,#search-input,dialog) {
+  border-radius: var(--island-radius);
+}
+body[data-course] :is(button, .cards a):hover { border-color: hsl(var(--island-primary)); }
+body[data-course] header button, body[data-page] .toolbar .button { min-height: 36px; }
+body[data-course] .sidebar a.current { background: hsl(var(--island-muted)); color: var(--island-link); }
+body[data-course] :is(a,button,input):focus-visible,
+body[data-page] .island-study-link:focus-visible {
+  outline: 2px solid var(--island-link);
+  outline-offset: 3px;
+}
+:is(body[data-course],body[data-page]) dialog::backdrop { background: #10162175; }
+body[data-course] .sidebar { background: hsl(var(--island-bg)); }
+body[data-course] header button#menu[aria-expanded=true] { color: var(--island-link); }
+@media(max-width:550px) {
+  body[data-course] header .island-course-name { display: none; }
+  body[data-course] header button,
+  body[data-page] .toolbar .button { padding-inline: .45rem; }
+  body[data-page] .toolbar { padding-inline: .65rem; }
+  body[data-page] .reader-controls { gap: .3rem; }
+}
+@media(max-width:360px) {
+  .island-study-link { padding-inline: .4rem; gap: .35rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body[data-course] { scroll-behavior: auto; }
+  html:has(body[data-course]) { scroll-behavior: auto; }
+}
+body.island-legacy {
+  margin: 0;
+  color: hsl(var(--island-fg));
+  background: hsl(var(--island-bg));
+  line-height: 1.7;
+}
+body.island-legacy main {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 12vh auto;
+  padding: 1.5rem;
+  border: 1px solid hsl(var(--island-border));
+  border-radius: var(--island-radius);
+}
+body.island-legacy a { color: var(--island-link); text-underline-offset: .2em; }
+@media(prefers-color-scheme:dark) {
+  body.island-legacy {
+    --island-primary: 195 95% 85%;
+    --island-fg: 0 0% 98%;
+    --island-muted-fg: 240 5% 74.9%;
+    --island-bg: 240 20.54% 5.2%;
+    --island-muted: 240 5.9% 13%;
+    --island-border: 240 3.7% 22.9%;
+    --island-link: hsl(var(--island-primary));
+  }
+}
+body[data-page] #course-switcher-open { min-height: 36px; border-radius: var(--island-radius); }
+body[data-page] #course-switcher-dialog,
+body[data-page] #course-switcher-dialog :is(nav a,button) { border-radius: var(--island-radius); }
+@media(max-width:550px) {
+  body[data-page] .toolbar { flex-wrap: wrap; }
+  body[data-page] .reader-controls { flex: 0 1 auto; }
+  body[data-page] #course-switcher-open { padding-inline: .45rem; }
+}

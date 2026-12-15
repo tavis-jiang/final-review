@@ -91,7 +91,7 @@
  for(const [name,url] of courses){const a=document.createElement('a');a.href=url;a.textContent=name;if(location.href.startsWith(url)){a.setAttribute('aria-current','page');a.textContent+=' · 当前学科';}nav.append(a);}
  dialog.append(nav);
  const footer=document.createElement('div');footer.className='course-switcher-footer';
- for(const [name,url] of [['全部教材书架','https://tavis-jiang.github.io/final-review/'],['学习资料','https://tavis-jiang.github.io/learning/'],['个人主页','https://tavis-jiang.github.io/']]){const a=document.createElement('a');a.textContent=name;a.href=url;footer.append(a);}
+ for(const [name,url] of [['全部教材书架','https://tavis-jiang.github.io/final-review/'],['学习资料','https://tavisj.top/finals-study/'],['个人主页','https://tavis-jiang.github.io/']]){const a=document.createElement('a');a.textContent=name;a.href=url;footer.append(a);}
  dialog.append(footer);document.body.append(dialog);
  opener.addEventListener('click',()=>dialog.showModal());close.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',()=>opener.focus());

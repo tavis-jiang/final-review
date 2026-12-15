@@ -1,0 +1,21 @@
+/* Native, keyboard-accessible disclosure; no JavaScript needed. */
+.inline-solution {
+  margin: .35rem 0 1.15rem;
+  padding: .15rem .85rem;
+  border: 1px solid var(--line, currentColor);
+  border-radius: .5rem;
+  overflow-wrap: anywhere;
+}
+.inline-solution > summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding-block: .55rem;
+  box-sizing: border-box;
+}
+.inline-solution > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.inline-solution-body { min-width: 0; }
+.inline-solution-body > p:first-child { margin-top: .35rem; }
+.inline-solution-body .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.inline-solution-body pre, .inline-solution-body .sourceCode { max-width: 100%; overflow-x: auto; }
+@media print { .inline-solution:not([open]) .inline-solution-body { display: none; } }

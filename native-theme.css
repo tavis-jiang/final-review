@@ -141,3 +141,23 @@ body[data-page] #course-switcher-dialog :is(nav a,button) { border-radius: var(-
   body[data-page] .reader-controls { flex: 0 1 auto; }
   body[data-page] #course-switcher-open { padding-inline: .45rem; }
 }
+
+/* Blog article calibration: legacy ML dark tokens use this same specific selector. */
+:root[data-theme=dark]{
+ --bg:hsl(var(--island-bg));--paper:hsl(var(--island-bg));--sidebar:hsl(var(--island-muted));
+ --text:hsl(var(--island-fg));--fg:hsl(var(--island-fg));--muted:hsl(var(--island-muted-fg));
+ --accent:var(--island-link);--accent-light:hsl(var(--island-muted));--code:hsl(var(--island-muted));--line:hsl(var(--island-border))
+}
+:is(body[data-course],body[data-page]){
+ background-image:linear-gradient(to bottom,hsl(var(--island-primary) / .25),transparent);
+ background-size:100% 100vh;background-size:100% 100svh;background-repeat:no-repeat
+}
+body[data-course] main{width:100%;max-width:47.5rem;margin-inline:auto}
+body[data-page] .prose{max-width:47.5rem}
+body[data-course] main :is(p,li,blockquote,td,figcaption),body[data-page] .prose :is(p,li,blockquote,td,figcaption){color:hsl(var(--island-muted-fg))}
+body[data-course] main :is(h1,h2,h3,th,strong),body[data-page] .prose :is(h1,h2,h3,th,strong){color:hsl(var(--island-fg))}
+body[data-course] main h1,body[data-page] :is(.prose,.hero) h1{font-size:1.875rem;line-height:1.2;font-weight:500}
+body[data-course] main h2,body[data-page] .prose h2{font-weight:600;line-height:1.4}
+body[data-course] main pre,body[data-page] .prose pre{border-radius:.75rem}
+body[data-course] main p a,body[data-page] .prose p a{color:hsl(var(--island-fg));text-decoration:underline;text-decoration-color:var(--island-link);text-underline-offset:.22em}
+@media(max-width:760px){body[data-course] main h1,body[data-page] :is(.prose,.hero) h1{font-size:1.5rem;line-height:1.333333}}

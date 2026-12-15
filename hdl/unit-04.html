@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>典型数字电路设计 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-04.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a href="unit-03.html">并发与行为描述</a><a class="current" aria-current="page" href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a></aside><main id="main"><span id="k15"></span><span id="k16"></span><span id="k17"></span><span id="k18"></span><span id="k19"></span><span id="k20"></span><span id="k21"></span><span id="k22"></span><span id="q04-1"></span><span id="q04-10"></span><span id="q04-11"></span><span id="q04-12"></span><span id="q04-13"></span><span id="q04-14"></span><span id="q04-15"></span><span id="q04-2"></span><span id="q04-3"></span><span id="q04-4"></span><span id="q04-5"></span><span id="q04-6"></span><span id="q04-7"></span><span id="q04-8"></span><span id="q04-9"></span><span id="q05-1"></span><span id="q05-10"></span><span id="q05-11"></span><span id="q05-12"></span><span id="q05-13"></span><span id="q05-14"></span><span id="q05-15"></span><span id="q05-16"></span><span id="q05-2"></span><span id="q05-3"></span><span id="q05-4"></span><span id="q05-5"></span><span id="q05-6"></span><span id="q05-7"></span><span id="q05-8"></span><span id="q05-9"></span><span id="reference-arithmetic-questions"></span><h1 id="典型数字电路设计">典型数字电路设计</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>典型数字电路设计 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-04.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a href="unit-03.html">并发与行为描述</a><a class="current" aria-current="page" href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a><a href="practice-answers.html">自学练习解析</a></aside><main id="main"><span id="k15"></span><span id="k16"></span><span id="k17"></span><span id="k18"></span><span id="k19"></span><span id="k20"></span><span id="k21"></span><span id="k22"></span><span id="q04-1"></span><span id="q04-10"></span><span id="q04-11"></span><span id="q04-12"></span><span id="q04-13"></span><span id="q04-14"></span><span id="q04-15"></span><span id="q04-2"></span><span id="q04-3"></span><span id="q04-4"></span><span id="q04-5"></span><span id="q04-6"></span><span id="q04-7"></span><span id="q04-8"></span><span id="q04-9"></span><span id="q05-1"></span><span id="q05-10"></span><span id="q05-11"></span><span id="q05-12"></span><span id="q05-13"></span><span id="q05-14"></span><span id="q05-15"></span><span id="q05-16"></span><span id="q05-2"></span><span id="q05-3"></span><span id="q05-4"></span><span id="q05-5"></span><span id="q05-6"></span><span id="q05-7"></span><span id="q05-8"></span><span id="q05-9"></span><span id="reference-arithmetic-questions"></span><h1 id="典型数字电路设计">典型数字电路设计</h1>
 <p>依据：VHDL典型数字电路设计。以下完整模块为原创示范；正式作业按题目接口保留。</p>
 <h2 id="寄存器复位和使能">寄存器、复位和使能</h2>
 <p><strong>触发器</strong>只在指定时钟沿更新。<strong>同步复位</strong>在时钟沿检查，<strong>异步复位</strong>不等时钟就生效。优先级由代码的条件顺序决定。</p>
@@ -57,4 +57,40 @@
 <p>这段是模块内部实现片段，需置于带clk/rst/x/z端口的architecture中。跟踪输入1101时，逐个上升沿写状态S1、S2、S0、S1；输出0、1、0、0。画波形时不要提前一个周期用next_state当state。</p>
 <h2 id="分频与时钟使能">分频与时钟使能</h2>
 <p><strong>分频器</strong>通过计数改变输出周期。若每N个输入周期翻转一次输出，则输出完整周期为2N个输入周期，频率为<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_{in}/(2N)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span>。需要时钟使能时，可每N拍产生一个周期宽脉冲，并让所有寄存器仍用原时钟；不能把一个脉冲直接当成50%占空比分频方波。</p>
-<nav class="page-nav"><a href="unit-03.html">← 上一章</a><a href="unit-05.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#寄存器复位和使能">寄存器、复位和使能</a><a href="#加法器与比较器">加法器与比较器</a><a href="#有限状态机">有限状态机</a><a href="#分频与时钟使能">分频与时钟使能</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>
+<h2 id="worked-machine">逐步例题：状态存的是历史，不是下一拍预测</h2>
+<p>设计可重叠的 101 检测器。先问：<strong>已经读过的比特里，末尾还有几个能接成目标的比特？</strong> 只存最长且仍有用的前缀，状态为 S0（无）、S1（末尾是 1）、S2（末尾是 10）。S2 读到 1 时命中，但该 1 本身还能当作下一次的开头，所以回到 S1 而非 S0。</p>
+<table>
+<thead>
+<tr>
+<th>旧状态</th>
+<th>输入 0 → 新状态/命中</th>
+<th>输入 1 → 新状态/命中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0</td>
+<td>S0/0</td>
+<td>S1/0</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>S2/0</td>
+<td>S1/0</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>S0/0</td>
+<td>S1/1</td>
+</tr>
+</tbody>
+</table>
+<p>用输入 1、0、1、0、1 验证。沿前决策依次是 S0/1、S1/0、S2/1、S1/0、S2/1；更新状态后依次 S1、S2、S1、S2、S1。两次命中出现在第 3、5 位。表中的命中是由<strong>旧状态加本位输入</strong>算出的 Mealy 决策；若规格要求在有效沿后输出一整拍，把这项决策存入输出寄存器，不能把“沿前组合命中”和“沿后寄存脉冲”画成同一个信号。</p>
+<p>对比原章另一类题：分频要数“完整周”，使能只数“相隔多少拍”。输入 48 MHz，若每 3 拍翻转一次，6 拍才有一个完整周期：输出 8 MHz。如果改成每 3 拍产生一个原时钟周期宽的使能脉冲，事件每秒 16 百万次，但占空比为 1/3，不是 16 MHz、50% 方波。</p>
+<h3 id="先自己做">先自己做</h3>
+<ol type="1">
+<li>同一检测器由 S0 开始读 1、1、0、1、0、1，写每个有效沿后的状态和命中位号。为什么第二个 1 不该把状态归零？</li>
+<li>输入 40 MHz，每 5 拍翻转一次时，完整方波频率是多少？若改为每 5 拍一次的一拍使能，事件频率与占空比分别是多少？</li>
+</ol>
+<p><a href="practice-answers.html#answers-04">做完再看第 4 章解析</a></p>
+<nav class="page-nav"><a href="unit-03.html">← 上一章</a><a href="unit-05.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#寄存器复位和使能">寄存器、复位和使能</a><a href="#加法器与比较器">加法器与比较器</a><a href="#有限状态机">有限状态机</a><a href="#分频与时钟使能">分频与时钟使能</a><a href="#worked-machine">逐步例题：状态存的是历史，不是下一拍预测</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>

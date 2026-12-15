@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自学练习解析 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="练习答案" data-course="硬件描述语言与系统仿真"><a class="skip" href="practice-answers.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a><a href="practice-answers.html">自学练习解析</a></aside><main id="main"><h1 id="硬件描述语言与系统仿真自学练习解析">硬件描述语言与系统仿真｜自学练习解析</h1>
+<p>对应现行课程版第 3、4、6、8 章的新增原创练习。这里不含试卷原件或教师官方答案；先到各章独立做完再核对。</p>
+<h2 id="answers-03">第 3 章：并发与信号更新</h2>
+<ol type="1">
+<li>原设计的 (q1,q2) 依次为 (1,0)、(1,1)、(0,1)、(0,0)；因为 q2 采样的是上一拍 q1 的值。改写 q2 直接读 d 后，两列均等于当拍输入：(1,1)、(1,1)、(0,0)、(0,0)。两个寄存器都由 d 驱动，并非串联。</li>
+<li>en=0 时没有新赋值，必须记住 y 的前值，所以对应使能锁存行为。若要组合输出，则写 <code>if en='1' then y&lt;=d; else y&lt;='0'; end if;</code>。也可在 process 的开头先给 y 默认 0，分支命中时覆盖；这是赋值覆盖问题，不是敏感列表缺项。</li>
+</ol>
+<p><a href="unit-03.html#worked-signals">回第 3 章例题与题目</a></p>
+<h2 id="answers-04">第 4 章：有限状态机与分频</h2>
+<ol type="1">
+<li>更新后依次为 S1、S1、S2、S1、S2、S1；第 4、6 位命中。连续的第二个 1 仍是合法目标前缀，不能丢。在纸上先写旧状态，再查「旧状态 + 输入」那一列找新状态与命中。</li>
+<li>翻转方式每 10 个输入周期完成一整个高低周期，频率为 4 MHz；使能方式每 5 拍一次，事件速率是 8 MHz。每个事件高 1 拍、低 4 拍，占空比 1/5，即 20%。</li>
+</ol>
+<p><a href="unit-04.html#worked-machine">回第 4 章例题与题目</a></p>
+<h2 id="answers-06">第 6 章：用例与仿真检查</h2>
+<ol type="1">
+<li>设 ld=en=1，rst=0。旧优先级选装载，新 q=3；新规格使能加一优先，新 q=8。只开其中一个控制不会区分这两种实现。</li>
+<li>唤醒断言的 testbench 与时钟 process 可以在同一仿真时间活动；时钟 process 中的信号赋值要到随后 delta 更新，断言当下可能读到上一拍。把输入放到下降沿，在上升沿后等待此模型允许的最短非零观测间隔，例如 10 ns 周期的零延迟 RTL 取 1 ns，再断言。这里移动的是<strong>测试观察</strong>，不是给 RTL 加一个物理延时。</li>
+</ol>
+<p><a href="unit-06.html#worked-testbench">回第 6 章例题与题目</a></p>
+<h2 id="answers-08">第 8 章：建立保持、流水线</h2>
+<ol type="1">
+<li>原周期 26 ns，单份 26 ns、三份 78 ns。流水周期 18 ns，第一份过两级要 36 ns，之后每 18 ns 出一份，三份末尾是 72 ns。若两拍才接一份则稳态间隔 36 ns，比原来的 26 ns 慢；这不要求假设有气泡时首件延迟会怎么变。</li>
+<li>保持裕量为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.22</mn><mo>−</mo><mn>0.35</mn><mo>=</mo><mo>−</mo><mn>0.13</mn></mrow><annotation encoding="application/x-tex">0.22-0.35=-0.13</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.22</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.35</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.13</span></span></span></span> ns。改下个沿的时间并不能改善同一沿附近的保持违例，单纯降频无效。真实实现的判据还要计入时钟偏斜等题目未给的因素。</li>
+</ol>
+<p><a href="unit-08.html#worked-timing">回第 8 章例题与题目</a></p>
+<footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#answers-03">第 3 章：并发与信号更新</a><a href="#answers-04">第 4 章：有限状态机与分频</a><a href="#answers-06">第 6 章：用例与仿真检查</a><a href="#answers-08">第 8 章：建立保持、流水线</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>

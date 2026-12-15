@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>并发与行为描述 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-03.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a class="current" aria-current="page" href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a></aside><main id="main"><span id="k10"></span><span id="k11"></span><span id="k12"></span><span id="k13"></span><span id="k14"></span><span id="q03-1"></span><span id="q03-10"></span><span id="q03-11"></span><span id="q03-12"></span><span id="q03-13"></span><span id="q03-14"></span><span id="q03-15"></span><span id="q03-16"></span><span id="q03-2"></span><span id="q03-3"></span><span id="q03-4"></span><span id="q03-5"></span><span id="q03-6"></span><span id="q03-7"></span><span id="q03-8"></span><span id="q03-9"></span><h1 id="并发与行为描述">并发与行为描述</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>并发与行为描述 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-03.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a class="current" aria-current="page" href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a><a href="practice-answers.html">自学练习解析</a></aside><main id="main"><span id="k10"></span><span id="k11"></span><span id="k12"></span><span id="k13"></span><span id="k14"></span><span id="q03-1"></span><span id="q03-10"></span><span id="q03-11"></span><span id="q03-12"></span><span id="q03-13"></span><span id="q03-14"></span><span id="q03-15"></span><span id="q03-16"></span><span id="q03-2"></span><span id="q03-3"></span><span id="q03-4"></span><span id="q03-5"></span><span id="q03-6"></span><span id="q03-7"></span><span id="q03-8"></span><span id="q03-9"></span><h1 id="并发与行为描述">并发与行为描述</h1>
 <p>依据：VHDL-2与课件中的process、signal/variable示例。</p>
 <h2 id="process内部顺序多个process并发">process内部顺序，多个process并发</h2>
 <p><strong>process</strong>被敏感列表中的事件唤醒后，内部语句依次执行；不同process之间并发执行。组合逻辑敏感列表要覆盖所有读取信号，VHDL-2008可用<code>process(all)</code>。</p>
@@ -36,4 +36,56 @@
 <h2 id="单驱动三态与冲突">单驱动、三态与冲突</h2>
 <p><strong>多驱动信号</strong>可能在仿真中解析为X，也可能不能综合为想要的内部电路。不要在两个process中分别给同一个寄存器赋值。将复位、使能、装载等优先级集中到一个时序process。</p>
 <p><strong>三态Z</strong>表示不主动驱动引脚，常用于双向I/O。芯片内部是否有真实三态资源取决于器件，综合工具可能改成多路选择器；不能把仿真中的Z理解成所有内部节点都能浮空。</p>
-<nav class="page-nav"><a href="unit-02.html">← 上一章</a><a href="unit-04.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#process内部顺序多个process并发">process内部顺序，多个process并发</a><a href="#组合逻辑为什么会意外生成锁存器">组合逻辑为什么会意外生成锁存器</a><a href="#循环不等于分多拍运行">循环不等于分多拍运行</a><a href="#单驱动三态与冲突">单驱动、三态与冲突</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>
+<h2 id="worked-signals">逐步例题：同一个上升沿里，第二句看到新值吗？</h2>
+<p>先别背“信号延迟、变量立刻”。真正的问题是：<strong>这一沿来了，两个寄存器的输入在该沿之前已经是什么？</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">process</span>(clk)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">begin</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">if</span> <span class="kw">rising_edge</span>(clk) <span class="kw">then</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    q1 <span class="ot">&lt;=</span> d;</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    q2 <span class="ot">&lt;=</span> q1;</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">end</span> <span class="kw">if</span>;</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="kw">process</span>;</span></code></pre></div>
+<p>先设两级寄存器为 0；三个上升沿之前，d 依次为 1、0、1。每一沿先写旧 q1，再把 d 交给 q1、旧 q1 交给 q2：</p>
+<table>
+<thead>
+<tr>
+<th>上升沿</th>
+<th style="text-align: right;">稳定的 d</th>
+<th style="text-align: right;">更新前 q1</th>
+<th style="text-align: right;">更新后 q1</th>
+<th style="text-align: right;">更新后 q2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 个</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>第 2 个</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>第 3 个</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>同一 process 里两条语句顺序执行，但信号赋值调度到随后仿真更新，第二条不能用到 q1 正准备获得的新值。把两句位置互换，仍得到同一条两级移位链。若写变量 <code>v := d;</code> 后 <code>q2 &lt;= v;</code>，第二句直接读到本次赋给 v 的值，于是这段变为只给 q2 一次采样；不是靠调换行“搬走了一拍”。</p>
+<p>翻回组合逻辑再想一步：在 <code>process(all)</code> 里若某分支不给输出赋值，输出必须保留以前值，等于要求保存状态，工具可能综合出锁存器。补全敏感列表不能补全赋值路径，二者是不同的问题。</p>
+<h3 id="先自己做">先自己做</h3>
+<ol type="1">
+<li>初始 q1、q2 均为 0，输入序列改为 1、1、0、0，列每拍更新后的两列值。如果第二句改成 <code>q2 &lt;= d;</code>，用同一表比较。</li>
+<li><code>process(all)</code> 中仅写 <code>if en='1' then y&lt;=d; end if;</code>。en=0 时需要什么电路行为？如果设计意图是 en=0 立即输出 0，应如何改？</li>
+</ol>
+<p><a href="practice-answers.html#answers-03">做完再看第 3 章解析</a></p>
+<nav class="page-nav"><a href="unit-02.html">← 上一章</a><a href="unit-04.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#process内部顺序多个process并发">process内部顺序，多个process并发</a><a href="#组合逻辑为什么会意外生成锁存器">组合逻辑为什么会意外生成锁存器</a><a href="#循环不等于分多拍运行">循环不等于分多拍运行</a><a href="#单驱动三态与冲突">单驱动、三态与冲突</a><a href="#worked-signals">逐步例题：同一个上升沿里，第二句看到新值吗？</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>

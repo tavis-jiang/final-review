@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testbench与仿真 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-06.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a class="current" aria-current="page" href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a></aside><main id="main"><span id="k23"></span><span id="k24"></span><span id="k25"></span><span id="k26"></span><span id="k27"></span><span id="k28"></span><span id="q06-1"></span><span id="q06-10"></span><span id="q06-11"></span><span id="q06-12"></span><span id="q06-13"></span><span id="q06-14"></span><span id="q06-15"></span><span id="q06-16"></span><span id="q06-2"></span><span id="q06-3"></span><span id="q06-4"></span><span id="q06-5"></span><span id="q06-6"></span><span id="q06-7"></span><span id="q06-8"></span><span id="q06-9"></span><span id="reference-attributes-questions"></span><span id="source-semantics-questions"></span><h1 id="testbench与仿真">Testbench与仿真</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testbench与仿真 · 硬件描述语言与系统仿真</title><link rel="stylesheet" href="vendor/katex.min.css"><link rel="stylesheet" href="reader.css"><script defer src="search.js"></script><script defer src="reader.js"></script></head><body data-kind="正文" data-course="硬件描述语言与系统仿真"><a class="skip" href="unit-06.html">跳到正文</a><header><button class="mobile" id="menu" aria-expanded="false">目录</button><a href="https://tavis-jiang.github.io/learning/">换学科</a><a href="index.html">硬件描述语言与系统仿真</a><span class="spacer"></span><button id="font">字号</button><button id="theme">明暗</button><button id="search">搜索</button></header><div class="layout"><aside class="sidebar"><a href="index.html">阅读首页</a><p>正文</p><a href="unit-01.html">HDL与设计流程</a><a href="unit-02.html">VHDL语言基础</a><a href="unit-03.html">并发与行为描述</a><a href="unit-04.html">典型数字电路设计</a><a href="unit-05.html">模块连接</a><a class="current" aria-current="page" href="unit-06.html">Testbench与仿真</a><a href="unit-07.html">FPGA结构与综合</a><a href="unit-08.html">时序模型与设计技巧</a><p>作业与原卷</p><a href="exam.html">归档原卷逐题详解</a><a href="homework-1.html">本班HW1：独立解析</a><a href="homework-2.html">本班HW2：独立解析</a><a href="homework-3.html">本班HW3：独立解析</a><a href="practice-answers.html">自学练习解析</a></aside><main id="main"><span id="k23"></span><span id="k24"></span><span id="k25"></span><span id="k26"></span><span id="k27"></span><span id="k28"></span><span id="q06-1"></span><span id="q06-10"></span><span id="q06-11"></span><span id="q06-12"></span><span id="q06-13"></span><span id="q06-14"></span><span id="q06-15"></span><span id="q06-16"></span><span id="q06-2"></span><span id="q06-3"></span><span id="q06-4"></span><span id="q06-5"></span><span id="q06-6"></span><span id="q06-7"></span><span id="q06-8"></span><span id="q06-9"></span><span id="reference-attributes-questions"></span><span id="source-semantics-questions"></span><h1 id="testbench与仿真">Testbench与仿真</h1>
 <p>依据：老师VHDL-Testbench；课件以带装载、方向和使能的计数器为例。</p>
 <h2 id="testbench负责给输入查输出">Testbench负责给输入、查输出</h2>
 <p><strong>Testbench</strong>是没有外部端口的仿真顶层，通过内部信号连接被测模块（DUT），产生时钟和激励，并检查预期行为。它通常不用于综合。</p>
@@ -47,4 +47,72 @@
 <h2 id="延迟模型与断言">延迟模型与断言</h2>
 <p><strong>惯性延迟</strong>可滤掉短脉冲，<strong>传输延迟</strong>保留输入事件并整体延后。<code>q &lt;= transport d after 5 ns;</code>与默认惯性赋值对窄毛刺的结果不同。</p>
 <p><strong>assert</strong>在条件为假时报告问题。因此<code>assert q=expected</code>才是在检查相等，不要反写为不等。完整验证应包括复位、保持、边界回绕、同时控制信号有效以及题目要求的非法输入处理；仅看一次波形变化不足以说明设计符合规格。</p>
-<nav class="page-nav"><a href="unit-05.html">← 上一章</a><a href="unit-07.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#testbench负责给输入查输出">Testbench负责给输入、查输出</a><a href="#仿真波形题怎样逐拍分析">仿真波形题怎样逐拍分析</a><a href="#延迟模型与断言">延迟模型与断言</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>
+<h2 id="worked-testbench">逐步例题：选一条普通测试一定会漏掉的输入</h2>
+<p>规格：同步复位最高；其次并行装载 ld；再其次使能 en；否则保持。选 4 位无符号 q。跟踪时不要只写“功能正确”，给每拍一个可判对错的数：</p>
+<table>
+<thead>
+<tr>
+<th>有效沿</th>
+<th>rst</th>
+<th>ld</th>
+<th>en</th>
+<th style="text-align: right;">d</th>
+<th style="text-align: right;">沿后应为</th>
+<th>为什么检这个</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td>复位盖过其他请求</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td>装载不能被使能挡住</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td style="text-align: right;">任意</td>
+<td style="text-align: right;">0</td>
+<td>四位计数从 15 回绕</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td style="text-align: right;">任意</td>
+<td style="text-align: right;">0</td>
+<td>保持，未发生加一</td>
+</tr>
+</tbody>
+</table>
+<p>若 RTL 误写成“先看 en，en 有效才问 ld”，第 2 沿必失败，普通一直 en=1 的计数测试可能完全看不出来。<strong>好的测试不是随机多跑一些，是针对竞争优先级写能分辨两种实现的观察。</strong></p>
+<p>为了不在同一仿真时间点同时改变刺激、采样及断言，可以在下降沿设置下一组输入，等上升沿，再等一个小于半周期的非零时间后检查。例如周期 10 ns 时：</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode vhdl"><code class="sourceCode vhdl"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">wait</span> <span class="kw">until</span> <span class="kw">falling_edge</span>(clk);</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>rst <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; ld <span class="ot">&lt;=</span> <span class="bn">&#39;1&#39;</span>; en <span class="ot">&lt;=</span> <span class="bn">&#39;0&#39;</span>; d <span class="ot">&lt;=</span> to_unsigned(<span class="dv">15</span><span class="ot">,</span> d<span class="bn">&#39;length</span>);</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">wait</span> <span class="kw">until</span> <span class="kw">rising_edge</span>(clk);</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">wait</span> <span class="kw">for</span> <span class="dv">1</span> <span class="dt">ns</span>;</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">assert</span> q <span class="ot">=</span> to_unsigned(<span class="dv">15</span><span class="ot">,</span> q<span class="bn">&#39;length</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">report</span> <span class="st">&quot;load must win when enable is low&quot;</span> <span class="kw">severity</span> <span class="kw">failure</span>;</span></code></pre></div>
+<p>1 ns 是这份<strong>零延迟 RTL 测试</strong>里为了避开 delta cycle 竞争的人为安排，并不宣称硬件 1 ns 就稳定。断言若需要等待多层组合传播，要按测试模型重新安排观测。</p>
+<h3 id="先自己做">先自己做</h3>
+<ol type="1">
+<li>若把规格改成 reset &gt; en &gt; ld &gt; hold，其中 en 表示加一，写一个能区分新旧规格的单拍输入组合。旧 q=7、d=3、rst=0。</li>
+<li>为什么刚执行 <code>wait until rising_edge(clk);</code> 就立刻断言 q，可能读到旧值？试说出一种可验证的改法，并说清它是在修复测试时序还是在改设计。</li>
+</ol>
+<p><a href="practice-answers.html#answers-06">做完再看第 6 章解析</a></p>
+<nav class="page-nav"><a href="unit-05.html">← 上一章</a><a href="unit-07.html">下一章 →</a></nav><footer>依据本班课件、教材与可核实的题目编写。原卷解答为独立推导，非官方答案。<br><a href="index.html">返回课程目录</a> · <a href="https://tavis-jiang.github.io/learning/">选择其他学科</a></footer></main><aside class="toc"><p>本页内容</p><a href="#testbench负责给输入查输出">Testbench负责给输入、查输出</a><a href="#仿真波形题怎样逐拍分析">仿真波形题怎样逐拍分析</a><a href="#延迟模型与断言">延迟模型与断言</a><a href="#worked-testbench">逐步例题：选一条普通测试一定会漏掉的输入</a></aside></div><dialog aria-label="搜索教材"><button id="close">关闭</button><label for="query">搜索知识点或题号</label><input id="query" type="search"><p id="status" role="status">输入关键词</p><div id="results"></div></dialog></body></html>

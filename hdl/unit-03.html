@@ -84,7 +84,7 @@
 <p>翻回组合逻辑再想一步：在 <code>process(all)</code> 里若某分支不给输出赋值，输出必须保留以前值，等于要求保存状态，工具可能综合出锁存器。补全敏感列表不能补全赋值路径，二者是不同的问题。</p>
 <h3 id="先自己做">先自己做</h3>
 <ol type="1">
-<li id="practice-03-1">初始 q1、q2 均为 0，输入序列改为 1、1、0、0，列每拍更新后的两列值。如果第二句改成 <code>q2 &lt;= d;</code>，用同一表比较。
+<li id="practice-03-1">每个上升沿依次执行 <code>q1 &lt;= d;</code> 和 <code>q2 &lt;= q1;</code>。初始 q1、q2 均为 0；四个沿到来前 d 分别为 1、1、0、0。列出每拍更新后的两列值。如果第二句改成 <code>q2 &lt;= d;</code>，用同一表比较。
 <details class="inline-solution"><summary>查看第 1 题解析</summary><div class="inline-solution-body">原设计的 (q1,q2) 依次为 (1,0)、(1,1)、(0,1)、(0,0)；因为 q2 采样的是上一拍 q1 的值。改写 q2 直接读 d 后，两列均等于当拍输入：(1,1)、(1,1)、(0,0)、(0,0)。两个寄存器都由 d 驱动，并非串联。</div></details>
 </li>
 <li id="practice-03-2"><code>process(all)</code> 中仅写 <code>if en='1' then y&lt;=d; end if;</code>。en=0 时需要什么电路行为？如果设计意图是 en=0 立即输出 0，应如何改？

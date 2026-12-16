@@ -111,7 +111,7 @@
 <p>1 ns 是这份<strong>零延迟 RTL 测试</strong>里为了避开 delta cycle 竞争的人为安排，并不宣称硬件 1 ns 就稳定。断言若需要等待多层组合传播，要按测试模型重新安排观测。</p>
 <h3 id="先自己做">先自己做</h3>
 <ol type="1">
-<li id="practice-06-1">若把规格改成 reset &gt; en &gt; ld &gt; hold，其中 en 表示加一，写一个能区分新旧规格的单拍输入组合。旧 q=7、d=3、rst=0。
+<li id="practice-06-1">四位计数器的原优先顺序是 reset &gt; ld &gt; en &gt; hold，新顺序是 reset &gt; en &gt; ld &gt; hold。ld 表示装载 d，en 表示加一。当前 q=7、d=3、rst=0；写出一组能区分两种规格的单拍输入。
 <details class="inline-solution"><summary>查看第 1 题解析</summary><div class="inline-solution-body">设 ld=en=1，rst=0。旧优先级选装载，新 q=3；新规格使能加一优先，新 q=8。只开其中一个控制不会区分这两种实现。</div></details>
 </li>
 <li id="practice-06-2">为什么刚执行 <code>wait until rising_edge(clk);</code> 就立刻断言 q，可能读到旧值？试说出一种可验证的改法，并说清它是在修复测试时序还是在改设计。
